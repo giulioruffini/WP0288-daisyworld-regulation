@@ -4,6 +4,8 @@
 
 Barcelona Computational Foundation
 
+[Check a claim with an AI assistant](README_AI.md) · [Find a figure or table](EXPERIMENTS.md) · [Reproduce the results](#reproduce-the-results)
+
 Can a planetary thermostat arise from a single population of gray daisies? In this model, every daisy retains its shade. The temperature of the planet and each daisy’s reflectivity determine how readily it reproduces. As dark and light daisies compete for vacancies, they change the amount of starlight the planet absorbs. The simulations ask when that feedback brings temperature closer to the optimum for growth.
 
 This repository contains the model, simulation inputs, generated observations, analysis code and print figures. Download the [offline irradiance explorer](figures/WP0288_irradiance.html) and open it in a browser to inspect the survey. The [selected results](results/selected.csv) give 22 numerical comparisons. [The experiment guide](EXPERIMENTS.md) maps the paper’s methods, figures and tables to the underlying code and records.
