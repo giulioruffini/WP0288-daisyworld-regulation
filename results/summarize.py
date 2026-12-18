@@ -73,6 +73,17 @@ def entries():
         yield ("Figure 10", "alternating vs smooth, " + name,
                "greater sensitivity after alternation", len(ratios), sum(x > 1 for x in ratios), "pairs")
 
+    # Fresh copies from each history face the same sustained 12% change in light.
+    for arm in ("smooth", "alternating", "strong"):
+        tests = [r for r in gallery if r["history"] == arm and r["matched"] == "1"]
+        assert len(tests) == len({r["seed"] for r in tests}) == 48
+        fast = [float(r["error2"]) <= 0.5 * float(r["error0"]) for r in tests]
+        assert [int(r["rapid"]) for r in tests] == fast
+        yield ("Figure 10", arm + ", matched", "halved error after two updates",
+               len(tests), sum(fast), "histories")
+        yield ("S4.12", arm + ", matched", "median error after two updates",
+               len(tests), round(median(float(r["error2"]) for r in tests), 2), "K")
+
     bits = read(EXP / "training/data/entropies.csv")
     for arm in ("smooth", "alternating"):
         treatment = [row for row in bits if row["history"] == arm]

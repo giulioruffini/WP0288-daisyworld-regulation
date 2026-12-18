@@ -6,7 +6,7 @@ import csv
 from hashlib import sha256
 from pathlib import Path
 import numpy as np
-from simulate import ARMS, EXPLORATORY, HERE, LIMIT, PREP, irradiance, sw
+from simulate import PILOT_ARMS, EXPLORATORY, HERE, LIMIT, PREP, irradiance, sw
 
 
 def describe(name, seed, steps, x):
@@ -35,7 +35,7 @@ def one(job):
 
 
 def verify(rows):
-    for name in ARMS:
+    for name in PILOT_ARMS:
         obs = [r for r in rows if r["history"] == name]
         assert [int(r["seed"]) for r in obs] == list(EXPLORATORY)
         times = np.array([int(r["exposure_updates"]) for r in obs])
@@ -60,7 +60,9 @@ if __name__ == "__main__":
     verify(rows)
     if args.replay:
         with ProcessPoolExecutor(args.workers) as pool:
-            checked = list(pool.map(one, [(arm, seed) for arm in ARMS for seed in EXPLORATORY]))
+            checked = list(
+                pool.map(one, [(arm, seed) for arm in PILOT_ARMS for seed in EXPLORATORY])
+            )
         verify(checked)
         with args.replay.open("x", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=checked[0].keys(), lineterminator="\n")

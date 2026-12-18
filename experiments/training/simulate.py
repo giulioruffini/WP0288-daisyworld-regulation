@@ -1,4 +1,4 @@
-"""Replay the eight irradiance histories from gray and save individual albedos.
+"""Replay the nine irradiance histories from gray and save individual albedos.
 
 The simulation uses the paper's replacement rule, including the stopping rule.
 It saves the state just after exposure and the state after a lifetime at mean
@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "levels"))
 from excursions import sw, schedule, histogram, STEPS as LIMIT, RISE  # noqa: E402
 
-ARMS = ("steady", "noise", "slow", "smooth", "alternating", "combined", "levels3", "levels5")
+PILOT_ARMS = ("steady", "noise", "slow", "smooth", "alternating", "combined", "levels3", "levels5")
+ARMS = PILOT_ARMS[:5] + ("strong",) + PILOT_ARMS[5:]
 SEEDS = tuple(range(22001, 22049))
 EXPLORATORY = tuple(range(21001, 21049))
 STEPS = RISE + 18 * 30
@@ -40,12 +41,13 @@ def irradiance(name, seed, pilot=False):
         return sw.L0 * (1 + sw.weather(rng.normal(size=LIMIT), None))
 
     t = np.arange(LIMIT)
-    rise = AMP * np.minimum(1.0, t / RISE)
+    amp = 0.40 if name == "strong" else AMP
+    rise = amp * np.minimum(1.0, t / RISE)
     slow = np.sin(2 * np.pi * (t % period) / period)
     wave = np.sin(2 * np.pi * np.arange(30) / 30)
     wave[15] = 0.0
     smooth = wave[t % 30]
-    if name in ("smooth", "alternating"):
+    if name in ("smooth", "alternating", "strong"):
         series = sw.L0 * (1 + rise * smooth)
         if name == "alternating":
             # Use the same within-cycle permutation as the order experiment.
@@ -63,7 +65,7 @@ def irradiance(name, seed, pilot=False):
     else:
         raise ValueError(name)
     full = series[RISE:duration] / sw.L0 - 1
-    assert abs(full.mean()) < 1e-14 and abs(full.std() - AMP / np.sqrt(2)) < 1e-14
+    assert abs(full.mean()) < 1e-14 and abs(full.std() - amp / np.sqrt(2)) < 1e-14
     return series
 
 
@@ -87,7 +89,7 @@ def expose(job):
             break
         completed += 1
     continued = STEPS
-    if name in ("smooth", "alternating"):
+    if name in ("smooth", "alternating", "strong"):
         z = x.copy()
         for level in light[STEPS:]:
             if sw.update(z, level, rng, True) is None:
@@ -135,7 +137,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
     p = ArgumentParser(description=__doc__)
-    p.add_argument("out", type=Path, help="New directory for all eight paired treatments.")
+    p.add_argument("out", type=Path, help="New directory for all nine paired treatments.")
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args()
     replay(args.out, args.workers)

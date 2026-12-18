@@ -58,6 +58,25 @@ def check_curve(a, curve, stats):
     assert abs(curve[len(curve) // 2] - stats["bias"]) < 1e-13
 
 
+def step_test(a, seed):
+    """Apply the two-update criterion to fresh copies. Keep the two signs paired."""
+    errors = []
+    for sign in (-1, 1):
+        x = a.copy()
+        level = sw.L0 * (1 + sign * 0.12)
+        rng = np.random.default_rng([288, 181204, seed])
+        trial = []
+        for t in range(3):
+            temp = (sw.S * level * (1 - x.mean()) / sw.SIG) ** 0.25
+            trial.append(temp - sw.TOPT)
+            if t < 2:
+                before = sw.update(x, level, rng, False)
+                assert before is not None and abs(temp - before) < 1e-10
+        errors.append(trial)
+    e0, e1, e2 = np.sqrt(np.mean(np.square(errors), axis=0))
+    return dict(error0=e0, error1=e1, error2=e2, rapid=int(e2 <= 0.5 * e0))
+
+
 def load(folder=HERE / "data"):
     """Read paired exposures, verifying the state before and after preparation."""
     records = {}
@@ -70,7 +89,7 @@ def load(folder=HERE / "data"):
             assert (done == STEPS + PREP).all(), (name, done)
             end = f["continued"]
             assert end.shape == (len(SEEDS),)
-            if name == "smooth":
+            if name in ("smooth", "strong"):
                 assert (end == LIMIT).all()
             elif name == "alternating":
                 np.testing.assert_array_equal(np.quantile(end, [0, 0.5, 1]), [2379, 2543, 2739])
@@ -91,6 +110,11 @@ def measurements(folder=HERE / "data"):
     records = load(folder)
     for (name, seed), (original, matched, factor) in records.items():
         levels = irradiance(name, seed)
+        if name == "strong":
+            mild = irradiance("smooth", seed)
+            np.testing.assert_allclose(
+                levels - sw.L0, (mild - sw.L0) * (0.40 / 0.24), rtol=0, atol=1e-15
+            )
         if name == "alternating":
             smooth = irradiance("smooth", seed)
             np.testing.assert_array_equal(
@@ -111,6 +135,7 @@ def measurements(folder=HERE / "data"):
                 dim_12=curve[0],
                 bright_12=curve[-1],
                 full_rms=np.sqrt(np.mean((levels[RISE:STEPS] / sw.L0 - 1) ** 2)),
+                **step_test(a, seed),
             )
 
 
@@ -126,10 +151,31 @@ def analyze(folder, output):
         print(summary[["mean", "sd", "chi", "bias", "dim_12", "bright_12"]].to_string())
         wide = grouped.pivot(index="seed", columns="history", values="chi")
         ratio = wide["alternating"] / wide["smooth"]
+        assert (wide["strong"] > wide["smooth"]).all()
+        assert (wide["alternating"] > wide["strong"]).all()
+        higher = wide["strong"] / wide["smooth"]
+        assert round(float(higher.median()), 2) == (5.54 if matched else 4.83)
+        print("Stronger / weaker smooth cycles, median ratio", higher.median())
+        if matched:
+            np.testing.assert_allclose(grouped.error0, grouped.error0.iloc[0], rtol=0, atol=1e-10)
+        for arm, expected in (("smooth", 0), ("alternating", 48), ("strong", 48)):
+            tests = grouped[grouped.history == arm]
+            assert len(tests) == 48 and tests.rapid.sum() == expected
+            print(
+                arm,
+                "rapid",
+                expected,
+                "of 48, median error at 0 and 2",
+                tests.error0.median(),
+                tests.error2.median(),
+            )
         assert (ratio > 1).all()
         assert round(float(ratio.median()), 2) == (9.55 if matched else 8.47)
         assert np.allclose(
-            grouped[grouped.history.isin(ARMS[2:6])].full_rms, 0.24 / np.sqrt(2), rtol=0, atol=1e-14
+            grouped[grouped.history.isin(["slow", "smooth", "alternating", "combined"])].full_rms,
+            0.24 / np.sqrt(2),
+            rtol=0,
+            atol=1e-14,
         )
         print(
             "Alternating / smooth, paired slopes:",

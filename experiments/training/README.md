@@ -1,6 +1,6 @@
 # The order of light levels and the response to warming
 
-[Figure 10](../../figures/training.pdf) compares the response to the same temperature after eight different histories of light. A daisy retains its reflectivity throughout its life. The population can nevertheless change the fraction of light it reflects when some shades leave more offspring than others.
+[Figure 10](../../figures/training.pdf) compares the response to the same temperature after nine different histories of light. A daisy retains its reflectivity throughout its life. The population can nevertheless change the fraction of light it reflects when some shades leave more offspring than others.
 
 ## The paired exposures
 
@@ -13,11 +13,12 @@ Each comparison starts from 8,000 identical gray daisies in each treatment. The 
 | C | slow | Sinusoid of period 18 lifetimes |
 | D | smooth | Sinusoid of period 3 lifetimes |
 | E | alternating | The same 30 light values as D in each cycle, in a different order |
-| F | combined | Sum of C and D with both amplitudes divided by the square root of two |
-| G | levels3 | Blocks of three light levels in random order |
-| H | levels5 | Blocks of five light levels in random order |
+| F | strong | Sinusoid of period 3 lifetimes, with a final amplitude of 40% of reference irradiance |
+| G | combined | Sum of C and D with both amplitudes divided by the square root of two |
+| H | levels3 | Blocks of three light levels in random order |
+| I | levels5 | Blocks of five light levels in random order |
 
-The nominal final amplitude of C, D and E is 24% of reference irradiance. C through F have equal root mean square variation at full amplitude. G and H use three updates per hold and two intermediate readings per transition. The final ratio of brightest to dimmest level is 1.54. Only D and E match the entire set of light readings within each cycle. Their order differs from the outset. The separately reported 100 pairs of Table S8 share a history of smooth cycles before the treatments diverge.
+The nominal final amplitude of C, D and E is 24% of reference irradiance. C, D, E and G have equal root mean square variation at full amplitude. H and I use three updates per hold and two intermediate readings per transition. The final ratio of brightest to dimmest level is 1.54. Only D and E match the entire set of light readings within each cycle. Their order differs from the outset. The separately reported 100 pairs of Table S8 share a history of smooth cycles before the treatments diverge.
 
 ## How to read the distributions
 
@@ -25,7 +26,11 @@ The archive for each row in [data](data/) contains the 48 sets of individual sha
 
 [The response calculation](analysis.py) uses the 8,000 continuous albedos. It adjusts the irradiance for the prescribed initial temperature, computes the reproductive weight of each daisy and returns the expected change in albedo over the next update without mutation. All points start with the same population. In [summary.csv](data/summary.csv), `chi` is the derivative at 295.5 K, in albedo units per kelvin. The plot multiplies by 100 for percentage points. The `dim_12` and `bright_12` columns refer to initial temperature departures of −12 and +12 K. The `matched` flag distinguishes the adjusted copies (1) from copies retaining the mean at the end of preparation (0).
 
-[The design note](design.md) explains the observation date. The `continued` array reports completed updates in the original D and E populations when exposure continues to 6,000 updates. For A, B, C, F, G and H the follow-up ends at 2,340. The arrays for the comparison and its continuation keep the outcomes of every seed.
+[The design note](design.md) explains the observation date. The `continued` array reports completed updates in the original D, E and F populations when exposure continues to 6,000 updates. For A, B, C, G, H and I the follow-up ends at 2,340. The arrays for the comparison and its continuation keep the outcomes of every seed.
+
+The solid curves show `100 F(T)` in percentage points (pp). In A–D and G the dashed curves magnify the vertical change fivefold. Row E marks the expected change at the optimum, `100 bias`, for the first seed. This intercept depends on the third central moment at a given variance. The slope `100 chi` describes how much the expected change increases per kelvin of warming at the optimum.
+
+For the step test we exposed separate copies to 12% less or 12% more than the reference irradiance. The random draws for both directions and all histories of each seed are the same. The columns `error0`, `error1` and `error2` give the root mean square temperature error across the two directions before replacement and after one and two updates, in kelvin. The `rapid` flag is one when `error2` is at most half of `error0`. All 48 copies in F and E did so, compared with none in D. These counts hold both before and after the adjustment to the mean albedo.
 
 ## Light and shade entropy
 

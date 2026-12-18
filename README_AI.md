@@ -42,7 +42,7 @@ deviation measures variation around the observed mean.
 | Figures 8–9 | At equal starting albedo, prior cycles reduced error after a change in light but increased it under steady light. | [Paired tests](experiments/paired/transfer.py) and [errors](experiments/paired/data/seeds.csv). Select `matched=1` and compare the two columns within each of 83 pairs for each probe. The [longitudinal tests](experiments/learning/readings.py) follow copies through exposure, withdrawal and replay. |
 | Table S8 | Which exposure gives lower error when the test alternates rapidly or slowly? | [Worked check below](#the-duration-of-a-change-can-reverse-the-ranking). Both groups experienced cycles. |
 | Figures 7 and S10 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
-| Figure 10 and S4.12–S4.13 | Can different sequences of the same irradiances produce different responses at the same temperature? | [Eight exposure histories](experiments/training/), [per-population results](experiments/training/data/summary.csv) and [time order and entropy](#the-order-of-the-light-levels). The sensitivities are expected changes in albedo per kelvin. |
+| Figure 10 and S4.12–S4.13 | Can different sequences of the same irradiances produce different responses at the same temperature? | [Nine exposure histories](experiments/training/), [per-population results](experiments/training/data/summary.csv) and [time order and entropy](#the-order-of-the-light-levels). The sensitivities are expected changes in albedo per kelvin. |
 | Figure 11 and S5 | Can the light sequence be recovered from the albedo record? | [Decoder](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
 | Tables S14–S17 | Can recruitment in one region affect the next planetary temperature? Can an observer predict it? | [Regional interventions](experiments/regions/implicit.py) and [forecast errors](experiments/regions/data/scores.csv). The [forecast test](experiments/regions/score.py) scores an observer on new histories. It cannot establish that daisies compute an explicit forecast. |
 | Table S3 | Does inherited mutation size reduce error over a changing climate? | [Simulation](experiments/studies/mutator/across.py) and [observations](experiments/studies/mutator/across.csv). Compare the same 12 streams within each boundary rule. The ranking applies to the tested schedule and eight fixed alternatives. |
@@ -145,6 +145,16 @@ gray and 8.47 with the means obtained at the end of preparation. The
 figure uses the first seed. These 48 pairs start from gray, whereas
 the 100 pairs in Table S8 first share a history of smooth cycles.
 
+Row F (`strong`) changes the nominal amplitude of D from 24% to 40%.
+For each of D, E and F select `matched=1` and count rows with
+`error2 <= error0 / 2` after a sustained change of 12% in either
+direction. The counts are 0, 48 and 48. In the corresponding
+population archives, `continued` reaches 6,000 updates in every
+history of D and F and none of E. Keep these tests separate.
+The plotted slope is 100 times `chi`, in percentage points per
+kelvin. The marker in E is 100 times `bias` for seed 22001,
+the expected change at the optimum in percentage points.
+
 [The entropy calculation](experiments/training/entropies.py) samples a
 light reading in time and a daisy in space. Check the histogram bin
 widths and the sampling window before comparing the numbers. At full
@@ -164,7 +174,7 @@ after exposure. To estimate the chance of finishing, keep all starts.
 
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [48 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [54 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes

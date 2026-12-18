@@ -22,6 +22,12 @@ Figure 10,"alternating / smooth, matched",median of paired sensitivity ratios,48
 Figure 10,"alternating vs smooth, matched",greater sensitivity after alternation,48,48,pairs
 Figure 10,"alternating / smooth, original",median of paired sensitivity ratios,48,8.47,ratio
 Figure 10,"alternating vs smooth, original",greater sensitivity after alternation,48,48,pairs
+Figure 10,"smooth, matched",halved error after two updates,48,0,histories
+S4.12,"smooth, matched",median error after two updates,48,7.77,K
+Figure 10,"alternating, matched",halved error after two updates,48,48,histories
+S4.12,"alternating, matched",median error after two updates,48,1.56,K
+Figure 10,"strong, matched",halved error after two updates,48,48,histories
+S4.12,"strong, matched",median error after two updates,48,3.78,K
 S4.13,smooth,median entropy of light level,48,3.91,bits
 S4.13,smooth,median entropy of matched shade,48,4.33,bits
 S4.13,alternating,median entropy of light level,48,3.91,bits

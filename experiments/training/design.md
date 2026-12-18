@@ -19,3 +19,7 @@ The question about entropy arose after the eight histories had been simulated. W
 We retained the first interruption and separately followed a variant in which the adults wait. We also tested amplitudes of 18%, 20% and 22% with correlations of 0 and ±0.9. The 48 seeds in these comparisons were the original exploratory seeds.
 
 After inspecting the exploratory results, we repeated the test of uninterrupted reproduction with 96 new sets of draws (23001 through 23096). We chose the amplitudes 20%, 22% and 24% and the correlations 0 and ±0.9 before those new runs. We counted histories completing 2,340 updates under the original stopping rule, without any further preparation. The paired positive and negative correlations have equal absolute excursions at every update. The two sources have the same probabilities for each level and the same entropy rate. The realized histograms can differ across finite samples.
+
+## A stronger smooth cycle
+
+After inspecting the eight histories, we added a comparison at 40% of mean irradiance. We kept the three-lifetime sinusoid, the ramp, the observation date, the preparation, the stopping rule and the 48 streams used in the original comparison. This distinguishes the effect of amplitude at fixed period from the effect of ordering at fixed levels. We retained the first seed for illustration and followed the original populations with mutation through 600 lifetimes or the first interruption. This additional comparison used the same draws as the original eight.
