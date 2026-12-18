@@ -1,0 +1,23 @@
+reference,treatment,quantity,histories,value,unit
+Figure 3,"gradual rise, original",uninterrupted histories,100,83,histories
+Figure 3,"gradual rise, additional",uninterrupted histories,1000,852,histories
+Figure 3,"delayed rise, original",uninterrupted histories,100,25,histories
+Figure 3,"delayed rise, additional",uninterrupted histories,1000,318,histories
+Figure S1,"living albedo, pauses allowed",median RMS temperature error,100,13.8,K
+Figure S1,"fixed gray signal, pauses allowed",median RMS temperature error,100,32.2,K
+Figure 7,"exposed, changed light",median RMS temperature error,83,1.81,K
+Figure 7,"control, changed light",median RMS temperature error,83,7.8,K
+Figure 7,"exposed, steady light",median RMS temperature error,83,1.66,K
+Figure 7,"control, steady light",median RMS temperature error,83,0.18,K
+Table S8,"smooth exposure, smooth test",median RMS temperature error,100,6.36,K
+Table S8,"alternating exposure, smooth test",median RMS temperature error,100,3.27,K
+Table S8,"smooth exposure, alternating test",median RMS temperature error,100,6.52,K
+Table S8,"alternating exposure, alternating test",median RMS temperature error,100,9.03,K
+Table S3,"clip, heritable",median pooled RMS temperature error,12,8.12,K
+Table S3,"clip, fixed 0.128",median pooled RMS temperature error,12,9.04,K
+Table S3,"reflect, heritable",median pooled RMS temperature error,12,8.05,K
+Table S3,"reflect, fixed 0.064",median pooled RMS temperature error,12,9.44,K
+S1.11,mixed,sustained split in mutation size,24,24,populations
+S1.11,"single, RMS matched",sustained split in mutation size,24,24,populations
+S1.11,"single, 50%",sustained split in mutation size,24,0,populations
+Figure 9,dim and bright,interval ends in the target band,108,27648,readings

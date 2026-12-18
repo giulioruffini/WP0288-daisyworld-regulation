@@ -1,0 +1,5 @@
+levels,move,hold,spread,runs,complete,match,with_pauses,majority,majority_with_pauses,missed,scheduled,matching_observations,observations,identified,tests,identified_complete,tests_complete,match30,match60
+4,3,3,1.659119493731486,48,40,0,0,0,0,24,288000,255,69120,3520,5760,2927,4800,0,0
+4,5,6,2.5000078147894786,48,0,0,0,0,0,24635,288000,3151,69120,2357,3120,0,0,0,0
+5,1,1,1.2546679005385002,48,48,0,0,0,0,0,288000,0,69120,3893,17280,3893,17280,0,0
+5,4,6,2.1459411373414485,48,0,0,0,0,0,11419,288000,6,69120,2857,3456,0,0,0,0

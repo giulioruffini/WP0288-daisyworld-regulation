@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite WP0288 for the study. Cite the repository and the commit used for a computational analysis."
+type: software
+title: "WP0288. The evolution of regulation in Daisyworld"
+authors:
+  - family-names: Ruffini
+    given-names: Giulio
+    orcid: "https://orcid.org/0000-0003-3084-0177"
+  - family-names: Solé
+    given-names: Ricard
+  - family-names: Castaldo
+    given-names: Francesca
+repository-code: "https://github.com/giulioruffini/WP0288-daisyworld-regulation"
+license: Apache-2.0
+keywords:
+  - Daisyworld
+  - Gaia
+  - temperature regulation
+  - evolution
+  - algorithmic information
+preferred-citation:
+  type: report
+  title: "The evolution of regulation in Daisyworld"
+  authors:
+    - family-names: Ruffini
+      given-names: Giulio
+      orcid: "https://orcid.org/0000-0003-3084-0177"
+    - family-names: Solé
+      given-names: Ricard
+    - family-names: Castaldo
+      given-names: Francesca
+  institution:
+    name: Barcelona Computational Foundation
+  number: "WP0288"
+  year: 2026

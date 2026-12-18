@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Daisyworld · Irradiance cycles and the distribution of shades · WP0288</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f42;--muted:#465e6e;--blue:#275994;--gold:#ab6c14;--line:#cbd6db;--paper:#f9faf7;--gray:#d8dfe4;--rust:#bb5024;--teal:#086f67}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:0 auto;padding:24px 0 38px}
+header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding:16px 0 0;gap:12px}
+.brand,.small{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
+.brand{display:flex;align-items:center;gap:10px}
+.small{color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.4rem,4.6vw,4.2rem);letter-spacing:-.043em;margin:19px 0 12px}
+.lead{max-width:81ch;font:clamp(1.05rem,1.58vw,1.3rem)/1.44 Georgia,serif;color:#304e61}
+.spread{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink);margin-top:28px}
+section{min-width:0;padding:24px 28px 20px 0}
+section+section{padding:24px 0 20px 28px;border-left:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,2.38vw,2rem);letter-spacing:-.023em;margin-bottom:10px}
+.num{font:600 .83rem/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;color:var(--teal);margin-right:9px;vertical-align:middle}
+.description{font-size:.955rem;min-height:3.1em;color:var(--muted)}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:17px 0 12px}
+.row label,.row .prompt{font-size:.9rem;font-weight:600}
+.controls{display:flex;gap:3px;background:#e4e9e9;border-radius:8px;padding:3px;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit;cursor:pointer;accent-color:var(--blue)}
+button{border:1px solid transparent;border-radius:6px;padding:6px 12px;background:transparent;font-size:.88rem;min-height:35px;font-weight:550}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+button:hover:not([aria-pressed=true]){background:white;border-color:#adbbc4}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg.plot{display:block;width:100%;height:auto;overflow:visible;margin:5px 0 9px;user-select:none;touch-action:manipulation}
+svg text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .axis{font-size:14px;fill:var(--muted)}
+svg .direct{font-size:15px;font-weight:620}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .frame{stroke:var(--muted);stroke-width:1;fill:none}
+#map{cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted);min-height:23px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-block;width:15px;height:11px;background:var(--gray);border-radius:1px}
+.blue{background:var(--blue)}
+.rust{background:var(--rust)}
+.dash{border:1px dashed var(--muted);background:#e8eff5}
+.step{height:3px;background:var(--blue)}
+#result,.insight{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;font-size:.98rem}
+strong{font-weight:620}
+#selection{margin-bottom:8px;font-size:.94rem}
+.precision{display:none;align-items:center;gap:8px;margin:9px 0;flex-wrap:wrap}
+.precision label{font-size:.875rem}
+select{appearance:auto;background:white;border-radius:6px;border:1px solid #aebdc6;min-height:36px;padding:3px}
+@media(any-pointer:coarse),(max-width:740px){.precision{display:flex}}
+#counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.count{border-top:4px solid var(--gray);padding:6px 0 0;font-size:.81rem;line-height:1.36;color:var(--muted)}
+.count b{display:block;font:normal 1.8rem Georgia,serif;color:var(--ink);margin-bottom:4px}
+#counts div:nth-child(2){border-color:var(--blue)}
+#counts div:last-child{border-color:var(--rust)}
+#times{margin:10px 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px}
+#times input{width:100%;min-width:0}
+#times button,.examples button{border:1px solid var(--line);min-width:36px}
+#times[hidden]{display:none}
+.examples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.examples span{font-size:.87rem;font-weight:550;margin-right:3px}
+.examples button{padding:3px 8px;min-height:33px}
+.hint{font-size:.84rem;margin-top:8px;color:var(--muted)}
+#histSummary{color:var(--ink);font-weight:600;margin-bottom:8px}
+#histDetail{color:var(--muted)}
+footer{border-top:1px solid var(--ink);padding-top:12px;font-size:.88rem;color:var(--muted)}
+details{padding:6px 0}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{margin:10px 0;max-width:100ch}
+footer>p{margin-top:8px}
+@media(max-width:940px){main{width:min(94%,660px)}.spread{display:block}section,section+section{padding:20px 0;border-left:none}section+section{border-top:1px solid var(--ink)}.description{min-height:0}h2{font-size:1.73rem}}
+@media(max-width:530px){main{width:91%;padding-top:13px}header{font-size:.72rem;align-items:flex-start}.brand,.small{letter-spacing:.055em;font-size:.68rem}.small{text-align:right;max-width:132px}.brand{gap:7px}.brand svg{flex-shrink:0}h1{font-size:2.28rem}.spread{margin-top:20px}.row{gap:7px}.controls{gap:2px}.controls button{padding:5px 8px;font-size:.795rem}.legend{gap:4px 11px;font-size:.78rem}svg text,svg .axis{font-size:17px}svg .direct{font-size:17px}.examples{gap:4px}.examples span{width:100%}#counts{gap:8px}.hint{font-size:.81rem}}
+@media print{body{background:white}main{width:100%}.spread{display:grid}section{break-inside:avoid}button{print-color-adjust:exact}section+section{padding-left:12px}.examples,.hint,#times{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="30" height="30" viewBox="-16 -16 32 32" aria-hidden="true">
+<defs><ellipse id="petal" rx="3.3" ry="7.5" cy="-8.1"/></defs>
+<g fill="#275994"><use href="#petal"/><use href="#petal" transform="rotate(-45)"/><use href="#petal" transform="rotate(-90)"/><use href="#petal" transform="rotate(-135)"/></g>
+<g fill="#abc2d3"><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/></g><circle r="5" fill="#e9a43e"/></svg>BCOM &nbsp;·&nbsp; Daisyworld</div>
+<div class="small">@@VERSION@@ &nbsp; / &nbsp; Figure&nbsp;4</div>
+</header>
+<h1>One peak or two in Daisyworld</h1>
+<p class="lead">Dark and light daisies can coexist when stellar irradiance changes slowly enough for each group to grow in turn, yet too fast for a single group to keep up by evolving its shade.</p>
+<p class="hint">One daisy lifetime averages ten updates. In each update, offspring replace 10% of the daisies. Amplitude measures how far stellar irradiance swings above and below its mean. At 50% amplitude the planet receives between half and one and a half times its mean irradiance.</p>
+<div class="spread">
+<section aria-labelledby="pop">
+<h2 id="pop"><span class="num">01</span>Shades within a population</h2>
+<p class="description" id="histIntro"></p>
+<div class="row"><div class="controls" id="mode" role="group" aria-label="Albedo histograms">
+<button data-v="0">Long and short</button><button data-v="1">One cycle</button><button data-v="2">Pooled</button>
+</div></div>
+<svg id="hist" class="plot" role="img" aria-labelledby="histTitle histDesc" viewBox="0 0 530 322"></svg>
+<div class="legend" id="histKey"></div>
+<div class="insight" aria-live="polite">
+<p id="histSummary"></p>
+<div id="times" hidden>
+<button id="back" aria-label="Previous observation">←</button>
+<input id="frame" type="range" min="0" max="7" step="1" value="0" aria-label="Observation within cycle 21">
+<button id="next" aria-label="Next observation">→</button></div>
+<p id="histDetail"></p></div>
+</section>
+<section aria-labelledby="gridtitle">
+<h2 id="gridtitle"><span class="num">02</span>Outcomes across populations</h2>
+<p class="description">Each cell represents 40 populations founded near gray. Select a cell to inspect the outcomes at that period and amplitude.</p>
+<div class="row"><span class="prompt">Mutation SD</span><div class="controls" id="mutation" role="group" aria-label="Standard deviation of mutation steps">
+<button data-v="0">0.004</button><button data-v="1">0.008</button><button data-v="2">0.016</button></div></div>
+<svg id="map" class="plot" role="group" tabindex="0" aria-label="Outcomes by cycle length and amplitude. Move the selection with the arrow keys." aria-describedby="selection mapHint" viewBox="0 0 530 322"></svg>
+<div class="legend"><span><i class="key"></i>Survived unsplit</span><span><i class="key blue"></i>Split</span><span><i class="key rust"></i>Reproduction ceased</span></div>
+<div class="precision">
+<label for="exactP">Lifetimes per cycle</label><select id="exactP"></select>
+<label for="exactA">Amplitude</label><select id="exactA"></select>
+</div>
+<div id="result" aria-live="polite" aria-atomic="true">
+<p id="selection"></p>
+<div id="counts"><div class="count"><b></b>Survived unsplit</div><div class="count"><b></b>Split</div><div class="count"><b></b>Reproduction ceased</div></div>
+</div>
+<div class="examples"><span>Lifetimes per cycle at ±49.6%</span><button data-p="375">37.5</button><button data-p="115">11.5</button><button data-p="35">3.5</button><button data-p="14">1.4</button></div>
+<p id="mapHint" class="hint">Select a cell or use the arrow keys. Shorter periods lie to the right. These are the measured frequencies. In Figure 4F, white curves mark where the interpolated split frequency reaches 50%.</p>
+</section>
+</div>
+<footer>
+<details><summary>Experiments and scoring</summary>
+<p><strong>Long and short cycles.</strong> Two populations of 40,000 daisies start with the same shades. Irradiance follows a sinusoid without added random fluctuations. Its amplitude rises to 50% of the mean over 360 lifetimes. The histograms show individual reflectivity, or albedo, after 800 lifetimes. Darker shades absorb more light.</p>
+<p><strong>One cycle.</strong> We sampled one population of 40,000 daisies eight times during a cycle of six lifetimes. Here the light also fluctuated randomly. The pooled distribution gives each observation equal weight. The dotted lines bound the uniform albedos that would put the planet at the growth optimum over the light levels in cycles 21–32.</p>
+<p><strong>Period and amplitude.</strong> This separate experiment used populations of 6,000 without added random fluctuations. The amplitude rose to its target over 360 lifetimes. Relative irradiance is the incoming flux divided by 917 W/m². Its mean is 1.26. A swing of 0.625 in relative irradiance is 49.6% of that mean. A run ended if the total reproductive weight fell below 10⁻⁹. We scored the survivors after replacement over updates with index greater than 8,000 minus four periods, up to 7,999. For long periods some of these updates occur while the cycles are still strengthening. SD is the standard deviation of the inherited change in albedo at birth.</p>
+<p><strong>Two peaks.</strong> The charts display 60 bins. For scoring we smooth 30 equal bins and measure the depth of the trough between the two highest qualifying peaks relative to the lower peak. Peaks at either boundary count. The map classifies a survivor as split when its average score exceeds 0.35. To assess regulation we measured temperature separately in Section 3.3.</p>
+</details>
+<p>WP0288 · Section 3.2 and Supplement S1.5. The histograms and map show separate experiments.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const z=@@DATA@@;
+const el=id=>document.getElementById(id);
+const blue="#275994", gray="#aebac3", ink="#172f42";
+const fmt=x=>x.toLocaleString("en-US");
+const pct=(x,total)=>100*x/total;
+const lifetimes=p=>fmt(p/z.lifetime);
+const amplitude=a=>pct(a,z.mean).toFixed(1)+"%";
+const percent=a=>{const n=a.reduce((x,y)=>x+y);return a.map(v=>pct(v,n))};
+const label=(x,y,s,anchor="middle",cls="axis")=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+const line=(x,y,x2,y2,cls="grid")=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" class="'+cls+'"/>';
+const press=(group,v)=>el(group).querySelectorAll('button').forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.v)===v));
+let mode=0, frame=0, rate=1, col=z.periods.indexOf(35), row=z.amps.indexOf(.625);
+function drawHistogram(){
+  press("mode",mode);
+  el("times").hidden=mode!==1;
+  let hist, title, detail, note, legend, desc;
+  if(mode===0){
+    hist=z.slow;
+    title="One population at each of two cycle lengths";
+    desc="The gray bars have one peak. The blue outline has separate peaks near albedos 0.14 and 0.86.";
+    el("histIntro").textContent="The same near-gray founders face cycles of 400 or 4 lifetimes. The histograms show their descendants after 800 lifetimes.";
+    legend='<span><i class="key" style="background:'+gray+'"></i>400 lifetimes per cycle</span><span><i class="key step"></i>4 lifetimes per cycle</span>';
+    note="Two peaks coexist in the short cycle.";
+    detail="In the long cycle, daisy shades cluster near gray. In the short cycle, dark and light daisies coexist. Each histogram counts 40,000 individuals.";
+  }else{
+    title=mode===1?"Albedos at observation "+(frame+1):"Albedos pooled across eight observations";
+    desc="Two peaks, one at low albedo and one at high albedo. Dotted lines show the limits for a uniform surface.";
+    hist=mode===1?z.observed[frame]:z.pooled;
+    el("histIntro").textContent="One cycle lasts six lifetimes. We sampled the same population eight times in cycle 21, with small random fluctuations added to the light.";
+    legend='<span><i class="key blue"></i>Daisy shades</span><span><i class="key dash"></i>Outside the uniform range</span>';
+    if(mode===1){
+      el("frame").value=frame;
+      el("frame").setAttribute("aria-valuetext","Observation "+(frame+1)+" of 8, update "+z.offsets[frame]+" of 60");
+      note="Observation "+(frame+1)+" of 8 · Update "+z.offsets[frame]+" · Score "+z.scores[frame].toFixed(3);
+      detail="Both peaks are present at every observation. The lowest score is "+Math.min(...z.scores).toFixed(3)+", above the 0.35 split criterion. The relative sizes of the two groups change through the cycle.";
+    }else{
+      const share=pct(z.outside,z.pooled.reduce((a,b)=>a+b)).toFixed(1);
+      note=share+"% of observed shades lie outside the dotted lines.";
+      detail="A uniform planet at the growth optimum would range in albedo from "+z.limits[0].toFixed(3)+" to "+z.limits[1].toFixed(3)+" over the observed range of irradiance. A mixture can give the planet a shade that few daisies possess.";
+    }
+  }
+  const X=t=>58+452*t,Y=t=>254-21.6*t;
+  let h='<title id="histTitle">'+title+'</title><desc id="histDesc">'+desc+'</desc>';
+  if(mode!==0){
+    for(const [a,b] of [[0,z.limits[0]],[z.limits[1],1]])
+      h+='<rect x="'+X(a)+'" y="38" width="'+(X(b)-X(a))+'" height="216" fill="#e6edf2"/>';
+  }
+  h+=label(58,21,"Daisies per bin (%)","start","direct");
+  for(let p=0;p<=10;p+=2) h+=line(58,Y(p),510,Y(p))+label(46,Y(p)+5,p,"end");
+  const values=percent(hist);
+  for(let j=0;j<60;j++){
+    h+='<rect class="bar" x="'+X(j/60)+'" y="'+Y(values[j])+'" width="'+(452/60-.4)+'" height="'+(254-Y(values[j]))+'" fill="'+(mode===0?gray:blue)+'"/>';
+  }
+  if(mode===0){
+    let d='M58 254';
+    percent(z.fast).forEach((v,j)=>d+=' V'+Y(v)+' H'+X((j+1)/60));
+    h+='<path d="'+d+' V254" fill="none" stroke="'+blue+'" stroke-width="2.65" stroke-linejoin="round"/>';
+    h+=label(X(.145),Y(5.55),"Dark","middle","direct")+label(X(.855),Y(5.55),"Light","middle","direct");
+  }else for(const v of z.limits) h+='<path d="M'+X(v)+' 38V254" stroke="'+ink+'" stroke-dasharray="3,4" stroke-width="1.7"/>';
+  h+=line(58,254,510,254,"frame");
+  for(const t of [0,.25,.5,.75,1]) h+=label(X(t),277,t);
+  h+=label(284,310,"Individual albedo");
+  el("hist").innerHTML=h;
+  el("histKey").innerHTML=legend;
+  el("histSummary").textContent=note;
+  el("histDetail").textContent=detail;
+}
+const nx=z.periods.length, ny=z.amps.length, left=66, width=444, topY=38, height=216;
+const dx=width/nx,dy=height/ny;
+const mx=j=>left+(nx-1-j)*dx, my=i=>topY+(ny-1-i)*dy;
+const palette=[[216,223,228],[39,89,148],[187,80,36]];
+function tally(i,j){
+  const s=z.split[rate][i][j],f=z.failed[rate][i][j];
+  return [z.n-s-f,s,f];
+}
+function drawMap(){
+  press("mutation",rate);
+  let h=label(left,21,"Amplitude (% of mean irradiance)","start","direct");
+  for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
+    const n=tally(i,j);
+    const color=[0,1,2].map(k=>Math.round(n.reduce((a,v,b)=>a+v*palette[b][k]/z.n,0))).join(",");
+    h+='<rect class="cell" data-i="'+i+'" data-j="'+j+'" x="'+mx(j)+'" y="'+my(i)+'" width="'+(dx+.18)+'" height="'+(dy+.18)+'" fill="rgb('+color+')" stroke="#ffffff" stroke-opacity=".14" stroke-width=".42"/>';
+  }
+  for(const i of [0,4,7,10,14]) h+=label(left-9,my(i)+dy/2+5,amplitude(z.amps[i]),"end");
+  for(const p of [4000,375,115,35,14,8]){
+    const j=z.periods.indexOf(p);
+    h+=line(mx(j)+dx/2,254,mx(j)+dx/2,260,"frame")+label(mx(j)+dx/2,277,lifetimes(p));
+  }
+  h+=label(left+width/2,310,"Cycle length (daisy lifetimes)");
+  el("map").innerHTML=h+'<g id="cursor" pointer-events="none"></g>';
+  mark();
+}
+el("exactP").replaceChildren(...z.periods.map((p,j)=>new Option(lifetimes(p),j)).reverse());
+el("exactA").replaceChildren(...z.amps.map((a,i)=>new Option(amplitude(a),i)));
+el("exactP").onchange=e=>{col=Number(e.target.value);mark()};
+el("exactA").onchange=e=>{row=Number(e.target.value);mark()};
+function mark(){
+  el("exactP").value=col;
+  el("exactA").value=row;
+  const x=mx(col)+dx/2, y=my(row)+dy/2;
+  el("cursor").innerHTML='<path d="M'+left+' '+y+'H'+(left+width)+' M'+x+' '+topY+'V254" stroke="#fff" stroke-width="1.4" stroke-dasharray="4,3"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="7" stroke="'+ink+'" stroke-width="5.5" fill="none"/>'+
+    '<circle cx="'+x+'" cy="'+y+'" r="7" stroke="white" stroke-width="2.8" fill="none"/>';
+  const n=tally(row,col);
+  el("selection").innerHTML="<strong>"+lifetimes(z.periods[col])+" lifetimes</strong> ("+fmt(z.periods[col])+" updates) · ±"+amplitude(z.amps[row])+" of the mean · "+z.n+" starts";
+  document.querySelectorAll("#counts b").forEach((b,k)=>b.textContent=n[k]);
+  document.querySelectorAll(".examples button").forEach(b=>b.setAttribute("aria-pressed",z.amps[row]===.625&&Number(b.dataset.p)===z.periods[col]));
+}
+function choose(group,cb){
+  el(group).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>cb(Number(b.dataset.v))));
+}
+choose("mode",v=>{mode=v;drawHistogram()});
+choose("mutation",v=>{rate=v;drawMap()});
+el("frame").addEventListener("input",e=>{frame=Number(e.target.value);drawHistogram()});
+el("next").onclick=()=>{frame=(frame+1)%8;drawHistogram()};
+el("back").onclick=()=>{frame=(frame+7)%8;drawHistogram()};
+el("map").addEventListener("click",e=>{
+  const target=e.target.closest(".cell");
+  if(target){row=Number(target.dataset.i);col=Number(target.dataset.j);mark()}
+});
+el("map").addEventListener("keydown",e=>{
+  const delta={ArrowRight:[0,-1],ArrowLeft:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];
+  if(!delta)return;
+  e.preventDefault();
+  row=Math.max(0,Math.min(ny-1,row+delta[0]));col=Math.max(0,Math.min(nx-1,col+delta[1]));
+  mark();
+});
+document.querySelectorAll(".examples button").forEach(b=>b.onclick=()=>{
+  row=z.amps.indexOf(.625);col=z.periods.indexOf(Number(b.dataset.p));mark();
+});
+drawHistogram();drawMap();
+</script>
+</body>
+</html>
