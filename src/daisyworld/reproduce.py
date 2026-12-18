@@ -111,7 +111,15 @@ def main():
         for path in sorted((regions/"data").glob("*.csv")):
             compare(path,regional_data/path.name)
     run(regions/"check.py",regional_data)
-    run(regions/"draw.py","--data",regional_data,"--out",base/"figures")
+    organization=regions/"organization.csv" if args.analysis_only else base/"organization.csv"
+    run(regions/"organization.py", *([] if args.analysis_only else ["--replay",organization,*workers]))
+    run(regions/"draw.py","--data",regional_data,"--organization",organization,"--out",base/"figures")
+    training=project/"experiments/training"
+    run(training/"pilot.py")
+    run(training/"analysis.py")
+    run(training/"entropies.py")
+    run(training/"continuity.py")
+    run(training/"draw.py","--out",base/"figures")
     diagrams = {
         "rules.pdf": HERE.parent/"tools/print_rules.py",
         "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",

@@ -32,13 +32,62 @@ def entries():
         yield ("Figure S1", name + ", pauses allowed", "median RMS temperature error",
                len(rows), round(median(float(r["rms"]) for r in rows), 1), "K")
 
+    regions = read(EXP / "regions/organization.csv")
+    samples = {}
+    for stage in ("cycles", "steady", "mixed"):
+        group = {r["seed"]: r for r in regions if r["stage"] == stage}
+        assert len(group) == 70
+        samples[stage] = group
+        yield ("Section 3.3", stage, "rapid corrections after two updates",
+               len(group), sum(int(r["rapid"]) for r in group.values()), "populations")
+        yield ("Section 3.3", stage, "median RMS temperature error after two updates",
+               len(group), round(median(float(r["two"]) for r in group.values()), 1), "K")
+    before, after = samples["steady"], samples["mixed"]
+    assert before.keys() == after.keys()
+    ratio = [float(after[i]["chi"]) / float(before[i]["chi"]) for i in before]
+    yield ("Section 3.3", "mixed / steady", "median of paired sensitivity ratios",
+           len(ratio), round(median(ratio), 2), "ratio")
+    for key in ["H2_given_region", "H50_given_region"]:
+        delta = [float(after[i][key]) - float(before[i][key]) for i in before]
+        yield ("S6.3", key, "median paired change in conditional entropy after mixing",
+               len(delta), round(median(delta), 2), "bits")
+
     rows = read(EXP / "paired/data/seeds.csv")
     for probe in ("changed", "steady"):
         batch = [r for r in rows if r["matched"] == "1" and r["probe"] == probe]
         for treatment, key in [("exposed", "gradual_rms"), ("control", "weather_rms")]:
-            yield ("Figure 7", treatment + ", " + probe + " light",
+            yield ("Figure 8", treatment + ", " + probe + " light",
                    "median RMS temperature error", len(batch),
                    round(median(float(r[key]) for r in batch), 2), "K")
+
+    gallery = read(EXP / "training/data/summary.csv")
+    for mode, name in [("1", "matched"), ("0", "original")]:
+        def by_seed(arm):
+            return {r["seed"]: float(r["chi"]) for r in gallery
+                    if r["history"] == arm and r["matched"] == mode}
+        smooth, rapid = by_seed("smooth"), by_seed("alternating")
+        assert smooth.keys() == rapid.keys() and len(rapid) == 48
+        ratios = [rapid[s] / smooth[s] for s in rapid]
+        yield ("Figure 10", "alternating / smooth, " + name,
+               "median of paired sensitivity ratios", len(ratios), round(median(ratios), 2), "ratio")
+        yield ("Figure 10", "alternating vs smooth, " + name,
+               "greater sensitivity after alternation", len(ratios), sum(x > 1 for x in ratios), "pairs")
+
+    bits = read(EXP / "training/data/entropies.csv")
+    for arm in ("smooth", "alternating"):
+        treatment = [row for row in bits if row["history"] == arm]
+        for col, measure in [("light", "light level"), ("matched", "matched shade")]:
+            yield ("S4.13", arm, "median entropy of " + measure, len(treatment),
+                   round(median(float(r[col]) for r in treatment), 2), "bits")
+
+    intervals = read(EXP / "training/data/continuity.csv")
+    for amp in (.20, .22, .24):
+        for rho, label in [(.9, "persistent"), (0, "independent"), (-.9, "alternating")]:
+            fresh = [x for x in intervals if int(x["seed"]) >= 23001
+                     and float(x["rho"]) == rho and float(x["amplitude"]) == amp]
+            assert len(fresh) == 96
+            yield ("S4.13", f"{label} light at {amp:.0%}", "uninterrupted to 234 lifetimes",
+                   len(fresh), sum(int(r["completed"]) == 2340 for r in fresh), "histories")
 
     rows = read(CORE / "ordering/tests.csv")
     labels = {"A": "alternating", "S": "smooth"}
@@ -65,7 +114,7 @@ def entries():
                sum(float(r["both"]) >= .90 for r in batch), "populations")
 
     archive = json.loads((CORE.parent / "results/gray/summary.json").read_text())["challenge"]
-    yield ("Figure 9", "dim and bright", "interval ends in the target band",
+    yield ("Figure 11", "dim and bright", "interval ends in the target band",
            108, archive["end"], "readings")
 
 

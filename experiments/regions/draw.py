@@ -1,4 +1,4 @@
-"""Figure S8. Regional and planetary distributions in one continuous history."""
+"""Draw the regional shade distributions and the paired placement tests."""
 import argparse
 import os
 from pathlib import Path
@@ -25,6 +25,40 @@ mpl.rcParams.update({
     "xtick.color": SLATE, "ytick.color": SLATE, "axes.linewidth": .65,
     "axes.spines.right": False, "axes.spines.top": False, "axes.axisbelow": True,
     "pdf.fonttype": 42, "savefig.facecolor": "white"})
+
+
+def draw_organization(args):
+    """Compare two measures of variance in the same paired light tests."""
+    d = pd.read_csv(args.organization)
+    before, after = [d.loc[d.stage == name].set_index("seed").sort_index()
+                     for name in ("steady", "mixed")]
+    assert len(before) == 70 and before.index.equals(after.index)
+    np.testing.assert_allclose(before.variance, after.variance, rtol=0, atol=1e-14)
+    assert (after.two < before.two).all()
+    fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(6.15, 2.92))
+    fig.subplots_adjust(left=.108, right=.985, bottom=.197, top=.740, wspace=.115)
+    for ax, col, title in zip(axes, ("variance", "within"),
+                              ("A   Whole planet", "B   Within regions")):
+        ax.set_title(title, fontsize=10.4, fontweight="bold", pad=6)
+        ax.plot(np.vstack([before[col], after[col]]), np.vstack([before.two, after.two]),
+                color="#BACAD1", lw=.48, zorder=1)
+        for group, marker, color, label in [
+                (before, "s", SIENNA, "Original locations"),
+                (after, "o", TEAL, "After mixing")]:
+            ax.scatter(group[col], group.two, s=12, c=color, marker=marker,
+                       lw=.28, edgecolors="white", zorder=3, label=label)
+        ax.set(xlim=(-.003, .178), ylim=(0, 10), xticks=[0, .04, .08, .12, .16],
+               xticklabels=["0", "0.04", "0.08", "0.12", "0.16"], yticks=range(0, 11, 2))
+        ax.tick_params(pad=2, length=2)
+        ax.grid(axis="y", color="#E1EBEF", lw=.5)
+    axes[0].set_ylabel("Error after two updates (K)")
+    fig.text(.546, .032, "Variance of individual albedo", ha="center", va="bottom")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(.54, 1.012),
+               ncol=2, frameon=False, handletextpad=.1, markerscale=1.6, columnspacing=2.2)
+    fig.canvas.draw()
+    fig.savefig(args.out / "organization.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
 
 
 def main(args):
@@ -73,11 +107,13 @@ def main(args):
     args.out.mkdir(exist_ok=True, parents=True)
     fig.savefig(args.out / "regions.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
+    draw_organization(args)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--organization", type=Path, default=HERE / "organization.csv")
     parser.add_argument("--data", type=Path, default=HERE / "data")
     parser.set_defaults(check=None)
     main(parser.parse_args())

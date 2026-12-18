@@ -6,7 +6,7 @@ Giulio Ruffini, Ricard Solé and Francesca Castaldo
 
 Can competition among initially identical gray daisies produce a population that
 corrects a change in planetary temperature? This guide covers the
-[public model and simulated observations](https://github.com/giulioruffini/WP0288-daisyworld-regulation/tree/b3fc1d3b35aebba77b0d6a544c6467b92d595ff7)
+[public model and simulated observations](README.md)
 in WP0288. The [experiment guide](EXPERIMENTS.md) indexes the figures and tables.
 
 **Example request for an AI assistant**
@@ -39,10 +39,11 @@ deviation measures variation around the observed mean.
 |---|---|---|
 | Figures 3–4 | With identical founders, reproduction continued throughout 46 cycles in 83 of 100 histories with a gradual rise in amplitude and 25 of 100 with a delayed rise. | [Exposure schedules](src/daisyworld/founders.py) and [records](src/daisyworld/data/founders.csv). Select `founder=identical` and sum `complete` for `gradual` and `late` separately. The [survey](src/daisyworld/phase.py) measures coexistence separately. |
 | Figures 5–6 and S1 | How much does temperature error change when growth receives the signal from a fixed gray surface instead of the changing population? | [Feedback intervention](experiments/controls/coupled.py) and [observations](experiments/controls/data/coupled.csv). This control permits pauses in reproduction. |
-| Figures 7–8 | At equal starting albedo, prior cycles reduced error after a change in light but increased it under steady light. | [Paired tests](experiments/paired/transfer.py) and [errors](experiments/paired/data/seeds.csv). Select `matched=1` and compare the two columns within each of 83 pairs for each probe. The [longitudinal tests](experiments/learning/readings.py) follow copies through exposure, withdrawal and replay. |
+| Figures 8–9 | At equal starting albedo, prior cycles reduced error after a change in light but increased it under steady light. | [Paired tests](experiments/paired/transfer.py) and [errors](experiments/paired/data/seeds.csv). Select `matched=1` and compare the two columns within each of 83 pairs for each probe. The [longitudinal tests](experiments/learning/readings.py) follow copies through exposure, withdrawal and replay. |
 | Table S8 | Which exposure gives lower error when the test alternates rapidly or slowly? | [Worked check below](#the-duration-of-a-change-can-reverse-the-ranking). Both groups experienced cycles. |
-| Figure S10 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
-| Figure 9 and S5 | Can the light sequence be recovered from the albedo record? | [Decoder](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
+| Figures 7 and S10 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
+| Figure 10 and S4.12–S4.13 | Can different sequences of the same irradiances produce different responses at the same temperature? | [Eight exposure histories](experiments/training/), [per-population results](experiments/training/data/summary.csv) and [time order and entropy](#the-order-of-the-light-levels). The sensitivities are expected changes in albedo per kelvin. |
+| Figure 11 and S5 | Can the light sequence be recovered from the albedo record? | [Decoder](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
 | Tables S14–S17 | Can recruitment in one region affect the next planetary temperature? Can an observer predict it? | [Regional interventions](experiments/regions/implicit.py) and [forecast errors](experiments/regions/data/scores.csv). The [forecast test](experiments/regions/score.py) scores an observer on new histories. It cannot establish that daisies compute an explicit forecast. |
 | Table S3 | Does inherited mutation size reduce error over a changing climate? | [Simulation](experiments/studies/mutator/across.py) and [observations](experiments/studies/mutator/across.csv). Compare the same 12 streams within each boundary rule. The ranking applies to the tested schedule and eight fixed alternatives. |
 
@@ -109,9 +110,61 @@ redistribution all 100 did. Check `2 * two <= initial` directly for each row.
 The error pools a brightening and a dimming of 12%. The result concerns the
 location of the available variation under local recruitment.
 
+Section 3.3 and Figure S10 restrict the comparison to the 70 histories with
+uninterrupted reproduction. Figure 7 illustrates one of them (seed 323).
+[The paired table](experiments/regions/organization.csv) has three rows per
+seed. Compare the end of exposure (`cycles`), 36 lifetimes at mean light
+(`steady`) and a shuffled copy of the latter (`mixed`). The global histogram
+is identical only for the last two. The initial error and the errors one and
+two updates later are in kelvin. The column `chi` measures the expected
+change in albedo per kelvin of warming at the optimum. Divide the mixed
+sensitivity by the unmixed one **within each seed** and take the median
+(4.62). The ratio of the two medians estimates a different quantity.
+
+The [calculation](experiments/regions/organization.py) checks this derivative
+numerically. It also recomputes the trials with the planetary mean in the
+local temperature formula during testing only (`planet_two` and
+`planet_rapid`). The columns `H2` and `H50` describe a randomly drawn
+daisy's shade in two classes or 50 bins. The corresponding
+`_given_region` columns average the two regional entropies with weights
+5/8 and 3/8. All entropies are in bits. To reconstruct the 70 histories
+and check every row against the archive, choose a new output file and run
+
+```sh
+python3 experiments/regions/organization.py --replay replay-regions.csv --workers 4
+```
+
+## The order of the light levels
+
+For [Figure 10](figures/training.pdf), compare the histories called `smooth`
+and `alternating` in [the response table](experiments/training/data/summary.csv).
+Pair them by seed and matching condition. The slope ratio for each pair is
+`chi` in the alternating history divided by `chi` in the smooth one.
+The median of the 48 ratios is 9.55 after matching each mean to founding
+gray and 8.47 with the means obtained at the end of preparation. The
+figure uses the first seed. These 48 pairs start from gray, whereas
+the 100 pairs in Table S8 first share a history of smooth cycles.
+
+[The entropy calculation](experiments/training/entropies.py) samples a
+light reading in time and a daisy in space. Check the histogram bin
+widths and the sampling window before comparing the numbers. At full
+amplitude the two periodic sources have the same block entropies for
+all lengths. Their lag-one correlations have opposite signs. The
+[noise experiment](experiments/training/sources.py) also compares
+matched entropy rates for positive and negative correlations.
+
+In the [replication](experiments/training/data/continuity.csv), use
+seeds 23001 through 23096 and count histories with `completed=2340`
+in each amplitude and correlation group. The first 48 seeds in each
+group check the original observations. In [the exploratory table](experiments/training/data/sources.csv)
+any positive `skipped` count puts the corresponding end state in the
+variant that allows a pause in reproduction. The uninterrupted histories
+are the appropriate denominator for statements about the main model
+after exposure. To estimate the chance of finishing, keep all starts.
+
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [22 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [48 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes

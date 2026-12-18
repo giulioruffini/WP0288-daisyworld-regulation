@@ -80,7 +80,7 @@ def main():
     parser.add_argument("--independent", action="store_true", help="Run the independent implementations of the timing and level tests.")
     parser.add_argument("--map", choices=["sample", "all"], help="Replay six or all 990 settings in the period survey.")
     parser.add_argument("--redraw-artwork", action="store_true", help="Rebuild the two diagrams with the TeX fonts and librsvg.")
-    parser.add_argument("--simulate", nargs="+", choices=["modifiers", "learning", "extensions", "feedback", "levels", "controls", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
+    parser.add_argument("--simulate", nargs="+", choices=["modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
     args = parser.parse_args()
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         parser.error("Enable Python assertions by unsetting PYTHONOPTIMIZE and running without -O.")
@@ -105,8 +105,8 @@ def main():
         if checksum(figures / page) != checksum(ROOT / "figures" / page):
             raise ValueError("The offline irradiance explorer differs from its reference copy.")
         originals = sorted((ROOT / "figures").glob("*.pdf"))
-        if len(originals) != 19:
-            raise ValueError("Expected 19 figures.")
+        if len(originals) != 21:
+            raise ValueError("Expected 21 figures.")
         different = []
         import pymupdf
         for p in originals:
@@ -119,7 +119,7 @@ def main():
         if different:
             print("PDF encoding or rendering differs. Inspect the following figures:", different)
         else:
-            print("All 19 figure PDFs matched byte for byte.")
+            print("All 21 figure PDFs matched byte for byte.")
         if args.independent or args.full:
             independent(args.workers)
         if args.map:

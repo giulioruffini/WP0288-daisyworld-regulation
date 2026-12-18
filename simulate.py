@@ -33,7 +33,19 @@ def additional(run, exp, folder, n, requested):
     workers = ["--workers", n]
     selected = set(requested)
     if "all" in selected:
-        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls"}
+        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training"}
+
+    if "training" in selected:
+        study = exp / "training"
+        target = folder / "training"
+        run(study, "pilot.py", "--replay", folder / "training-pilot.csv", *workers)
+        run(study, "simulate.py", target, *workers)
+        run(study, "analysis.py", "--data", target, "--out", target / "summary.csv")
+        run(study, "sources.py", target / "sources.csv", *workers)
+        run(study, "entropies.py", "--data", target, "--out", target / "entropies.csv")
+        run(study, "continuity.py", "--out", target / "continuity.csv", *workers)
+        check_folder(study / "data", target,
+                     ("*.npz", "summary.csv", "sources.csv", "entropies.csv", "continuity.csv"))
 
     if "modifiers" in selected:
         target = folder / "modifiers"

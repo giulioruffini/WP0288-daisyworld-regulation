@@ -12,8 +12,10 @@ An exposure changes a population over time. A test starts from a copy at a speci
 | Figure 3 | Reproduction during two rates of onset, withdrawal and return | [Founder treatments](src/daisyworld/founders.py), [identical founders](src/daisyworld/gray.py), [additional starts](experiments/studies/more_starts/), [time courses](src/daisyworld/data/gray/) |
 | Figure 4 | How amplitude, period, initial diversity and mutation size affect coexistence | [Survey](src/daisyworld/phase.py), [counts](src/daisyworld/data/phase/), [denser samples](experiments/checks/denser_sampling/), [explorer](src/daisyworld/companion.py) |
 | Figures 5 and 6 | Radiative balance, temperature-dependent growth and changes in albedo | [Growth](src/daisyworld/growth.py), [feedback](src/daisyworld/response.py), [controls](experiments/controls/) |
-| Figures 7 and 8 | Response to new changes in light, repeated at different exposure dates | [Paired populations](experiments/paired/), [tests through time](experiments/learning/), [independent checks](experiments/studies/learning_curve/) |
-| Figure 9 | Temperature classes and the albedo record under unfamiliar binary sequences | [Binary tests](src/daisyworld/binary.py), [codes](src/daisyworld/coding.py), [regulated records](src/daisyworld/results/gray/information.csv) |
+| Figure 7 and S6.3 | Shuffling the same daisies between two regions that share a temperature | [Shade histograms](experiments/regions/data/profiles.csv), [paired measurements](experiments/regions/organization.csv), [sensitivity and entropy](experiments/regions/organization.py) |
+| Figures 8 and 9 | Response to new changes in light, repeated at different exposure dates | [Paired populations](experiments/paired/), [tests through time](experiments/learning/), [independent checks](experiments/studies/learning_curve/) |
+| Figure 10 | Response to the same temperature after eight different light histories | [Light, populations and response curves](experiments/training/), [plot](figures/training.pdf) and [response table](experiments/training/data/summary.csv) |
+| Figure 11 | Temperature classes and the albedo record under unfamiliar binary sequences | [Binary tests](src/daisyworld/binary.py), [codes](src/daisyworld/coding.py), [regulated records](src/daisyworld/results/gray/information.csv) |
 
 The gray treatment uses the identical founders in [data/gray](src/daisyworld/data/gray/). The files directly under [data](src/daisyworld/data/) also include a comparison with founders sampled over a narrow range of shades. Some archived column names use `generation` for one update. The label `seasonal` identifies periodic stellar irradiance. Neither assigns a calendar duration. Figure 3C illustrates the distribution at a different mean and amplitude from the survival comparison. [The simulator](src/daisyworld/switch.py) generates that illustration on demand.
 
@@ -29,8 +31,10 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | S4.1–S4.5, Figures S4–S6, Table S6 | When does a rapid response appear and disappear? | [Re-exposure](src/daisyworld/rechallenge.py), [separation](src/daisyworld/contrast.py), [timing](src/daisyworld/response_times.py), [recovery](experiments/recovery/), [successive tests](experiments/learning/) |
 | S4.6–S4.8, Tables S7 and S8 | Does the best response depend on how long the disturbance lasts? | [Period tests and linear response](experiments/timing/), [ordering](src/daisyworld/ordering.py), [3,600 tests](src/daisyworld/data/ordering/) |
 | S4.9–S4.11, Table S9 | How do entry conditions, ancestry and rapid cycles affect the response? | [Binary trials](src/daisyworld/binary.py), [rapid cycles](experiments/fast_cycles/residual.py), [checks](experiments/fast_cycles/check_clocks.py), [prior histories](experiments/dynamics/) |
+| S4.12–S4.13 | Do the entropies of starlight and shade determine sensitivity? | [Design](experiments/training/design.md), [entropy checks](experiments/training/entropies.py), [random light](experiments/training/sources.py), [independent repeat](experiments/training/continuity.py) |
 | S5, Figures S7–S9, Tables S10–S13 | What can an observer reconstruct from the temperature and albedo records? | [Regulator diagram](src/daisyworld/regulator.py), [observation timing](experiments/intervals/), [partial feedback](experiments/controls/), [multiple levels](experiments/levels/) |
-| S6, Figure S10, Tables S14–S17 | Can recruitment in one region correct a disturbance in another? | [Regional model](experiments/regions/planet.py), [trials](experiments/regions/run.py), [forecast scoring](experiments/regions/score.py), [next temperature](experiments/regions/implicit.py) |
+| Figure S10 | Across matched populations, how does local variation relate to temperature error? | [Paired figure](experiments/regions/draw.py) and [regional checks](README_AI.md#the-same-shades-in-different-regions) |
+| S6, Tables S14–S17 | Can recruitment in one region correct a disturbance in another? | [Regional model](experiments/regions/planet.py), [trials](experiments/regions/run.py), [forecast scoring](experiments/regions/score.py), [next temperature](experiments/regions/implicit.py) |
 
 ## Inherited mutation size
 
@@ -55,7 +59,8 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate modifiers --out output-m` | Regenerate the changing-climate, four-category, single-cycle, mixed-cycle and withdrawal comparisons in S1.11 |
 | `python3 reproduce.py --simulate learning extensions --out output-l` | Regenerate the repeated tests, additional starts and the pilot in S1.10 |
 | `python3 reproduce.py --simulate feedback levels controls --out output-f` | Regenerate the thermal and recovery experiments, multiple irradiance levels and robustness checks |
-| `python3 reproduce.py --simulate all --out output-s` | Run all six additional batches |
+| `python3 reproduce.py --simulate training --out output-t` | Repeat the pilot, Figure 10, the white and correlated light experiments and the independent check of uninterrupted reproduction |
+| `python3 reproduce.py --simulate all --out output-s` | Run all seven additional batches |
 
 [simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons. For a targeted repetition of the rapid-cycle experiment in Table S9, run `python3 experiments/fast_cycles/residual.py DESTINATION` with a fresh destination. The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.
 
