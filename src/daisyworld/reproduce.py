@@ -120,6 +120,8 @@ def main():
     run(training/"entropies.py")
     run(training/"continuity.py")
     run(training/"draw.py","--out",base/"figures")
+    mutation=project/"experiments/modifier"
+    run(mutation/"draw_split.py","--out",base/"figures")
     diagrams = {
         "rules.pdf": HERE.parent/"tools/print_rules.py",
         "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",

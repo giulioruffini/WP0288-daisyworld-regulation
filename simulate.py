@@ -47,17 +47,24 @@ def additional(run, exp, folder, n, requested):
         check_folder(study / "data", target,
                      ("*.npz", "summary.csv", "sources.csv", "entropies.csv", "continuity.csv"))
 
-    if "modifiers" in selected:
+    if selected & {"profiles", "modifiers"}:
         target = folder / "modifiers"
         target.mkdir()
+        study = exp / "modifier"
+        run(study, "split_course.py", "--replay", target / "split_course.npz")
+        run(study, "confirm_hybrid.py", target / "confirm_hybrid.csv", "--run",
+            "--profiles", target / "final_profiles.npz", *workers)
+        for f in ("split_course.npz", "confirm_hybrid.csv", "final_profiles.npz"):
+            compare(study / f, target / f)
+
+    if "modifiers" in selected:
         scan = exp / "studies" / "mutator"
         for name in ("across", "four_detail"):
             f = name + ".csv"
             run(scan, name + ".py", target / f)
             compare(scan / f, target / f)
         compare(scan / "four_detail.npz", target / "four_detail.npz")
-        study = exp / "modifier"
-        for name in ("hybrid", "confirm_hybrid", "readout"):
+        for name in ("hybrid", "readout"):
             f = name + ".csv"
             run(study, name + ".py", target / f, "--run", *workers)
             compare(study / f, target / f)

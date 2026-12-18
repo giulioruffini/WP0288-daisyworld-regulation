@@ -72,7 +72,7 @@ def tables(folder):
     g=t.groupby("generation")
     r=h.groupby("scale")
     assert len(g)==34 and len(r)==22 and g.size().eq(108).all() and r.size().eq(108).all()
-    # Only strictly positive dates up to 180 lifetimes appear in Figure S4A.
+    # Only strictly positive dates up to 180 lifetimes appear in Figure S6A.
     checkpoints=((450,108,68),(480,108,53),(840,106,3),(900,99,4),
                  (1020,71,1),(1080,50,0))
     for step,peaks,completed in checkpoints:

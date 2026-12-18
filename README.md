@@ -39,7 +39,7 @@ All data are simulated. The main treatment starts with 8,000 identical gray dais
 
 A history in the main experiment stops if no parent has sufficient reproductive weight. In specified extensions, adults remain in place and recruitment can resume. Counts of histories with uninterrupted reproduction, the presence of two peaks and temperature error measure different outcomes. In the [two-region test](README_AI.md#the-same-shades-in-different-regions), the west and east share a climate. Each vacancy goes to the offspring of a local parent. Moving the same daisies between regions changes which shades compete for each site while keeping the planet's initial reflectivity fixed.
 
-The [guide](EXPERIMENTS.md#inherited-mutation-size) describes the separate tests of inherited mutation size.
+When the spread of offspring shades is itself inherited, [Figure S3](figures/mutation_profiles.pdf) compares the distributions of shade and mutation size in 72 histories. [Figure S4](figures/mutation_shade.pdf) shows which combinations occur in individual daisies. The [guide](EXPERIMENTS.md#inherited-mutation-size) links the plots to their data. Use `python3 reproduce.py --simulate profiles --out output-p` to repeat both experiments from seed.
 
 ## Citation and licenses
 

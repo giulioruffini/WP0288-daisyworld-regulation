@@ -14,17 +14,36 @@ import hybrid as h
 FRESH = range(12, 36)
 SIGNALS = ("both_0", "slow_rms", "slow_peak")
 
+SIZE_EDGES = np.geomspace(h.p.LOW, h.p.HIGH, 31)
+SHADE_EDGES = np.linspace(0, 1, 41)
 
-def generate(path, workers):
+
+def final_profile(job):
+    """Count the adults immediately after the final replacement."""
+    row, a, m = h.run(job, return_state=True)
+    return row, np.histogram(m, SIZE_EDGES)[0], np.histogram(a, SHADE_EDGES)[0]
+
+
+def generate(path, workers, profiles=None):
+    if profiles is not None and (profiles.exists() or path == profiles):
+        raise FileExistsError(profiles)
+    saved = []
     jobs = [(wave, "reflect", seed, None) for seed in FRESH for wave in SIGNALS]
     with path.open("x", newline="") as f, ProcessPoolExecutor(workers) as pool:
         out = csv.DictWriter(f, fieldnames=h.FIELDS, lineterminator="\n")
         out.writeheader()
-        for i, row in enumerate(pool.map(h.run, jobs), 1):
+        for i, (row, size, shade) in enumerate(pool.map(final_profile, jobs), 1):
+            saved.append((size, shade))
             out.writerow(row)
             if i % 12 == 0:
                 f.flush()
                 print(i, "histories", flush=True)
+    if profiles is not None:
+        sizes, shades = zip(*saved, strict=True)
+        with profiles.open("xb") as target:
+            np.savez_compressed(target, sizes=np.stack(sizes), shades=np.stack(shades),
+                                seeds=np.array([j[2] for j in jobs]),
+                                waves=np.array([j[0] for j in jobs]))
 
 
 def check(rows):
@@ -50,7 +69,10 @@ if __name__ == "__main__":
     cli.add_argument("file", type=Path)
     cli.add_argument("--run", action="store_true")
     cli.add_argument("--workers", type=int, default=3)
+    cli.add_argument("--profiles", type=Path, help="Also write final shade and mutation-size counts during --run.")
     cmd = cli.parse_args()
+    if cmd.profiles is not None and not cmd.run:
+        cli.error("--profiles requires --run")
     if cmd.run:
-        generate(cmd.file, cmd.workers)
+        generate(cmd.file, cmd.workers, cmd.profiles)
     check(h.read(cmd.file))

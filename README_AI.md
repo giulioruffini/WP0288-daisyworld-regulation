@@ -41,10 +41,11 @@ deviation measures variation around the observed mean.
 | Figures 5–6 and S1 | How much does temperature error change when growth receives the signal from a fixed gray surface instead of the changing population? | [Feedback intervention](experiments/controls/coupled.py) and [observations](experiments/controls/data/coupled.csv). This control permits pauses in reproduction. |
 | Figures 8–9 | At equal starting albedo, prior cycles reduced error after a change in light but increased it under steady light. | [Paired tests](experiments/paired/transfer.py) and [errors](experiments/paired/data/seeds.csv). Select `matched=1` and compare the two columns within each of 83 pairs for each probe. The [longitudinal tests](experiments/learning/readings.py) follow copies through exposure, withdrawal and replay. |
 | Table S8 | Which exposure gives lower error when the test alternates rapidly or slowly? | [Worked check below](#the-duration-of-a-change-can-reverse-the-ranking). Both groups experienced cycles. |
-| Figures 7 and S10 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
+| Figures 7 and S12 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
 | Figure 10 and S4.12–S4.13 | Can different sequences of the same irradiances produce different responses at the same temperature? | [Nine exposure histories](experiments/training/), [per-population results](experiments/training/data/summary.csv) and [time order and entropy](#the-order-of-the-light-levels). The sensitivities are expected changes in albedo per kelvin. |
 | Figure 11 and S5 | Can the light sequence be recovered from the albedo record? | [Decoder](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
 | Tables S14–S17 | Can recruitment in one region affect the next planetary temperature? Can an observer predict it? | [Regional interventions](experiments/regions/implicit.py) and [forecast errors](experiments/regions/data/scores.csv). The [forecast test](experiments/regions/score.py) scores an observer on new histories. It cannot establish that daisies compute an explicit forecast. |
+| Figures S3–S4 | Does a split in mutation size imply a split in shade? | [Separate histograms](figures/mutation_profiles.pdf) and [joint histograms](figures/mutation_shade.pdf). The [replay guide](EXPERIMENTS.md#inherited-mutation-size) distinguishes the 72 confirmation runs from the two illustrated populations. Four occupied categories do not establish four separate populations. |
 | Table S3 | Does inherited mutation size reduce error over a changing climate? | [Simulation](experiments/studies/mutator/across.py) and [observations](experiments/studies/mutator/across.csv). Compare the same 12 streams within each boundary rule. The ranking applies to the tested schedule and eight fixed alternatives. |
 
 ## The duration of a change can reverse the ranking
@@ -110,7 +111,7 @@ redistribution all 100 did. Check `2 * two <= initial` directly for each row.
 The error pools a brightening and a dimming of 12%. The result concerns the
 location of the available variation under local recruitment.
 
-Section 3.3 and Figure S10 restrict the comparison to the 70 histories with
+Section 3.3 and Figure S12 restrict the comparison to the 70 histories with
 uninterrupted reproduction. Figure 7 illustrates one of them (seed 323).
 [The paired table](experiments/regions/organization.csv) has three rows per
 seed. Compare the end of exposure (`cycles`), 36 lifetimes at mean light

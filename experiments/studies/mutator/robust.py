@@ -27,7 +27,7 @@ def score(m, low, high):
     return float(sw.distribution(np.clip(x, 0, 1))[0])
 
 
-def run(job):
+def run(job, *, observe=None):
     light_name, af, ps, as_, version, linked, low, high, mode, seed = job
     rng = np.random.default_rng([2026, 1218, 8, int(1000 * af), ps, seed])         # the same stream for every version
     a, m = np.full(N, sw.OPT), np.full(N, START)
@@ -36,6 +36,8 @@ def run(job):
     marks = {STEPS - 3 * ps + round(k * ps / 8): k for k in range(24)}
     scores, shares, temps, skipped, kept = [], [], np.empty(STEPS), 0, {}
     for j in range(STEPS):
+        if observe is not None:
+            observe(j, a, m)  # Adults before replacement. The observer consumes no random draws.
         if j in marks:
             scores.append(score(m, low, high))
             shares.append(float(np.mean(m > CUT)))

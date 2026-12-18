@@ -24,7 +24,7 @@ CONDITIONS = [(f, s) for f in (.504, .54, .58) for s in (.14, .18, .22)]
 SEEDS = range(12)
 
 
-def run(job):
+def run(job, *, observe=None):
     f, s, seed = job[:3]
     keep = job[3] if len(job) > 3 else seed == 0
     rng = np.random.default_rng([2026, 1218, 11, int(1000 * f), int(1000 * s), seed])
@@ -34,6 +34,8 @@ def run(job):
     marks = {STEPS - 3 * P + round(k * P / 8): k for k in range(24)}
     ok_cells, ok_split, shares, temps, skipped, kept = [], [], [], np.empty(STEPS), 0, {}
     for j in range(STEPS):
+        if observe is not None:
+            observe(j, a, m)  # Adults before replacement. The observer consumes no random draws.
         if j in marks:
             big, dark, lite = m > CUT, a < .4, a > .6
             cell = [np.mean(dark & ~big), np.mean(lite & ~big), np.mean(dark & big), np.mean(lite & big)]
