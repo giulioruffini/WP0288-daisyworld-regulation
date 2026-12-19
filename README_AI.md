@@ -111,7 +111,7 @@ redistribution all 100 did. Check `2 * two <= initial` directly for each row.
 The error pools a brightening and a dimming of 12%. The result concerns the
 location of the available variation under local recruitment.
 
-Section 3.3 and Figure S12 restrict the comparison to the 70 histories with
+Figure 7 and Figure S12 restrict the comparison to the 70 histories with
 uninterrupted reproduction. Figure 7 illustrates one of them (seed 323).
 [The paired table](experiments/regions/organization.csv) has three rows per
 seed. Compare the end of exposure (`cycles`), 36 lifetimes at mean light
@@ -134,6 +134,45 @@ and check every row against the archive, choose a new output file and run
 ```sh
 python3 experiments/regions/organization.py --replay replay-regions.csv --workers 4
 ```
+
+## Competition, communication and the deadline
+
+For the additional test in S6.3, the [regional table](experiments/competition/data/regions.csv)
+uses 70 uninterrupted histories from the first batch and 62 from a repeat.
+Select `rule=pair`, `reference=regional` and `time=360`. Each history has
+only two fixed shades. Count `2 * two <= initial` before redistribution and
+`2 * mixed_two <= initial` afterward. The totals are 60 and 132. Inspect
+`within` for the 72 that recover. The two lineages still exist, but no
+region has both. Switching to `reference=planetary` changes the offset
+during the preceding 360 updates, with the original rule restored for the
+test. All 132 then respond rapidly before redistribution.
+
+The [western intervention](experiments/competition/data/summary.csv)
+in S6.1 uses all 200 starts, including pauses. The experimenter changes
+only the west under constant light. Both trials must reach the temperature
+band after **one** replacement update. Read `live` at `cycle46` and
+`steady`. With the actual temperature, 198 pairs succeeded after cyclic
+exposure and none after steady light. At both dates `E_sign_trials=400`
+counts changes in the corrective direction in the east, two per pair.
+`masked` uses the temperature a gray west would have produced.
+`uniform` chooses parents uniformly in the east. Inspect `other` to see
+what happens when the east receives the other trial’s temperature.
+
+The [slope comparison](experiments/competition/data/slopes.csv) holds the
+eastern population fixed at the start. Only the western mean changes to bring
+the planetary temperature to the optimum. For each stage take the median
+of the absolute values in `copy`. Divide the median for `cycle46` by the
+median for `steady`. The ratio is 44.91. This derivative describes a small
+change at the optimum. Use the paired observations above for the larger
+changes, where some daisies lose all reproductive weight.
+
+S5.7 asks whether the last reading tells us how quickly the planet can
+correct another change. In [the tests on copies](experiments/competition/data/probes.csv)
+compare `two` and `nine` with half of `onset` for each history. At interval
+256 the counts are 0 and 106 out of 108. For the [endpoint records](experiments/competition/endpoints.py),
+the original 108 populations experienced 84 distinct sequences. A new
+sequence for each population gave 108 distinct sequences, one temperature
+outside the band and no incorrect albedo signs.
 
 ## The order of the light levels
 
@@ -173,9 +212,25 @@ variant that allows a pause in reproduction. The uninterrupted histories
 are the appropriate denominator for statements about the main model
 after exposure. To estimate the chance of finishing, keep all starts.
 
+The [matched cycles](experiments/competition/data/counts.csv) in S1.5
+form a different comparison. Use `bins=40` at `end=9030` and `end=18060`.
+The label `cycles` counts cycles per 301 updates. In each block the 301
+readings agree after sorting. Use `usual` for the most common number of
+simultaneous groups. A terminal census or a histogram pooled over a cycle
+answers a different question. The [slow controls](experiments/competition/data/slow.csv)
+in S1.4 use 1,000 updates per cycle, a smaller swing and separate histories.
+Compare `coupled` with `isolated`. The emission temperatures track nearly
+equally well and the final values of `end_sd` differ by a factor of three.
+Under `isolated` a surviving daisy keeps its temperature at fixed light.
+Under `reference` the gray planet sets the temperature for reproduction,
+but the color of a daisy relative to the living mean still matters.
+Under `private` both terms refer to the fixed gray planet. These last
+two controls preserve the original thermal contrast between shades.
+Thermal isolation changes it.
+
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [54 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [77 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes

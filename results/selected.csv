@@ -53,3 +53,26 @@ S1.11,mixed,sustained split in mutation size,24,24,populations
 S1.11,"single, RMS matched",sustained split in mutation size,24,24,populations
 S1.11,"single, 50%",sustained split in mutation size,24,0,populations
 Figure 11,dim and bright,interval ends in the target band,108,27648,readings
+S1.4,coupled,median RMS temperature error over four slow cycles,16,2.8,K
+S1.4,reference,median RMS temperature error over four slow cycles,16,32.5,K
+S1.4,constant,median RMS temperature error over four slow cycles,16,8.5,K
+S1.4,lottery,median RMS temperature error over four slow cycles,16,13.0,K
+S1.4,site,median RMS temperature error over four slow cycles,16,6.8,K
+S1.4,isolated,median RMS temperature error over four slow cycles,16,2.7,K
+S1.4,private,median RMS temperature error over four slow cycles,16,13.6,K
+S1.5,1 cycle per block,completed another block without mutation,16,1,populations
+S1.5,5 cycles per block,completed another block without mutation,16,16,populations
+S1.5,10 cycles per block,completed another block without mutation,16,16,populations
+S5.7,interval 1,halved new error in two updates,108,108,populations
+S5.7,interval 1,halved new error in nine updates,108,108,populations
+S5.7,interval 64,halved new error in two updates,108,32,populations
+S5.7,interval 64,halved new error in nine updates,108,108,populations
+S5.7,interval 256,halved new error in two updates,108,0,populations
+S5.7,interval 256,halved new error in nine updates,108,106,populations
+S6.1,cycle10,both western changes corrected in one update,200,0,populations
+S6.1,cycle46,both western changes corrected in one update,200,198,populations
+S6.1,steady,both western changes corrected in one update,200,0,populations
+S6.1,cycle46,median absolute change in eastern mean per unit change in western albedo at the optimum,200,0.32625,ratio
+S6.1,steady,median absolute change in eastern mean per unit change in western albedo at the optimum,200,0.00726,ratio
+S6.3,rapid,two fixed shades after 36 lifetimes at mean light,132,60,populations
+S6.3,mixed_rapid,two fixed shades after 36 lifetimes at mean light,132,132,populations

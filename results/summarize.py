@@ -129,6 +129,45 @@ def entries():
            108, archive["end"], "readings")
 
 
+    data = EXP / "competition" / "data"
+    rows = read(data / "slow.csv")
+    for arm in ["coupled", "reference", "constant", "lottery", "site", "isolated", "private"]:
+        sample = [r for r in rows if r["arm"] == arm]
+        yield ("S1.4", arm, "median RMS temperature error over four slow cycles",
+               len(sample), round(median(float(r["rms"]) for r in sample), 1), "K")
+
+    rows = read(data / "exposure.csv")
+    for n in (1, 5, 10):
+        sample = [r for r in rows if int(r["cycles"]) == n]
+        yield ("S1.5", ("1 cycle" if n == 1 else f"{n} cycles") + " per block", "completed another block without mutation",
+               len(sample), sum(r["exact_steps"] == "301" for r in sample), "populations")
+
+    rows = read(data / "probes.csv")
+    for t in (1, 64, 256):
+        sample = [r for r in rows if int(r["interval"]) == t]
+        for j in ("two", "nine"):
+            yield ("S5.7", f"interval {t}", f"halved new error in {j} updates", len(sample),
+                   sum(2*float(r[j]) <= float(r["onset"]) for r in sample), "populations")
+
+    rows = read(data / "summary.csv")
+    for stage in ["cycle10", "cycle46", "steady"]:
+        x = next(r for r in rows if r["stage"] == stage)
+        yield ("S6.1", stage, "both western changes corrected in one update",
+               200, int(x["live"]), "populations")
+
+    rows = read(data / "slopes.csv")
+    for stage in ("cycle46", "steady"):
+        sample = [r for r in rows if r["stage"] == stage]
+        yield ("S6.1", stage, "median absolute change in eastern mean per unit change in western albedo at the optimum",
+               len(sample), round(median(abs(float(r["copy"])) for r in sample), 5), "ratio")
+
+    rows = [r for r in read(data / "regions.csv")
+            if r["rule"] == "pair" and r["reference"] == "regional" and r["time"] == "360"]
+    for field in ("rapid", "mixed_rapid"):
+        yield ("S6.3", field, "two fixed shades after 36 lifetimes at mean light",
+               len(rows), sum(int(float(r[field])) for r in rows), "populations")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="Write the computed table to a new file.")

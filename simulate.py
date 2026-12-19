@@ -33,7 +33,29 @@ def additional(run, exp, folder, n, requested):
     workers = ["--workers", n]
     selected = set(requested)
     if "all" in selected:
-        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training"}
+        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "competition"}
+
+    if "competition" in selected:
+        study = exp / "competition"
+        target = folder / "competition"
+        run(study, "exposure.py", target, *workers)
+        run(study, "counts.py", target / "counts.csv", *workers)
+        run(study, "separation.py", "--output", target / "regions.csv", *workers)
+        run(study, "endpoints.py", "--out", target / "binary", *workers)
+        run(study, "slow.py", target / "slow", *workers)
+        run(study, "cooperation.py", target / "trials.csv", *workers)
+        run(study, "western_replay.py", target / "trials.csv", target / "magnitudes.csv", n)
+        run(study, "western_check.py", target / "trials.csv", target / "summary.csv")
+        run(study, "sensitivity.py", target / "trials.csv", target / "slopes.csv", n)
+        with gzip.open(study / "data" / "trials.csv.gz") as stream:
+            assert stream.read() == (target / "trials.csv").read_bytes()
+        for filename in ("regions.csv", "exposure.csv", "traces.npz", "counts.csv",
+                         "magnitudes.csv", "summary.csv", "slopes.csv"):
+            compare(study / "data" / filename, target / filename)
+        for sub, filenames in [("binary", ("endpoints.npz", "probes.csv")),
+                               ("slow", ("slow.csv", "slow.npz"))]:
+            for filename in filenames:
+                compare(study / "data" / filename, target / sub / filename)
 
     if "training" in selected:
         study = exp / "training"

@@ -36,6 +36,10 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | Figure S12 | Across matched populations, how does local variation relate to temperature error? | [Paired figure](experiments/regions/draw.py) and [regional checks](README_AI.md#the-same-shades-in-different-regions) |
 | S6, Tables S14–S17 | Can recruitment in one region correct a disturbance in another? | [Regional model](experiments/regions/planet.py), [trials](experiments/regions/run.py), [forecast scoring](experiments/regions/score.py), [next temperature](experiments/regions/implicit.py) |
 
+## The organization of the response
+
+The [competition experiments](experiments/competition/) include the slow feedback controls and matched histories in S1.4–S1.5, the test on copies of the two-level histories in S5.7, and the regional interventions in S6.1, S6.3 and S6.6. The [small western changes](experiments/competition/sensitivity.py) in S6.1 measure how a change in one region alters the expected response in the other. The [numerical checks](experiments/competition/check.py) also compare the derivative of the potential in S2.4 with independent integration. The fixed-light identity applies to continuous selection with exact inheritance. The simulation uses finite replacement steps.
+
 ## Inherited mutation size
 
 The main model fixes the standard deviation of an offspring’s change in albedo at 0.008. In S1.11 the parent passes on this standard deviation with a small multiplicative copying error. We call the inherited standard deviation the mutation size. Reproductive weight still depends only on local temperature.
@@ -67,7 +71,8 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate learning extensions --out output-l` | Regenerate the repeated tests, additional starts and the pilot in S1.10 |
 | `python3 reproduce.py --simulate feedback levels controls --out output-f` | Regenerate the thermal and recovery experiments, multiple irradiance levels and robustness checks |
 | `python3 reproduce.py --simulate training --out output-t` | Repeat the pilot, Figure 10, the white and correlated light experiments and the independent check of uninterrupted reproduction |
-| `python3 reproduce.py --simulate all --out output-s` | Run all seven additional batches |
+| `python3 reproduce.py --simulate competition --out output-c` | Regenerate the slow feedback controls, reordered cycles, regional interventions, two-level tests and independent western replay |
+| `python3 reproduce.py --simulate all --out output-s` | Run all eight additional batches |
 
 [simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons. For a targeted repetition of the rapid-cycle experiment in Table S9, run `python3 experiments/fast_cycles/residual.py DESTINATION` with a fresh destination. The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.
 
