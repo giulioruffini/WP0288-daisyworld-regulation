@@ -69,7 +69,7 @@ def compare():
     return pd.DataFrame(rows)
 
 
-def validation():
+def validation(files=None):
     z=read("rapid")
     assert len(z)==20584 and (z.complete==2).all()
     assert not z.duplicated(["seed","kind","period","amplitude","age"]).any()
@@ -78,9 +78,13 @@ def validation():
     assert all(len(s)==362 and s.startswith("b") for s in paths)
     for x in z.itertuples():
         assert int(paths[x.seed,x.kind,x.period,x.amplitude][1+x.age])==x.split
-    u=read("residual").query("kind=='direct' and phase==0")
-    i=read("intact")
-    print("Residual tests, phase zero. n, peaks, median polarization, error (K), reduction (%)")
+    if files is None:
+        residual, i = read("residual"), read("intact")
+    else:
+        residual, i = (pd.read_csv(path, float_precision="round_trip") for path in files)
+    u = residual.query("kind=='direct' and phase==0")
+    print("Table S9. Period (updates), amplitude (relative irradiance), n, peaks, "
+          "rapid responses, median error (K), damping (%)")
     for p,m,name in [(0,0.,"flat"),(1,.15,"weakY"),(10,.15,"weakD"),(1,.36,"year"),(10,.36,"decade")]:
         base=u[u.condition==name].set_index("seed")
         probe=i[i.condition==name].set_index("seed")
@@ -89,11 +93,21 @@ def validation():
         for field in ("skipped","late","split"):
             assert (test[field]==base[field]).all()
         assert np.allclose(test.pol,base.pol,atol=2.e-10,rtol=0.)
-        assert np.array_equal(test.after,probe.error2)
+        assert probe.settling.eq(10).all() and probe.complete.eq(2).all()
+        assert test.index.equals(base.index) and test.index.equals(probe.index)
+        np.testing.assert_array_equal(test.initial, probe.error0)
+        np.testing.assert_array_equal(test.after, probe.error2)
+        rapid = (probe.error2 <= probe.error0 / 2)
+        assert np.array_equal(test.passed, rapid)
         key="annual" if p==1 else "decadal"
         gain=(100*(1-base[key+"_K"]/base[key+"_fixed"])).median() if p else None
-        print(p,m,len(test),test.split.sum(),round(test.pol.median(),3),
-              round(test.after.median(),3),"-" if gain is None else round(gain,3))
+        print(p, m, len(test), base.split.sum(), rapid.sum(),
+              round(probe.error2.median(), 3), "-" if gain is None else round(gain, 3))
+        assert rapid.sum() == (83 if m == .36 else 0)
+        assert base.split.sum() == rapid.sum()
+        assert round(probe.error2.median(), 1) == (2.0 if name == "year" else 1.7 if name == "decade" else 8.6)
+        if p and m == .15:
+            assert abs(gain) < .1
         assert round(test.pol.median(),2)=={"flat":.06,"weakY":.06,"weakD":.06,"year":.92,"decade":.76}[name]
         if m==.36:
             assert (base.all_checks==1).all()
@@ -174,9 +188,11 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path)
+    parser.add_argument("--table-s9", nargs=2, type=Path, metavar=("RESIDUAL", "INTACT"),
+                        help="Check replayed cycles and prepared step tests against the archive.")
     opt=parser.parse_args()
     result=compare()
-    data,equal,follow=validation()
+    data,equal,follow=validation(opt.table_s9)
     short,long=summary(data),summary(follow)
     period_map()
     if opt.out:

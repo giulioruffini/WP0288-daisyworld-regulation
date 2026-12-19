@@ -29,7 +29,14 @@ def entries():
     for condition, name in [("closed", "living albedo"), ("gray", "fixed gray signal")]:
         rows = [r for r in read(EXP / "controls/data/coupled.csv")
                 if r["signal"] == condition and float(r["amplitude"]) == .63]
-        yield ("Figure S1", name + ", pauses allowed", "median RMS temperature error",
+        yield ("S1.4", name + ", pauses allowed", "median RMS temperature error",
+               len(rows), round(median(float(r["rms"]) for r in rows), 1), "K")
+
+    histories = read(EXP / "temperature/data/histories.csv")
+    for signal, label in [("thermal", "thermal feedback"), ("separate", "no thermal feedback")]:
+        rows = [r for r in histories if r["series"] == "sine" and r["signal"] == signal]
+        assert len(rows) == 100 and all(int(r["strict"]) == 1 for r in rows)
+        yield ("Figure S1", label + ", 29% cycles", "median RMS temperature error",
                len(rows), round(median(float(r["rms"]) for r in rows), 1), "K")
 
     records = read(EXP / "disconnection/data/windows.csv")

@@ -3,8 +3,10 @@ Figure 3,"gradual rise, original",uninterrupted histories,100,83,histories
 Figure 3,"gradual rise, additional",uninterrupted histories,1000,852,histories
 Figure 3,"delayed rise, original",uninterrupted histories,100,25,histories
 Figure 3,"delayed rise, additional",uninterrupted histories,1000,318,histories
-Figure S1,"living albedo, pauses allowed",median RMS temperature error,100,13.8,K
-Figure S1,"fixed gray signal, pauses allowed",median RMS temperature error,100,32.2,K
+S1.4,"living albedo, pauses allowed",median RMS temperature error,100,13.8,K
+S1.4,"fixed gray signal, pauses allowed",median RMS temperature error,100,32.2,K
+Figure S1,"thermal feedback, 29% cycles",median RMS temperature error,100,11.5,K
+Figure S1,"no thermal feedback, 29% cycles",median RMS temperature error,100,28.4,K
 Table 3,"model, constant",median late RMS temperature error,16,0.4,K
 Table 3,"model, step",median late RMS temperature error,16,0.4,K
 Table 3,"model, slow",median late RMS temperature error,16,11.5,K

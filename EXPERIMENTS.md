@@ -31,7 +31,7 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | S3 | How does fixed cover constrain birth and death flows? | [Equations and finite-site tests](src/daisyworld/test_core.py), [feedback](src/daisyworld/response.py), [cover](experiments/fast_cycles/cover.py) |
 | S4.1–S4.5, Figures S6–S8, Table S6 | When does a rapid response appear and disappear? | [Re-exposure](src/daisyworld/rechallenge.py), [separation](src/daisyworld/contrast.py), [timing](src/daisyworld/response_times.py), [recovery](experiments/recovery/), [successive tests](experiments/learning/) |
 | S4.6–S4.8, Tables S7 and S8 | Does the best response depend on how long the disturbance lasts? | [Period tests and linear response](experiments/timing/), [ordering](src/daisyworld/ordering.py), [3,600 tests](src/daisyworld/data/ordering/) |
-| S4.9–S4.11, Table S9 | How do entry conditions, ancestry and rapid cycles affect the response? | [Binary trials](src/daisyworld/binary.py), [rapid cycles](experiments/fast_cycles/residual.py), [checks](experiments/fast_cycles/check_clocks.py), [prior histories](experiments/dynamics/) |
+| S4.9–S4.11, Table S9 | How do entry conditions, ancestry and rapid cycles affect the response? | [Binary trials](src/daisyworld/binary.py), [rapid cycles](experiments/fast_cycles/residual.py), [tests after preparation](experiments/fast_cycles/intact.py), [checks](experiments/fast_cycles/check_clocks.py), [prior histories](experiments/dynamics/) |
 | S4.12–S4.13 | Do the entropies of starlight and shade determine sensitivity? | [Design](experiments/training/design.md), [entropy checks](experiments/training/entropies.py), [random light](experiments/training/sources.py), [independent repeat](experiments/training/continuity.py) |
 | S5, Figures S9–S11, Tables S10–S13 | What can an observer reconstruct from the temperature and albedo records? | [Regulator diagram](src/daisyworld/regulator.py), [observation timing](experiments/intervals/), [partial feedback](experiments/controls/), [multiple levels](experiments/levels/) |
 | Figure S12 | Across matched populations, how does local variation relate to temperature error? | [Paired figure](experiments/regions/draw.py) and [regional checks](README_AI.md#the-same-shades-in-different-regions) |
@@ -69,8 +69,9 @@ Run the following from the repository root. Choose a new output directory each t
 |---|---|
 | `python3 reproduce.py --full --out output-full` | Both founding treatments, the ordering and regional experiments, and the independent checks below |
 | `python3 reproduce.py --independent` | Replay the response histories, exposure tests, observation timing and the initial screen of irradiance levels using independent checks |
-| `python3 reproduce.py --map sample` | Recompute the histograms, 96 founder comparisons and six specified survey cells |
-| `python3 reproduce.py --map all` | Replace the six-cell sample with the full survey |
+| `python3 reproduce.py --map sample` | Recompute the histograms, 96 founder comparisons on the original grid and six specified survey cells |
+| `python3 reproduce.py --map all` | Repeat the 39,600 trials of Figure 4F in place of the six-cell sample |
+| `python3 experiments/checks/denser_sampling/dense.py founders NEW.npz` | Recompute the 960 founder comparisons plotted in Figure 4E on the finer grid. Use a new output file. |
 | `python3 reproduce.py --simulate profiles --out output-p` | Repeat the 72 histories in Figure S3 and the two illustrated histories in Figure S4 from seed. Check the counts and the eight snapshots. |
 | `python3 reproduce.py --simulate modifiers --out output-m` | Regenerate the changing-climate, four-category, single-cycle, mixed-cycle and withdrawal comparisons in S1.11 |
 | `python3 reproduce.py --simulate learning extensions --out output-l` | Regenerate the repeated tests, additional starts and the pilot in S1.10 |
@@ -81,7 +82,25 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate disconnection --out output-sites` | Repeat the six parent rules in Table 3, including the neutral histories to 44,400 lifetimes, and check the table, distributions and response delays. |
 | `python3 reproduce.py --simulate all --out output-s` | Run all additional batches |
 
-[simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons. For a targeted repetition of the rapid-cycle experiment in Table S9, run `python3 experiments/fast_cycles/residual.py DESTINATION` with a fresh destination. The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.
+[simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons.
+
+### Reproducing Table S9
+
+From the repository root, choose new output directories for the two simulations. The third command prints the five rows and checks each history against a separate replay.
+
+```sh
+python3 experiments/fast_cycles/residual.py cycles
+python3 experiments/fast_cycles/intact.py prepared
+python3 experiments/fast_cycles/check_clocks.py --table-s9 cycles/residual.csv prepared/intact.csv
+```
+
+The first command measures the temperature swings during exposure and counts the peaks in the final shade distribution. In `cycles/residual.csv` select `kind=direct` and `phase=0`. The second command replays the histories, checks their final mean and spread against the archive and lets each copy reproduce for ten updates at mean irradiance without mutation. In `prepared/intact.csv` a population passes the step test when `error2 <= error0/2`. Join the two tables by `seed` and `condition`, omitting the training rows. The errors in `residual.csv` refer to different preparations.
+
+For example, `year` and `decade` denote periods of one and ten updates with a swing of 29% of mean irradiance. Their median errors after two updates of the step test are 1.97 and 1.68 K, respectively. [The independent check](experiments/fast_cycles/check_clocks.py) compares the archived prepared tests with a second implementation for each population. The period labels in the files set no time scale in years.
+
+### Computing resources
+
+The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.
 
 ## Diagrams
 
