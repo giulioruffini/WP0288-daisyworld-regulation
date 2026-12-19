@@ -12,9 +12,9 @@ python3 experiments/plateaus/draw.py --out plots
 python3 reproduce.py --simulate plateaus --workers 4 --out output-duration
 ```
 
-The first command checks the archived data and the second redraws Figure S13. Add `--extra` to draw the two gray-reference controls. The last command also runs [the full set of simulations for S7](replay.py) and compares the new records with the archive. It requires the public founding populations in [the main data folder](../../src/daisyworld/data/). The aggregate data are in `output-duration/plateaus/data`. The individual records of the step and cycle experiments are retained beside that directory. A lifetime is ten updates. All errors are in kelvin relative to 295.5 K. A signed error is positive when the planet is too warm.
+The first command checks the archived data and the second redraws Figure S13. Add `--extra` to draw the two gray-reference controls. The last command also runs [the simulations for S7.1 through S7.3](replay.py) and compares the new records with the archive. It requires the public founding populations in [the main data folder](../../src/daisyworld/data/). The aggregate data are in `output-duration/plateaus/data`. The individual records of the step and cycle experiments are retained beside that directory. A lifetime is ten updates. All errors are in kelvin relative to 295.5 K. A signed error is positive when the planet is too warm.
 
-## S7.1. A permanent step separates speed from eventual temperature
+The [six rules for filling a site](../disconnection/) in Table 3 and S7.4 use a shorter preparation for the step. The two cyclic treatments with a shared climate and individual radiation use the same 50% histories as S7.3.\n\n## S7.1. A permanent step separates speed from eventual temperature
 
 [The step simulation](step.py) uses the [same thermal and replacement laws](../competition/slow.py) for 16 seeds under each rule. The holding light is 12% above or below the original mean, with no random variation. The physical thermometer always reads the temperature due to the actual mean albedo.
 

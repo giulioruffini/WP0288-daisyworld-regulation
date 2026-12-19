@@ -32,6 +32,25 @@ def entries():
         yield ("Figure S1", name + ", pauses allowed", "median RMS temperature error",
                len(rows), round(median(float(r["rms"]) for r in rows), 1), "K")
 
+    records = read(EXP / "disconnection/data/windows.csv")
+    trials = read(EXP / "disconnection/data/paired.csv")
+    for rule in ("model","own","linked","gray","site","lottery","fixed"):
+        table = {(row["seed"],row["light"]):float(row["rms"]) for row in records
+                 if row["arm"]==rule and int(row["end"])==4400}
+        ids = sorted({seed for seed, _ in table})
+        for case in ("constant","step","slow","fast"):
+            errors = [((table[i,"down"]**2 + table[i,"up"]**2)/2)**.5 if case=="step"
+                      else table[i,case] for i in ids]
+            yield ("Table 3",rule + ", " + case,"median late RMS temperature error",
+                   len(ids),round(median(errors),1),"K")
+        when = [float(t["half_updates"]) for t in trials if t["arm"]==rule]
+        if all(x==float("inf") for x in when):
+            yield ("Table 3",rule,"pairs that halved the step error",len(ids),0,"pairs")
+        else:
+            assert len(when)==len(ids)
+            yield ("Table 3",rule,"median time to halve the paired step error",len(ids),
+                   round(median(when)/10,1),"lifetimes")
+
     regions = read(EXP / "regions/organization.csv")
     samples = {}
     for stage in ("cycles", "steady", "mixed"):

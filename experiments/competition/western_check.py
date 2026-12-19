@@ -90,8 +90,15 @@ def analyze(path):
     print('Smallest absolute shift', {s:float((rows.E_live-rows.E_start).abs().loc[s].min()) for s in ['cycle46','steady']})
     print('Median contribution to cooling or warming under each sign')
     print((rows.T_held-rows.T_live).groupby(level=['stage','sign']).median().loc[['cycle46','steady']])
-    print('Maximum albedo width from radiation law',
-          sw.SIG*((sw.TOPT+p.BAND)**4-(sw.TOPT-p.BAND)**4)/(sw.S*sw.L0))
+    # For equal eastern responses, 1,800 altered survivors remain and even
+    # a full albedo point per western birth can close only 500 / N of the gap.
+    def width(b):
+        return sw.SIG*((sw.TOPT+b)**4-(sw.TOPT-b)**4)/(sw.S*sw.L0)
+    gap=(1800*2*p.PAINT-500)/sw.N
+    assert gap-width(p.BAND) > .004 and width(9.147)<gap<width(9.1475)
+    assert .6720 < (sw.N*width(p.BAND)+500)/1800 < .6721
+    print('Maximum albedo width from radiation law',width(p.BAND))
+    print('Minimum gap before the eastern response',gap,'Half-width at equality rounds to 9.147 K.')
     ci = read(HERE/'data'/'magnitudes.csv').set_index(['seed','sign']).sort_index()
     assert ci.index.equals(rows.loc['cycle46'].index)
     prior = rows.loc['cycle46']

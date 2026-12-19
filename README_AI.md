@@ -147,6 +147,8 @@ region has both. Switching to `reference=planetary` changes the offset
 during the preceding 360 updates, with the original rule restored for the
 test. All 132 then respond rapidly before redistribution.
 
+For the intervention in S6.1, the 1,800 surviving altered western daisies differ by 0.69 in shade across the two copies. The 500 western births could offset at most 500 albedo units in total. The remaining difference in planetary mean albedo is at least 0.09275, more than the permitted range of 0.08872. [The width calculation](experiments/competition/western_check.py) gives equality at a half-width of about 9.147 K. Whether the east distinguishes the two signs and how strongly it responds are separate questions.
+
 The [western intervention](experiments/competition/data/summary.csv)
 in S6.1 uses all 200 starts, including pauses. The experimenter changes
 only the west under constant light. Both trials must reach the temperature
@@ -235,6 +237,14 @@ but the color of a daisy relative to the living mean still matters.
 Under `private` both terms refer to the fixed gray planet. These last
 two controls preserve the original thermal contrast between shades.
 Thermal isolation changes it.
+
+## Temperature feedback and competition on one planet
+
+[Table 3 and S7.4](experiments/disconnection/) compare six rules from identical founders. The [four columns of plots](figures/disconnection.pdf) give the distributions for steady light, permanent changes in opposite directions and two periods of sinusoidal light. The [measurement definitions](experiments/disconnection/README.md#observation-times) distinguish a final census from an average at the same phase over many cycles.
+
+For the comparison at constant local contrast, select `linked` and `gray` in [the paired step trials](experiments/disconnection/data/paired.csv). Take the median `half_updates` and divide by ten. The fixed gray reference first halved the error at 3.5 lifetimes, the shared temperature at 5.75. Now use [the late observations](experiments/disconnection/data/windows.csv) with `end=4400`. Pair `down` and `up` by arm and seed. Take the square root of the mean of their two squared `rms` values within each pair, then the median across seeds. The corresponding late errors were 91.6 and 0.9 K. Inspect `signed_down` and `signed_up` to see which way the planet overshot.
+
+Under `site` and `lottery`, the sequence of shades for a given seed is identical under the two steps. The first 500 lifetimes give little indication of how far these populations will drift. Compare [the early reading](experiments/disconnection/data/early.csv), the two intervals ending at 3,400 and 4,400 and [the extension to 44,400 lifetimes](experiments/disconnection/data/late_neutral.csv). In the [counts](experiments/disconnection/data/counts.csv) normalize each histogram by `8000 * samples` before comparing two phases. Calendar time and phase both matter.
 
 ## A lasting change in light and the duration of a test
 

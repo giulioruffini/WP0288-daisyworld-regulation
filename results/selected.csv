@@ -5,6 +5,41 @@ Figure 3,"delayed rise, original",uninterrupted histories,100,25,histories
 Figure 3,"delayed rise, additional",uninterrupted histories,1000,318,histories
 Figure S1,"living albedo, pauses allowed",median RMS temperature error,100,13.8,K
 Figure S1,"fixed gray signal, pauses allowed",median RMS temperature error,100,32.2,K
+Table 3,"model, constant",median late RMS temperature error,16,0.4,K
+Table 3,"model, step",median late RMS temperature error,16,0.4,K
+Table 3,"model, slow",median late RMS temperature error,16,11.5,K
+Table 3,"model, fast",median late RMS temperature error,16,12.3,K
+Table 3,model,median time to halve the paired step error,16,5.6,lifetimes
+Table 3,"own, constant",median late RMS temperature error,16,0.2,K
+Table 3,"own, step",median late RMS temperature error,16,0.2,K
+Table 3,"own, slow",median late RMS temperature error,16,9.1,K
+Table 3,"own, fast",median late RMS temperature error,16,26.8,K
+Table 3,own,median time to halve the paired step error,16,4.7,lifetimes
+Table 3,"linked, constant",median late RMS temperature error,16,0.4,K
+Table 3,"linked, step",median late RMS temperature error,16,0.9,K
+Table 3,"linked, slow",median late RMS temperature error,16,11.6,K
+Table 3,"linked, fast",median late RMS temperature error,16,11.9,K
+Table 3,linked,median time to halve the paired step error,16,5.8,lifetimes
+Table 3,"gray, constant",median late RMS temperature error,16,1.4,K
+Table 3,"gray, step",median late RMS temperature error,16,91.6,K
+Table 3,"gray, slow",median late RMS temperature error,16,92.2,K
+Table 3,"gray, fast",median late RMS temperature error,16,29.1,K
+Table 3,gray,median time to halve the paired step error,16,3.5,lifetimes
+Table 3,"site, constant",median late RMS temperature error,16,14.3,K
+Table 3,"site, step",median late RMS temperature error,16,16.7,K
+Table 3,"site, slow",median late RMS temperature error,16,30.5,K
+Table 3,"site, fast",median late RMS temperature error,16,30.6,K
+Table 3,site,pairs that halved the step error,16,0,pairs
+Table 3,"lottery, constant",median late RMS temperature error,16,21.1,K
+Table 3,"lottery, step",median late RMS temperature error,16,22.9,K
+Table 3,"lottery, slow",median late RMS temperature error,16,35.0,K
+Table 3,"lottery, fast",median late RMS temperature error,16,34.5,K
+Table 3,lottery,pairs that halved the step error,16,0,pairs
+Table 3,"fixed, constant",median late RMS temperature error,1,0.0,K
+Table 3,"fixed, step",median late RMS temperature error,1,8.9,K
+Table 3,"fixed, slow",median late RMS temperature error,1,27.7,K
+Table 3,"fixed, fast",median late RMS temperature error,1,27.7,K
+Table 3,fixed,pairs that halved the step error,1,0,pairs
 Section 3.3,cycles,rapid corrections after two updates,70,70,populations
 Section 3.3,cycles,median RMS temperature error after two updates,70,1.4,K
 Section 3.3,steady,rapid corrections after two updates,70,0,populations

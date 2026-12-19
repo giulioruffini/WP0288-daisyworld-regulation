@@ -123,6 +123,9 @@ def main():
     mutation=project/"experiments/modifier"
     run(mutation/"draw_split.py","--out",base/"figures")
     run(project/"experiments/plateaus/draw.py","--out",base/"figures")
+    disconnection=project/"experiments/disconnection"
+    run(disconnection/"check.py")
+    run(disconnection/"draw.py","--out",base/"figures")
     diagrams = {
         "rules.pdf": HERE.parent/"tools/print_rules.py",
         "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",

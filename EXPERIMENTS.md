@@ -12,6 +12,7 @@ An exposure changes a population over time. A test starts from a copy at a speci
 | Figure 3 | Reproduction during two rates of onset, withdrawal and return | [Founder treatments](src/daisyworld/founders.py), [identical founders](src/daisyworld/gray.py), [additional starts](experiments/studies/more_starts/), [time courses](src/daisyworld/data/gray/) |
 | Figure 4 | How amplitude, period, initial diversity and mutation size affect coexistence | [Survey](src/daisyworld/phase.py), [counts](src/daisyworld/data/phase/), [denser samples](experiments/checks/denser_sampling/), [explorer](src/daisyworld/companion.py) |
 | Figures 5 and 6 | Radiative balance, temperature-dependent growth and changes in albedo | [Growth](src/daisyworld/growth.py), [feedback](src/daisyworld/response.py), [controls](experiments/controls/) |
+| Table 3 | Six rules for choosing parents under steady light, steps and slow or fast cycles | [Rules and observations](experiments/disconnection/), [numeric table](experiments/disconnection/data/table.csv), [interval averages](figures/disconnection.pdf) and [final censuses](experiments/disconnection/final_census.pdf) |
 | Figure 7 and S6.3 | Shuffling the same daisies between two regions that share a temperature | [Shade histograms](experiments/regions/data/profiles.csv), [paired measurements](experiments/regions/organization.csv), [sensitivity and entropy](experiments/regions/organization.py) |
 | Figures 8 and 9 | Response to new changes in light, repeated at different exposure dates | [Paired populations](experiments/paired/), [tests through time](experiments/learning/), [independent checks](experiments/studies/learning_curve/) |
 | Figure 10 | Response to the same temperature after nine different light histories | [Light, populations and response curves](experiments/training/), [plot](figures/training.pdf) and [response table](experiments/training/data/summary.csv) |
@@ -38,6 +39,7 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | S7.1, Figure S13 | Early temperature and shade distributions after 4,000 lifetimes at the new light level | [Simulation and checks](experiments/plateaus/), [figure](figures/step_distribution.pdf), [control with fixed local contrast](experiments/plateaus/data/matched.csv) |
 | S7.2 | Formation under a recorded climate and the subsequent test of feedback | [Replay](experiments/plateaus/recordings.py) and [time series](experiments/plateaus/data/recording.csv) |
 | S7.3 | Repeated smooth cycles and the 1,200-cycle continuation | [Errors over complete cycles](experiments/plateaus/data/periods.csv), [uninterrupted reproduction](experiments/plateaus/data/survival.csv), [waiting](experiments/plateaus/data/waiting.csv) |
+| S7.4 | Successive intervals and the long follow-up without thermal selection | [Step timings](experiments/disconnection/data/paired.csv), [intervals](experiments/disconnection/data/windows.csv), [distributions](experiments/disconnection/data/counts.csv) and [checks](experiments/disconnection/check.py) |
 
 ## The organization of the response
 
@@ -76,7 +78,8 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate training --out output-t` | Repeat the pilot, Figure 10, the white and correlated light experiments and the independent check of uninterrupted reproduction |
 | `python3 reproduce.py --simulate competition --out output-c` | Regenerate the slow feedback controls, reordered cycles, regional interventions, two-level tests and independent western replay |
 | `python3 reproduce.py --simulate plateaus --out output-duration` | Repeat the steps, the recorded-climate comparison and long continuations, check the population distributions and solve the deterministic balance. |
-| `python3 reproduce.py --simulate all --out output-s` | Run all nine additional batches |
+| `python3 reproduce.py --simulate disconnection --out output-sites` | Repeat the six parent rules in Table 3, including the neutral histories to 44,400 lifetimes, and check the table and distributions. |
+| `python3 reproduce.py --simulate all --out output-s` | Run all additional batches |
 
 [simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons. For a targeted repetition of the rapid-cycle experiment in Table S9, run `python3 experiments/fast_cycles/residual.py DESTINATION` with a fresh destination. The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.
 

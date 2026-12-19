@@ -82,7 +82,7 @@ def main():
     parser.add_argument("--independent", action="store_true", help="Run the independent implementations of the timing and level tests.")
     parser.add_argument("--map", choices=["sample", "all"], help="Replay six or all 990 settings in the period survey.")
     parser.add_argument("--redraw-artwork", action="store_true", help="Rebuild the two diagrams with the TeX fonts and librsvg.")
-    parser.add_argument("--simulate", nargs="+", choices=["profiles", "modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "competition", "plateaus", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
+    parser.add_argument("--simulate", nargs="+", choices=["profiles", "modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "competition", "plateaus", "disconnection", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
     args = parser.parse_args()
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         parser.error("Enable Python assertions by unsetting PYTHONOPTIMIZE and running without -O.")
@@ -107,8 +107,8 @@ def main():
         if checksum(figures / page) != checksum(ROOT / "figures" / page):
             raise ValueError("The offline irradiance explorer differs from its reference copy.")
         originals = sorted((ROOT / "figures").glob("*.pdf"))
-        if len(originals) != 24:
-            raise ValueError("Expected 24 figures.")
+        if len(originals) != 25:
+            raise ValueError("Expected 25 figure and table graphics.")
         different = []
         import pymupdf
         for p in originals:
