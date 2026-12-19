@@ -51,6 +51,20 @@ def check_cycles():
         print(f, "cycles in", BLOCK, "readings, usual groups", m, "complete without mutation", survive)
 
 
+def check_rates():
+    rates = pd.read_csv(DATA / "rates.csv").set_index(["seed", "period", "arm"])
+    assert rates.index.is_unique and len(rates) == 4*NSEED
+    assert (rates.updates == 8000).all() and (rates.scored == 4000).all()
+    assert (rates.fixed.round(1) == 27.7).all()
+    errors = rates.rms.unstack(["period","arm"])
+    assert len(errors) == NSEED and not errors.isna().any().any()
+    for period, shared, isolated in [(1000, 11.5, 9.1), (40, 12.3, 26.8)]:
+        pair = errors[period]
+        assert list(pair[["coupled", "isolated"]].median().round(1)) == [shared, isolated]
+        assert ((pair.coupled < pair.isolated) == (period == 40)).all()
+    print("All 16 pairs reversed rank when the period changed from 100 to 4 lifetimes.")
+
+
 def check_response():
     """Compute eastern sensitivity from the starting shades in the western trials."""
     table = pd.read_csv(DATA/"slopes.csv").set_index(["seed","stage"])
@@ -105,5 +119,6 @@ def check_potential():
 
 if __name__ == "__main__":
     check_cycles()
+    check_rates()
     check_response()
     check_potential()

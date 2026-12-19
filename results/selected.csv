@@ -60,6 +60,10 @@ S1.4,lottery,median RMS temperature error over four slow cycles,16,13.0,K
 S1.4,site,median RMS temperature error over four slow cycles,16,6.8,K
 S1.4,isolated,median RMS temperature error over four slow cycles,16,2.7,K
 S1.4,private,median RMS temperature error over four slow cycles,16,13.6,K
+S1.4,coupled at 100 lifetimes per cycle,median RMS temperature error at 50% amplitude,16,11.5,K
+S1.4,isolated at 100 lifetimes per cycle,median RMS temperature error at 50% amplitude,16,9.1,K
+S1.4,coupled at 4 lifetimes per cycle,median RMS temperature error at 50% amplitude,16,12.3,K
+S1.4,isolated at 4 lifetimes per cycle,median RMS temperature error at 50% amplitude,16,26.8,K
 S1.5,1 cycle per block,completed another block without mutation,16,1,populations
 S1.5,5 cycles per block,completed another block without mutation,16,16,populations
 S1.5,10 cycles per block,completed another block without mutation,16,16,populations

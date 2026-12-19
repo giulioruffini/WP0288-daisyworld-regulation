@@ -136,6 +136,14 @@ def entries():
         yield ("S1.4", arm, "median RMS temperature error over four slow cycles",
                len(sample), round(median(float(r["rms"]) for r in sample), 1), "K")
 
+    rows = read(data / "rates.csv")
+    for period in (1000, 40):
+        for arm in ("coupled", "isolated"):
+            sample = [r for r in rows if r["arm"] == arm and int(r["period"]) == period]
+            yield ("S1.4", f"{arm} at {period // 10} lifetimes per cycle",
+                   "median RMS temperature error at 50% amplitude", len(sample),
+                   round(median(float(r["rms"]) for r in sample), 1), "K")
+
     rows = read(data / "exposure.csv")
     for n in (1, 5, 10):
         sample = [r for r in rows if int(r["cycles"]) == n]

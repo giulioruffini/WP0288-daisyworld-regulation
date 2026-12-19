@@ -43,13 +43,14 @@ def additional(run, exp, folder, n, requested):
         run(study, "separation.py", "--output", target / "regions.csv", *workers)
         run(study, "endpoints.py", "--out", target / "binary", *workers)
         run(study, "slow.py", target / "slow", *workers)
+        run(study, "rates.py", target / "rates.csv", *workers)
         run(study, "cooperation.py", target / "trials.csv", *workers)
         run(study, "western_replay.py", target / "trials.csv", target / "magnitudes.csv", n)
         run(study, "western_check.py", target / "trials.csv", target / "summary.csv")
         run(study, "sensitivity.py", target / "trials.csv", target / "slopes.csv", n)
         with gzip.open(study / "data" / "trials.csv.gz") as stream:
             assert stream.read() == (target / "trials.csv").read_bytes()
-        for filename in ("regions.csv", "exposure.csv", "traces.npz", "counts.csv",
+        for filename in ("regions.csv", "rates.csv", "exposure.csv", "traces.npz", "counts.csv",
                          "magnitudes.csv", "summary.csv", "slopes.csv"):
             compare(study / "data" / filename, target / filename)
         for sub, filenames in [("binary", ("endpoints.npz", "probes.csv")),

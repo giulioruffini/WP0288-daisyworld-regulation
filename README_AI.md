@@ -212,6 +212,14 @@ variant that allows a pause in reproduction. The uninterrupted histories
 are the appropriate denominator for statements about the main model
 after exposure. To estimate the chance of finishing, keep all starts.
 
+To vary only cycle length within a given thermal law in S1.4, group
+[the matched histories](experiments/competition/data/rates.csv) by
+`seed` and `period`. The 1,000- and 40-update periods correspond to
+100 and 4 lifetimes. Each history has 400 lifetimes at the same
+50% amplitude after the same time at rising amplitude. The sign of
+`rms(coupled) - rms(isolated)` reverses between the two periods in
+each of the 16 sets. Both populations still compete for vacant sites.
+
 The [matched cycles](experiments/competition/data/counts.csv) in S1.5
 form a different comparison. Use `bins=40` at `end=9030` and `end=18060`.
 The label `cycles` counts cycles per 301 updates. In each block the 301
@@ -230,7 +238,7 @@ Thermal isolation changes it.
 
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [77 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [81 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes

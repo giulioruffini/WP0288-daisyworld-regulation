@@ -8,7 +8,7 @@ Barcelona Computational Foundation
 
 Can a planetary thermostat arise from a single population of gray daisies? In this model, every daisy retains its shade. The temperature of the planet and each daisy’s reflectivity determine how readily it reproduces. As dark and light daisies compete for vacancies, they change the amount of starlight the planet absorbs. The simulations ask when that feedback brings temperature closer to the optimum for growth.
 
-This repository contains the model, simulation inputs, generated observations, analysis code and print figures. Download the [offline irradiance explorer](figures/WP0288_irradiance.html) and open it in a browser to inspect the survey. The [selected results](results/selected.csv) give 77 numerical comparisons. The [comparison of nine histories](figures/training.pdf) puts the light received, shade distribution and response to a temperature change on common axes. [The experiment guide](EXPERIMENTS.md) maps the paper’s methods, figures and tables to the underlying code and records.
+This repository contains the model, simulation inputs, generated observations, analysis code and print figures. Download the [offline irradiance explorer](figures/WP0288_irradiance.html) and open it in a browser to inspect the survey. The [selected results](results/selected.csv) give 81 numerical comparisons. The [comparison of nine histories](figures/training.pdf) puts the light received, shade distribution and response to a temperature change on common axes. [The experiment guide](EXPERIMENTS.md) maps the paper’s methods, figures and tables to the underlying code and records.
 
 ## Reproduce the results
 

@@ -15,6 +15,12 @@ Does growth have to sense the temperature changes produced by the daisies? [The 
 
 [The arrays](data/slow.npz) have names of the form `coupled_0_trace` and `coupled_0_hist`. Traces give mean and variance once per lifetime. Histograms use 50 equal albedo bins on [0,1] at five-lifetime intervals. Each includes the founding population. [The checks](check.py) compare the table with the arrays and verify the potential balance in S2.4 numerically.
 
+### The effect of cycle length at equal amplitude
+
+In [this comparison](rates.py) every population begins at gray. The light varies sinusoidally, without added noise. The amplitude grows to 50% of the mean over 400 lifetimes. We compute the error from the temperature before each of the next 4,000 updates, another 400 lifetimes. A cycle lasts either 1,000 or 40 updates. For each of 16 seeds we hold the random draws fixed across periods and across the two thermal laws. Reproduction continued throughout all 64 histories.
+
+The [paired observations](data/rates.csv) report `period` in updates, `rms` for the living surface and `fixed` for the gray reference in kelvin. Compare `coupled` with `isolated` within each seed. The isolated population tracked the light more closely in the slow cycle. The ordering reversed in every pair at the shorter period. Thermal isolation also changes the local temperature contrast between shades. The intervention on the western region tests the causal role of shared temperature at fixed light.
+
 ## S1.5. The same irradiances in a different order
 
 [Exposure](exposure.py) permutes a 301-sample sinusoid within a block. Each of 16 seeds has one, five or ten cycles per block at the three rates. All treatments reach 40% of mean irradiance in ten blocks. [Errors and subsequent reproduction](data/exposure.csv) refer to the end of block 30 and an extra block on copies. A blank temperature error indicates that reproduction stopped. [Traces](data/traces.npz) hold one example for each rate. [Group counts](counts.py) in [the table](data/counts.csv) use the S2.5 rule at each reading in blocks 29–30 and 59–60. Use 40 bins for the reported counts. Other resolutions show how classification depends on the bins. Each `end` is the number of completed updates.
