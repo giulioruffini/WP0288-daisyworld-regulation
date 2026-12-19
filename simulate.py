@@ -40,6 +40,7 @@ def additional(run, exp, folder, n, requested):
         target = folder / "disconnection"
         run(study, "extend.py", target / "paths", *workers)
         run(study, "measure.py", target / "paths", target / "data")
+        run(study, "timing.py", target / "paths", "--save", target / "data/timing.csv")
         check_folder(study / "data", target / "data")
 
     if "plateaus" in selected:

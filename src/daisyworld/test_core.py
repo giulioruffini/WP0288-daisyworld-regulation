@@ -425,6 +425,23 @@ class EvidenceTests(unittest.TestCase):
                          {0:1,1:7,2:30,3:35,4:23,5:9,6:2,8:1})
         self.assertEqual(np.median(delays),3)
 
+    def test_rare_lineage_is_a_frequency_derivative(self):
+        # The linearization can fail even at 1/N when resident weight is low.
+        with np.load(DATA/"growth.npz") as archive:
+            env=archive["gradual_95"][440:441]
+        a=OPT-.25
+        albedo, temp, resident=env[0]
+        w=max(0.,1-K*(temp-TOPT+Q*(albedo-a))**2)
+        r=D/N
+        def births(x):
+            return x*w/((1-x)*resident+x*w)
+        self.assertGreater(w/(N*resident),1.)
+        self.assertTrue(0 < births(1/N) < 1)
+        # Differentiate the one-update map for exact inheritance by a complex step.
+        x=1e-20j
+        derivative=((1-r)*x+r*births(x)).imag/x.imag
+        self.assertAlmostEqual(np.log(derivative),log_growth(env,a)[0].item(),places=12)
+
     def test_rare_shades_in_actual_environments(self):
         with np.load(DATA/"growth.npz") as z:
             self.assertEqual(len(z.files),108)
@@ -436,6 +453,8 @@ class EvidenceTests(unittest.TestCase):
                     self.assertGreater(tested["unclipped_gap"],0)
                     if phase=="seasonal":
                         self.assertEqual(tested["both_better"],1)
+                        for shade in ("dark","gray","light"):
+                            self.assertLess(tested[shade],0)
                         self.assertLess(tested["gray_gap"],0)
                     else:
                         self.assertGreater(tested["gray_gap"],0)

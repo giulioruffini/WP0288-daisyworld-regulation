@@ -2,9 +2,10 @@
 
 import numpy as np
 import pandas as pd
-from climate import GRAY, L0, N, Q, SIG, S, T, TARGET, HERE, NSEED, K, sense
+from climate import GRAY, L0, N, Q, SIG, S, T, TARGET, HERE, NSEED
 from extend import BINS, DURATION, NEUTRAL, ORDER, LIFE
 from measure import table
+from timing import review, weights_at_fixed_light
 
 DATA = HERE / "data"
 B = [f"b{k:02}" for k in range(BINS)]
@@ -76,24 +77,9 @@ def earlier():
     )
 
 
-def weights():
-    """Recheck the comparison at fixed irradiance in S7.4."""
-    a = GRAY + np.array([-0.04, 0.04])
-    for rule in ORDER[:4]:
-        delta = []
-        for mean in (GRAY + 0.01, GRAY - 0.01):
-            local = sense(rule, mean, a, L0, T(mean, L0))
-            scores = 1 - K * (local - TARGET) ** 2
-            assert np.all(scores > 0)
-            delta.append(scores[1] - scores[0])
-        if rule in ("model", "linked"):
-            assert delta[0] < 0 < delta[1]
-        else:
-            assert delta[0] == delta[1]
-
-
 def main():
-    weights()
+    weights_at_fixed_light()
+    review(pd.read_csv(DATA / "timing.csv"), DATA)
     w = pd.read_csv(DATA / "windows.csv")
     c = pd.read_csv(DATA / "counts.csv")
     p = pd.read_csv(DATA / "paired.csv")

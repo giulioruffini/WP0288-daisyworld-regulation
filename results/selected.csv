@@ -40,6 +40,14 @@ Table 3,"fixed, step",median late RMS temperature error,1,8.9,K
 Table 3,"fixed, slow",median late RMS temperature error,1,27.7,K
 Table 3,"fixed, fast",median late RMS temperature error,1,27.7,K
 Table 3,fixed,pairs that halved the step error,1,0,pairs
+S7.4,"model, slow",median first harmonic amplitude,16,0.196,albedo
+S7.4,"model, slow",median delay of albedo relative to light,16,6.4,lifetimes
+S7.4,"model, fast",median first harmonic amplitude,16,0.216,albedo
+S7.4,"model, fast",median delay of albedo relative to light,16,0.27,lifetimes
+S7.4,"own, slow",median first harmonic amplitude,16,0.211,albedo
+S7.4,"own, slow",median delay of albedo relative to light,16,5.04,lifetimes
+S7.4,"own, fast",median first harmonic amplitude,16,0.111,albedo
+S7.4,"own, fast",median delay of albedo relative to light,16,0.75,lifetimes
 Section 3.3,cycles,rapid corrections after two updates,70,70,populations
 Section 3.3,cycles,median RMS temperature error after two updates,70,1.4,K
 Section 3.3,steady,rapid corrections after two updates,70,0,populations

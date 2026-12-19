@@ -39,7 +39,7 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | S7.1, Figure S13 | Early temperature and shade distributions after 4,000 lifetimes at the new light level | [Simulation and checks](experiments/plateaus/), [figure](figures/step_distribution.pdf), [control with fixed local contrast](experiments/plateaus/data/matched.csv) |
 | S7.2 | Formation under a recorded climate and the subsequent test of feedback | [Replay](experiments/plateaus/recordings.py) and [time series](experiments/plateaus/data/recording.csv) |
 | S7.3 | Repeated smooth cycles and the 1,200-cycle continuation | [Errors over complete cycles](experiments/plateaus/data/periods.csv), [uninterrupted reproduction](experiments/plateaus/data/survival.csv), [waiting](experiments/plateaus/data/waiting.csv) |
-| S7.4 | Successive intervals and the long follow-up without thermal selection | [Step timings](experiments/disconnection/data/paired.csv), [intervals](experiments/disconnection/data/windows.csv), [distributions](experiments/disconnection/data/counts.csv) and [checks](experiments/disconnection/check.py) |
+| S7.4 | Successive intervals and the long follow-up without thermal selection | [Step timings](experiments/disconnection/data/paired.csv), [cycle delays](experiments/disconnection/data/timing.csv), [intervals](experiments/disconnection/data/windows.csv), [distributions](experiments/disconnection/data/counts.csv) and [checks](experiments/disconnection/check.py) |
 
 ## The organization of the response
 
@@ -78,7 +78,7 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate training --out output-t` | Repeat the pilot, Figure 10, the white and correlated light experiments and the independent check of uninterrupted reproduction |
 | `python3 reproduce.py --simulate competition --out output-c` | Regenerate the slow feedback controls, reordered cycles, regional interventions, two-level tests and independent western replay |
 | `python3 reproduce.py --simulate plateaus --out output-duration` | Repeat the steps, the recorded-climate comparison and long continuations, check the population distributions and solve the deterministic balance. |
-| `python3 reproduce.py --simulate disconnection --out output-sites` | Repeat the six parent rules in Table 3, including the neutral histories to 44,400 lifetimes, and check the table and distributions. |
+| `python3 reproduce.py --simulate disconnection --out output-sites` | Repeat the six parent rules in Table 3, including the neutral histories to 44,400 lifetimes, and check the table, distributions and response delays. |
 | `python3 reproduce.py --simulate all --out output-s` | Run all additional batches |
 
 [simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons. For a targeted repetition of the rapid-cycle experiment in Table S9, run `python3 experiments/fast_cycles/residual.py DESTINATION` with a fresh destination. The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.

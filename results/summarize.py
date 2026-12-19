@@ -51,6 +51,18 @@ def entries():
             yield ("Table 3",rule,"median time to halve the paired step error",len(ids),
                    round(median(when)/10,1),"lifetimes")
 
+    timing = read(EXP / "disconnection/data/timing.csv")
+    for rule in ("model", "own"):
+        for light in ("slow", "fast"):
+            sample = [v for v in timing if v["light"] == light and v["arm"] == rule
+                      and int(v["end"]) == 4400]
+            assert len({v["seed"] for v in sample}) == len(sample) == 16
+            label = rule + ", " + light
+            yield ("S7.4", label, "median first harmonic amplitude", len(sample),
+                   round(median(float(v["amplitude"]) for v in sample), 3), "albedo")
+            yield ("S7.4", label, "median delay of albedo relative to light", len(sample),
+                   round(median(float(v["lag"]) for v in sample)/10, 2), "lifetimes")
+
     regions = read(EXP / "regions/organization.csv")
     samples = {}
     for stage in ("cycles", "steady", "mixed"):

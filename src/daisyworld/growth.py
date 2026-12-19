@@ -61,7 +61,12 @@ def jobs(data):
 
 
 def log_growth(environment, shades):
-    """Rows are pre-replacement environments, columns are test shades."""
+    """Log frequency multiplier in the limit of a vanishing test lineage.
+
+    Rows are pre-replacement environments and columns are test shades.
+    The weight ratio is a derivative of offspring share at zero frequency.
+    A finite parent probability must include the lineage in the denominator.
+    """
     albedo, temperature, mean_weight = environment.T
     z=(temperature[:,None]-TOPT)+Q*(albedo[:,None]-np.atleast_1d(shades))
     weight=np.maximum(0.,1-K*z*z)

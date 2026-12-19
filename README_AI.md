@@ -38,7 +38,7 @@ deviation measures variation around the observed mean.
 | Paper | Comparison to check | Files and limits |
 |---|---|---|
 | Figures 3–4 | With identical founders, reproduction continued throughout 46 cycles in 83 of 100 histories with a gradual rise in amplitude and 25 of 100 with a delayed rise. | [Exposure schedules](src/daisyworld/founders.py) and [records](src/daisyworld/data/founders.csv). Select `founder=identical` and sum `complete` for `gradual` and `late` separately. The [survey](src/daisyworld/phase.py) measures coexistence separately. |
-| Figures 5–6 and S1 | How much does temperature error change when growth receives the signal from a fixed gray surface instead of the changing population? | [Feedback intervention](experiments/controls/coupled.py) and [observations](experiments/controls/data/coupled.csv). This control permits pauses in reproduction. |
+| Figures 5–6 and S1 | How does growth depend on the temperature set by the population? | In Figure 6 the [step test](experiments/controls/data/consequence.csv) holds the planetary term at the pre-step albedo. Figure S1 uses fixed gray. [Feedback intervention](experiments/controls/coupled.py) and [observations](experiments/controls/data/coupled.csv). This control permits pauses in reproduction. |
 | Figures 8–9 | At equal starting albedo, prior cycles reduced error after a change in light but increased it under steady light. | [Paired tests](experiments/paired/transfer.py) and [errors](experiments/paired/data/seeds.csv). Select `matched=1` and compare the two columns within each of 83 pairs for each probe. The [longitudinal tests](experiments/learning/readings.py) follow copies through exposure, withdrawal and replay. |
 | Table S8 | Which exposure gives lower error when the test alternates rapidly or slowly? | [Worked check below](#the-duration-of-a-change-can-reverse-the-ranking). Both groups experienced cycles. |
 | Figures 7 and S12 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
@@ -238,9 +238,15 @@ Under `private` both terms refer to the fixed gray planet. These last
 two controls preserve the original thermal contrast between shades.
 Thermal isolation changes it.
 
+## Relative advantage of rare shades
+
+In S2.1 the [test lineage calculation](src/daisyworld/growth.py) takes the limit as the test frequency tends to zero. A new lineage with share `x` and weight `w` supplies a fraction `x*w / ((1-x)*mean + x*w)` of offspring at the recorded climate, where `mean` is the resident mean weight. Its slope at zero is `w/mean`. When resident weight is low, evaluating this tangent at `x=1/8000` can give a value above one. The [regression test](src/daisyworld/test_core.py) checks this difference in an archived environment. For `half_width=0.25` during the last 18 cycles, all three log multipliers are negative in each of 108 records. Both outer shades decline more slowly than gray.
+
 ## Temperature feedback and competition on one planet
 
 [Table 3 and S7.4](experiments/disconnection/) compare six rules from identical founders. The [four columns of plots](figures/disconnection.pdf) give the distributions for steady light, permanent changes in opposite directions and two periods of sinusoidal light. The [measurement definitions](experiments/disconnection/README.md#observation-times) distinguish a final census from an average at the same phase over many cycles.
+
+For the [timing test](experiments/disconnection/data/timing.csv), filter to `end=4400`, pair `model` and `own` by `light` and `seed` and divide `lag` by ten for lifetimes. Compare the amplitudes and delays before taking medians. The arm with the smaller temperature error changes albedo more and sooner in every pair. Isolation also changes the local thermal contrast, so this comparison alone cannot isolate feedback.
 
 For the comparison at constant local contrast, select `linked` and `gray` in [the paired step trials](experiments/disconnection/data/paired.csv). Take the median `half_updates` and divide by ten. The fixed gray reference first halved the error at 3.5 lifetimes, the shared temperature at 5.75. Now use [the late observations](experiments/disconnection/data/windows.csv) with `end=4400`. Pair `down` and `up` by arm and seed. Take the square root of the mean of their two squared `rms` values within each pair, then the median across seeds. The corresponding late errors were 91.6 and 0.9 K. Inspect `signed_down` and `signed_up` to see which way the planet overshot.
 
@@ -252,13 +258,13 @@ Under `site` and `lottery`, the sequence of shades for a given seed is identical
 
 For the first crossing after brightening, filter [the independent measurements](experiments/plateaus/data/audit.csv) to `arm=coupled` and `sign=brighter`. Group by `start`, take the median of `first_half` and divide by ten to express the result in lifetimes. The medians are 27.6 from identical gray and 4.3 after prior steady exposure. For a third starting point use [the copies after cycles](experiments/plateaus/data/trained.csv). They took one update, or 0.1 lifetime. Compare the histograms using `distance_windows` and `distance_starts` in [the summaries](experiments/plateaus/data/average.csv). The [fixed-contrast test](experiments/plateaus/data/matched.csv) illustrates why the first crossing by itself cannot establish regulation.
 
-For [the recorded climate](experiments/plateaus/data/recording.csv), select `trained=replay`, `match=mean` and pair by seed. Holding the albedo supplied to growth at its initial value gave smaller error after two updates and larger error after ten in every pair. The receiving population had grown under a recording supplied by another regulating population.
+For [the recorded climate](experiments/plateaus/data/recording.csv), select `trained=replay`, `match=mean` and pair by seed. Holding the albedo supplied to growth at its initial value gave the same error after one update as full feedback, a smaller error after two updates and a larger error after ten in every pair. The receiving population had grown under a recording supplied by another regulating population.
 
 For [the extended cycles](experiments/plateaus/data/survival.csv), filter to `arm=continued`. Of 108 populations, 98 completed 120 cycles and 28 completed 1,200. Use [the same histories with waiting](experiments/plateaus/data/waiting.csv) to ask whether the thermostat persisted when the adults could wait for reproduction to resume. All 108 passed the two-update test at the end. These counts describe the observed durations.
 
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [81 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [124 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes
