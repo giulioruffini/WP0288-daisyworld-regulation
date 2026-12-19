@@ -236,6 +236,16 @@ Under `private` both terms refer to the fixed gray planet. These last
 two controls preserve the original thermal contrast between shades.
 Thermal isolation changes it.
 
+## A lasting change in light and the duration of a test
+
+[Figure S13](figures/step_distribution.pdf) shows the first 40 lifetimes of temperature and the final 1,000 lifetimes of shade frequencies in a 4,000-lifetime test. Use [the data guide](experiments/plateaus/) to distinguish the early response from the late distribution.
+
+For the first crossing after brightening, filter [the independent measurements](experiments/plateaus/data/audit.csv) to `arm=coupled` and `sign=brighter`. Group by `start`, take the median of `first_half` and divide by ten to express the result in lifetimes. The medians are 27.6 from identical gray and 4.3 after prior steady exposure. For a third starting point use [the copies after cycles](experiments/plateaus/data/trained.csv). They took one update, or 0.1 lifetime. Compare the histograms using `distance_windows` and `distance_starts` in [the summaries](experiments/plateaus/data/average.csv). The [fixed-contrast test](experiments/plateaus/data/matched.csv) illustrates why the first crossing by itself cannot establish regulation.
+
+For [the recorded climate](experiments/plateaus/data/recording.csv), select `trained=replay`, `match=mean` and pair by seed. Holding the albedo supplied to growth at its initial value gave smaller error after two updates and larger error after ten in every pair. The receiving population had grown under a recording supplied by another regulating population.
+
+For [the extended cycles](experiments/plateaus/data/survival.csv), filter to `arm=continued`. Of 108 populations, 98 completed 120 cycles and 28 completed 1,200. Use [the same histories with waiting](experiments/plateaus/data/waiting.csv) to ask whether the thermostat persisted when the adults could wait for reproduction to resume. All 108 passed the two-update test at the end. These counts describe the observed durations.
+
 ## Repeating the simulation and testing an alternative
 
 `python3 results/summarize.py` checks [81 selected results](results/selected.csv)

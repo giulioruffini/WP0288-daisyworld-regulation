@@ -33,7 +33,13 @@ def additional(run, exp, folder, n, requested):
     workers = ["--workers", n]
     selected = set(requested)
     if "all" in selected:
-        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "competition"}
+        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "competition", "plateaus"}
+
+    if "plateaus" in selected:
+        study = exp / "plateaus"
+        target = folder / "plateaus"
+        run(study, "replay.py", target, *workers)
+        check_folder(study / "data", target / "data")
 
     if "competition" in selected:
         study = exp / "competition"

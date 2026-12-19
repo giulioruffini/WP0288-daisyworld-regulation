@@ -43,6 +43,8 @@ When the spread of offspring shades is itself inherited, [Figure S3](figures/mut
 
 The [tests of competition and communication](experiments/competition/) change the information that reaches a growing daisy, the parents available to fill a vacancy, or the time allowed for correction. The same temperature class at the end of each interval can conceal a loss of speed. Run `python3 reproduce.py --simulate competition --out output-c` to regenerate these experiments.
 
+[Figure S13](figures/step_distribution.pdf) follows a single change in light for 4,000 daisy lifetimes. Under a shared climate, different starting populations approach similar distributions at different speeds. With individual radiation, the mean is close but the width is smaller. [The step and continuation experiments](experiments/plateaus/) also distinguish a missed round of reproduction from the loss of temperature regulation.
+
 ## Citation and licenses
 
 The preferred citation is *The evolution of regulation in Daisyworld*, WP0288, Barcelona Computational Foundation, 2026. A public paper DOI is pending. For reproducibility, include the repository URL and the output of `git rev-parse HEAD`. [CITATION.cff](CITATION.cff) contains the citation metadata.
