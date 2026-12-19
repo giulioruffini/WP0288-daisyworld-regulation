@@ -39,7 +39,7 @@ The gray treatment uses the identical founders in [data/gray](src/daisyworld/dat
 | S7.1, Figure S13 | Early temperature and shade distributions after 4,000 lifetimes at the new light level | [Simulation and checks](experiments/plateaus/), [figure](figures/step_distribution.pdf), [control with fixed local contrast](experiments/plateaus/data/matched.csv) |
 | S7.2 | Formation under a recorded climate and the subsequent test of feedback | [Replay](experiments/plateaus/recordings.py) and [time series](experiments/plateaus/data/recording.csv) |
 | S7.3 | Repeated smooth cycles and the 1,200-cycle continuation | [Errors over complete cycles](experiments/plateaus/data/periods.csv), [uninterrupted reproduction](experiments/plateaus/data/survival.csv), [waiting](experiments/plateaus/data/waiting.csv) |
-| S7.4 | Successive intervals and the long follow-up without thermal selection | [Step timings](experiments/disconnection/data/paired.csv), [cycle delays](experiments/disconnection/data/timing.csv), [intervals](experiments/disconnection/data/windows.csv), [distributions](experiments/disconnection/data/counts.csv) and [checks](experiments/disconnection/check.py) |
+| S7.4, Figure S14 | The delay of albedo, successive intervals and the long follow-up without thermal selection | [Cycle averages](experiments/disconnection/data/cycle_phase.csv), [plot](experiments/disconnection/response_cycle.py), [Step timings](experiments/disconnection/data/paired.csv), [cycle delays](experiments/disconnection/data/timing.csv), [intervals](experiments/disconnection/data/windows.csv), [distributions](experiments/disconnection/data/counts.csv) and [checks](experiments/disconnection/check.py) |
 
 ## The organization of the response
 

@@ -107,8 +107,8 @@ def main():
         if checksum(figures / page) != checksum(ROOT / "figures" / page):
             raise ValueError("The offline irradiance explorer differs from its reference copy.")
         originals = sorted((ROOT / "figures").glob("*.pdf"))
-        if len(originals) != 25:
-            raise ValueError("Expected 25 figure and table graphics.")
+        if len(originals) != 26:
+            raise ValueError("Expected 26 figure and table graphics.")
         different = []
         import pymupdf
         for p in originals:
