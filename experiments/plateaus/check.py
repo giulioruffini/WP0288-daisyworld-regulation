@@ -130,6 +130,23 @@ def balance(data):
     print("The stationary distributions and response derivatives agree with the reported values.")
 
 
+def relax(data):
+    q = read(data, "relax")
+    assert len(q) == 32 and q.radius.between(0.0, 1.0, inclusive="neither").all()
+    assert q.fd.max() < 2.0e-8 and q.residual.max() < 1.0e-8
+    close(q.predicted, q.observed, 2.0e-5)
+    tab = q.pivot(index=["arm", "sign"], columns="cells", values="lifetimes")
+    assert (tab[4000] - tab[2000]).abs().max() < 0.01
+    close(tab.loc["coupled", 4000].values, [38.84, 38.84], 0.01)
+    close(tab.loc["isolated", 4000].values, [7.09, 8.99], 0.01)
+    m = q[(q.cells == 4000) & (q.arm == "coupled")]
+    assert (m.change_mean < 1.0e-4 * m.change_width).all()
+    n = read(data, "relax_neutral").set_index("cells")
+    close(n.loc[4000, "lifetimes"], 3226, 0.5)
+    close(n["mean"], 0.5, 1.0e-8)
+    print("Stationary decay agrees with direct perturbation in all 32 grid calculations.")
+
+
 def periods(data):
     p = read(data, "periods")
     d = read(data, "phases")
@@ -220,7 +237,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=HERE / "data")
     d = parser.parse_args().data
-    for fn in (steps, matched, balance, periods, continuations, recordings):
+    for fn in (steps, matched, balance, relax, periods, continuations, recordings):
         fn(d)
 
 

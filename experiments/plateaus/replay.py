@@ -57,6 +57,7 @@ def main():
         shutil.copyfile(target / "balance" / item, data / item)
     for name in ("width", "neutral"):
         run(name, data / f"{name}.csv")
+    run("relax", data)
     run("check", "--data", data)
     print(f"Completed all runs in {time.monotonic() - start:.1f} seconds.", flush=True)
 
