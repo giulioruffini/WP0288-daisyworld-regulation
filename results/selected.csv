@@ -63,6 +63,105 @@ Figure 8,"exposed, changed light",median RMS temperature error,83,1.81,K
 Figure 8,"control, changed light",median RMS temperature error,83,7.8,K
 Figure 8,"exposed, steady light",median RMS temperature error,83,1.66,K
 Figure 8,"control, steady light",median RMS temperature error,83,0.18,K
+S4.3,cycle 17,two peaks,83,83,populations
+S4.3,cycle 17,error halved after two updates,83,0,populations
+S4.3,cycle 26,two peaks,83,80,populations
+S4.3,cycle 26,error halved after two updates,83,83,populations
+Figure 11A,"steady, mean",median RMS temperature error,48,0.32,K
+Figure 11A,"steady, held",median RMS temperature error,48,3.55,K
+Figure 11A,"steady, eight",median RMS temperature error,48,8.95,K
+Figure 11A,"steady, four",median RMS temperature error,48,8.97,K
+Figure 11A,"steady, two",median RMS temperature error,48,8.97,K
+Figure 11A,"steady, one",median RMS temperature error,48,8.97,K
+Figure 11A,"steady, shuffled",median RMS temperature error,48,8.94,K
+Figure 11A,"noise, mean",median RMS temperature error,48,0.29,K
+Figure 11A,"noise, held",median RMS temperature error,48,3.6,K
+Figure 11A,"noise, eight",median RMS temperature error,48,8.95,K
+Figure 11A,"noise, four",median RMS temperature error,48,8.96,K
+Figure 11A,"noise, two",median RMS temperature error,48,8.97,K
+Figure 11A,"noise, one",median RMS temperature error,48,8.97,K
+Figure 11A,"noise, shuffled",median RMS temperature error,48,8.94,K
+Figure 11A,"slow, mean",median RMS temperature error,48,0.3,K
+Figure 11A,"slow, held",median RMS temperature error,48,4.6,K
+Figure 11A,"slow, eight",median RMS temperature error,48,8.94,K
+Figure 11A,"slow, four",median RMS temperature error,48,8.94,K
+Figure 11A,"slow, two",median RMS temperature error,48,8.94,K
+Figure 11A,"slow, one",median RMS temperature error,48,8.94,K
+Figure 11A,"slow, shuffled",median RMS temperature error,48,8.93,K
+Figure 11A,"smooth, mean",median RMS temperature error,48,0.59,K
+Figure 11A,"smooth, held",median RMS temperature error,48,1.87,K
+Figure 11A,"smooth, eight",median RMS temperature error,48,8.97,K
+Figure 11A,"smooth, four",median RMS temperature error,48,9.05,K
+Figure 11A,"smooth, two",median RMS temperature error,48,9.07,K
+Figure 11A,"smooth, one",median RMS temperature error,48,9.08,K
+Figure 11A,"smooth, shuffled",median RMS temperature error,48,8.98,K
+Figure 11A,"alternating, mean",median RMS temperature error,48,0.8,K
+Figure 11A,"alternating, held",median RMS temperature error,48,1.36,K
+Figure 11A,"alternating, eight",median RMS temperature error,48,7.58,K
+Figure 11A,"alternating, four",median RMS temperature error,48,9.87,K
+Figure 11A,"alternating, two",median RMS temperature error,48,11.62,K
+Figure 11A,"alternating, one",median RMS temperature error,48,12.72,K
+Figure 11A,"alternating, shuffled",median RMS temperature error,48,10.68,K
+Figure 11A,"strong, mean",median RMS temperature error,48,1.04,K
+Figure 11A,"strong, held",median RMS temperature error,48,1.43,K
+Figure 11A,"strong, eight",median RMS temperature error,48,7.82,K
+Figure 11A,"strong, four",median RMS temperature error,48,9.25,K
+Figure 11A,"strong, two",median RMS temperature error,48,10.0,K
+Figure 11A,"strong, one",median RMS temperature error,48,10.2,K
+Figure 11A,"strong, shuffled",median RMS temperature error,48,9.52,K
+Figure 11A,"combined, mean",median RMS temperature error,48,0.38,K
+Figure 11A,"combined, held",median RMS temperature error,48,2.57,K
+Figure 11A,"combined, eight",median RMS temperature error,48,8.98,K
+Figure 11A,"combined, four",median RMS temperature error,48,9.01,K
+Figure 11A,"combined, two",median RMS temperature error,48,9.02,K
+Figure 11A,"combined, one",median RMS temperature error,48,9.02,K
+Figure 11A,"combined, shuffled",median RMS temperature error,48,8.96,K
+Figure 11A,"levels3, mean",median RMS temperature error,48,0.72,K
+Figure 11A,"levels3, held",median RMS temperature error,48,1.31,K
+Figure 11A,"levels3, eight",median RMS temperature error,48,8.53,K
+Figure 11A,"levels3, four",median RMS temperature error,48,9.19,K
+Figure 11A,"levels3, two",median RMS temperature error,48,9.4,K
+Figure 11A,"levels3, one",median RMS temperature error,48,9.46,K
+Figure 11A,"levels3, shuffled",median RMS temperature error,48,9.12,K
+Figure 11A,"levels5, mean",median RMS temperature error,48,0.58,K
+Figure 11A,"levels5, held",median RMS temperature error,48,1.53,K
+Figure 11A,"levels5, eight",median RMS temperature error,48,8.93,K
+Figure 11A,"levels5, four",median RMS temperature error,48,9.12,K
+Figure 11A,"levels5, two",median RMS temperature error,48,9.17,K
+Figure 11A,"levels5, one",median RMS temperature error,48,9.18,K
+Figure 11A,"levels5, shuffled",median RMS temperature error,48,9.01,K
+Figure 11B,"smooth, 0 updates after a switch",median RMS temperature error,48,9.58,K
+Figure 11B,"smooth, 1 updates after a switch",median RMS temperature error,48,9.22,K
+Figure 11B,"smooth, 2 updates after a switch",median RMS temperature error,48,8.88,K
+Figure 11B,"smooth, 3 updates after a switch",median RMS temperature error,48,8.58,K
+Figure 11B,"alternating, 0 updates after a switch",median RMS temperature error,48,17.28,K
+Figure 11B,"alternating, 1 updates after a switch",median RMS temperature error,48,9.03,K
+Figure 11B,"alternating, 2 updates after a switch",median RMS temperature error,48,3.43,K
+Figure 11B,"alternating, 3 updates after a switch",median RMS temperature error,48,1.78,K
+Figure 11C,"smooth, 0 updates after a switch",median RMS temperature error,48,10.24,K
+Figure 11C,"smooth, 1 updates after a switch",median RMS temperature error,48,9.79,K
+Figure 11C,"smooth, 2 updates after a switch",median RMS temperature error,48,9.41,K
+Figure 11C,"smooth, 3 updates after a switch",median RMS temperature error,48,9.08,K
+Figure 11C,"smooth, 4 updates after a switch",median RMS temperature error,48,8.76,K
+Figure 11C,"smooth, 5 updates after a switch",median RMS temperature error,48,8.47,K
+Figure 11C,"smooth, 6 updates after a switch",median RMS temperature error,48,8.19,K
+Figure 11C,"smooth, 7 updates after a switch",median RMS temperature error,48,7.94,K
+Figure 11C,"alternating, 0 updates after a switch",median RMS temperature error,48,18.53,K
+Figure 11C,"alternating, 1 updates after a switch",median RMS temperature error,48,10.28,K
+Figure 11C,"alternating, 2 updates after a switch",median RMS temperature error,48,3.85,K
+Figure 11C,"alternating, 3 updates after a switch",median RMS temperature error,48,1.95,K
+Figure 11C,"alternating, 4 updates after a switch",median RMS temperature error,48,1.07,K
+Figure 11C,"alternating, 5 updates after a switch",median RMS temperature error,48,0.85,K
+Figure 11C,"alternating, 6 updates after a switch",median RMS temperature error,48,0.9,K
+Figure 11C,"alternating, 7 updates after a switch",median RMS temperature error,48,1.03,K
+S4.12,"original, matched",complete sets,48,48,sets
+S4.12,"original, matched",strict reversals,48,48,sets
+S4.12,"original, unadjusted",complete sets,48,48,sets
+S4.12,"original, unadjusted",strict reversals,48,48,sets
+S4.12,"fresh, matched",complete sets,48,47,sets
+S4.12,"fresh, matched",strict reversals,48,47,sets
+S4.12,"fresh, unadjusted",complete sets,48,47,sets
+S4.12,"fresh, unadjusted",strict reversals,48,47,sets
 Figure 10,"alternating / smooth, matched",median of paired sensitivity ratios,48,9.55,ratio
 Figure 10,"alternating vs smooth, matched",greater sensitivity after alternation,48,48,pairs
 Figure 10,"alternating / smooth, original",median of paired sensitivity ratios,48,8.47,ratio
@@ -97,7 +196,7 @@ Table S3,"reflect, fixed 0.064",median pooled RMS temperature error,12,9.44,K
 S1.11,mixed,sustained split in mutation size,24,24,populations
 S1.11,"single, RMS matched",sustained split in mutation size,24,24,populations
 S1.11,"single, 50%",sustained split in mutation size,24,0,populations
-Figure 11,dim and bright,interval ends in the target band,108,27648,readings
+Figure 12,dim and bright,interval ends in the target band,108,27648,readings
 S1.4,coupled,median RMS temperature error over four slow cycles,16,2.8,K
 S1.4,reference,median RMS temperature error over four slow cycles,16,32.5,K
 S1.4,constant,median RMS temperature error over four slow cycles,16,8.5,K

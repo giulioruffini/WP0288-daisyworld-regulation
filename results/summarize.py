@@ -98,6 +98,60 @@ def entries():
                    "median RMS temperature error", len(batch),
                    round(median(float(r[key]) for r in batch), 2), "K")
 
+    # Two dates during gradual exposure. Structure is scored before preparation.
+    clocks = EXP / "fast_cycles/data"
+    structure = read(clocks / "learning.csv")
+    copied = [r for r in read(clocks / "intact.csv") if r["condition"] == "training"]
+    for cycle in (17, 26):
+        t = str(30 * cycle)
+        x = {r["seed"]: r for r in structure if r["time"] == t}
+        y = {r["seed"]: r for r in copied if r["time"] == t}
+        assert x.keys() == y.keys() and len(x) == 83
+        rapid = sum(r["complete"] == "2" and float(r["error2"]) <= float(r["error0"]) / 2
+                    for r in y.values())
+        for label, count in (("two peaks", sum(int(r["split"]) for r in x.values())),
+                             ("error halved after two updates", rapid)):
+            yield ("S4.3", f"cycle {cycle}", label, len(x), count, "populations")
+
+    # Score each task separately. There is no overall score across tasks.
+    trials = read(EXP / "training/data/tasks.csv")
+    for arm in ("steady", "noise", "slow", "smooth", "alternating", "strong",
+                "combined", "levels3", "levels5"):
+        for task in ("mean", "held", "eight", "four", "two", "one", "shuffled"):
+            scores = [float(r["rms"]) for r in trials if r["matched"] == "1"
+                      and r["task"] == task and r["history"] == arm]
+            assert len(scores) == 48
+            yield ("Figure 11A", f"{arm}, {task}", "median RMS temperature error",
+                   len(scores), round(median(scores), 2), "K")
+
+    phases = read(EXP / "training/data/within_hold.csv")
+    for task, duration, panel in [("four", 4, "B"), ("eight", 8, "C")]:
+        for arm in ("smooth", "alternating"):
+            for phase in range(duration):
+                sample = [float(r["rms"]) for r in phases if r["history"] == arm
+                          and r["task"] == task and int(r["elapsed"]) == phase]
+                assert len(sample) == 48
+                yield ("Figure 11" + panel, f"{arm}, {phase} updates after a switch",
+                       "median RMS temperature error", len(sample), round(median(sample), 2), "K")
+
+    repeat = read(EXP / "training/data/confirmation.csv")
+    for source, records in (("original", trials), ("fresh", repeat)):
+        for mode, label in (("1", "matched"), ("0", "unadjusted")):
+            seeds = {row["seed"] for row in records}
+            results = {(r["seed"], r["task"], r["history"]): float(r["rms"])
+                       for r in records if r["matched"] == mode and r["rms"]}
+            complete = reversals = 0
+            for seed in seeds:
+                scores = [{a: v for (s, t, a), v in results.items() if s == seed and t == hold}
+                          for hold in ("eight", "four")]
+                if all(len(x) == 9 for x in scores):
+                    complete += 1
+                    eight, four = scores
+                    reversals += (eight.pop("alternating") < min(eight.values())
+                                  and four.pop("alternating") > max(four.values()))
+            for what, count in (("complete sets", complete), ("strict reversals", reversals)):
+                yield ("S4.12", f"{source}, {label}", what, len(seeds), count, "sets")
+
     gallery = read(EXP / "training/data/summary.csv")
     for mode, name in [("1", "matched"), ("0", "original")]:
         def by_seed(arm):
@@ -163,7 +217,7 @@ def entries():
                sum(float(r["both"]) >= .90 for r in batch), "populations")
 
     archive = json.loads((CORE.parent / "results/gray/summary.json").read_text())["challenge"]
-    yield ("Figure 11", "dim and bright", "interval ends in the target band",
+    yield ("Figure 12", "dim and bright", "interval ends in the target band",
            108, archive["end"], "readings")
 
 

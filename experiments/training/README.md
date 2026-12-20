@@ -32,6 +32,22 @@ The solid curves show `100 F(T)` in percentage points (pp). In A–D and G the d
 
 For the step test we exposed separate copies to 12% less or 12% more than the reference irradiance. The random draws for both directions and all histories of each seed are the same. The columns `error0`, `error1` and `error2` give the root mean square temperature error across the two directions before replacement and after one and two updates, in kelvin. The `rapid` flag is one when `error2` is at most half of `error0`. All 48 copies in F and E did so, compared with none in D. These counts hold both before and after the adjustment to the mean albedo.
 
+## Seven tests on copies
+
+[Figure 11](../../figures/tasks.pdf) asks which changes in starlight each population can regulate. Each row represents an exposure in Figure 10, each column a subsequent test. No test score affects the chances of reproduction. In the [design](task_design.md) the nine-way ranking was chosen after the first comparison and before the additional runs.
+
+In [the task records](data/tasks.csv), a trial begins with a fresh copy. Mutation is off throughout the test, so an offspring inherits its parent's shade exactly. The population can still change its composition. `matched=1` uses the same prepared, mean-matched populations as Figure 10. The other copies keep the mean albedo they reached after ten updates at mean irradiance.
+
+The test lasts 240 updates. `mean` keeps the light at its mean. `held` uses a permanent 12% decrease on one copy and a permanent 12% increase on the other. `eight`, `four`, `two` and `one` alternate between those same levels, holding each for the stated number of updates. `shuffled` randomizes the order of 120 dim and 120 bright readings. The second copy always receives the complementary pattern. Thus all six tests away from the mean contain 240 readings of each level per pair.
+
+`first_count` and `mirror_count` count readings in the two directions. Each `sse` sums squared deviations from 295.5 K, including the first reading under each new level before replacement. Divide the combined sum by 480 and take the square root to obtain `rms` in kelvin. The first 240 readings at mean light and their mirror coincide. `error0`, `error1`, `error2` and `error9` measure the error at the corresponding number of completed updates across the two directions. Panel A gives medians of `rms` across the 48 sets. Fixed gray follows from the radiative balance.
+
+[The time course](data/within_hold.csv) replays the matched D and E trials at four and eight updates per level. For each number of completed updates since a switch, the `initial` columns give the squared error in the first hold and the `later` columns sum it over the remaining holds. Here `rms` combines only the later holds in both directions. Each trial has 59 switches at four updates and 29 at eight. The sums over all positions and holds reproduce the trial totals. The choice to examine the time course followed the comparison of the full trials.
+
+[The confirmation](data/confirmation.csv) repeats the original exposure and two of the tests from seeds 324001 through 324048. `completed` counts successful exposure and preparation updates. Under the three-level exposure, seed 324029 stopped after 1,895 updates. The missing scores all belong to that one start. The other 431 populations completed preparation and both tests. Of 48 planned sets, 47 allowed a comparison of all nine histories. E had the lowest error at eight updates and the highest at four in each of the 47, with or without matching the means. This checks the same two durations with independent random draws.
+
+[The checks](check_tasks.py) also compare the two peaks during the main exposure with the ability to halve a 12% step error on a prepared copy. They join [the population censuses](../fast_cycles/data/learning.csv) to [the tests](../fast_cycles/data/intact.csv) by seed and time. These 83 histories differ from the 48 sets of nine exposures.
+
 ## Light and shade entropy
 
 [The entropy table](data/entropies.csv) uses base-two logarithms. A light reading is drawn uniformly from the last 540 exposure updates. The columns `light` and `required` describe the irradiance in bins of 2.5% of the reference and the reflectivity that would keep the planet at 295.5 K, respectively. We derive the latter from radiative balance. A daisy is drawn uniformly from one population. The columns `end`, `original` and `matched` refer to the end of exposure, the end of preparation and the matched copy. For all reflectivities we use the same 40 bins from 0 to 1.
@@ -55,5 +71,7 @@ python3 experiments/training/analysis.py
 python3 experiments/training/entropies.py
 python3 experiments/training/continuity.py
 python3 experiments/training/draw.py --out output-figure
-python3 reproduce.py --simulate training --workers 4 --out output-training
+python3 experiments/training/check_tasks.py
+python3 experiments/training/draw_tasks.py --out output-figure
+python3 reproduce.py --simulate training tasks --workers 4 --out output-training
 ```

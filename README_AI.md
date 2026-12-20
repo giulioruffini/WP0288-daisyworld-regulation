@@ -45,7 +45,8 @@ deviation measures variation around the observed mean.
 | Table S8 | Which exposure gives lower error when the test alternates rapidly or slowly? | [Worked check below](#the-duration-of-a-change-can-reverse-the-ranking). Both groups experienced cycles. |
 | Figures 7 and S12 | Can two peaks persist after rapid regulation is lost? | [Placement experiment](#the-same-shades-in-different-regions). Distinguish the distribution across the planet from the variation available within each region. |
 | Figure 10 and S4.12–S4.13 | Can different sequences of the same irradiances produce different responses at the same temperature? | [Nine exposure histories](experiments/training/), [per-population results](experiments/training/data/summary.csv) and [time order and entropy](#the-order-of-the-light-levels). The sensitivities are expected changes in albedo per kelvin. |
-| Figure 11 and S5 | Can the light sequence be recovered from the albedo record? | [Albedo signs](src/daisyworld/binary.py), [codes and residual decoding](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
+| Figure 11 and S4.12 | Does the same population regulate best on every light history? | [Data and definitions](experiments/training/README.md#seven-tests-on-copies), [fresh comparison](experiments/training/data/confirmation.csv) |
+| Figure 12 and S5 | Can the light sequence be recovered from the albedo record? | [Albedo signs](src/daisyworld/binary.py), [codes and residual decoding](src/daisyworld/coding.py), [binary trials](src/daisyworld/data/gray/binary.csv) and [code lengths](src/daisyworld/results/gray/information.csv). Decoding past light and predicting future temperature are different tests. |
 | Tables S14–S17 | Can recruitment in one region affect the next planetary temperature? Can an observer predict it? | [Regional interventions](experiments/regions/implicit.py) and [forecast errors](experiments/regions/data/scores.csv). The [forecast test](experiments/regions/score.py) scores an observer on new histories. It cannot establish that daisies compute an explicit forecast. |
 | Figures S3–S4 | Does a split in mutation size imply a split in shade? | [Separate histograms](figures/mutation_profiles.pdf) and [joint histograms](figures/mutation_shade.pdf). The [replay guide](EXPERIMENTS.md#inherited-mutation-size) distinguishes the 72 confirmation runs from the two illustrated populations. Four occupied categories do not establish four separate populations. |
 | Table S3 | Does inherited mutation size reduce error over a changing climate? | [Simulation](experiments/studies/mutator/across.py) and [observations](experiments/studies/mutator/across.csv). Compare the same 12 streams within each boundary rule. The ranking applies to the tested schedule and eight fixed alternatives. |
@@ -202,6 +203,22 @@ The plotted slope is 100 times `chi`, in percentage points per
 kelvin. The marker in E is 100 times `bias` for seed 22001,
 the expected change at the optimum in percentage points.
 
+For [Figure 11](figures/tasks.pdf) first distinguish what varied while the
+population evolved (`history`) from the later trial on a copy (`task`).
+From [the test data](experiments/training/data/tasks.csv) select `matched=1`,
+then take the median of `rms` for each history and task. Rank the nine
+histories *within* each seed to check the reversal at eight versus four
+updates per level. Do not rank the medians to count individual outcomes.
+In [the fresh comparison](experiments/training/data/confirmation.csv)
+one population stopped during exposure. It has four empty scores, so
+only 47 of the 48 sets support a ranking of all nine populations.
+
+For panels B and C, the zero on the horizontal axis is the first
+temperature at the new light level, before any replacement under that
+light. In [the observations by elapsed time](experiments/training/data/within_hold.csv)
+the first hold is separate because it has no preceding switch.
+Do not average the displayed medians to obtain the score of a full trial.
+
 [The entropy calculation](experiments/training/entropies.py) samples a
 light reading in time and a daisy in space. Check the histogram bin
 widths and the sampling window before comparing the numbers. At full
@@ -271,7 +288,7 @@ For [the extended cycles](experiments/plateaus/data/survival.csv), filter to `ar
 
 ## Repeating the simulation and testing an alternative
 
-`python3 results/summarize.py` checks [126 selected results](results/selected.csv)
+`python3 results/summarize.py` checks [225 selected results](results/selected.csv)
 against archived observations in seconds. To regenerate Table S8 from seeds,
 install the [recorded environment](README.md#reproduce-the-results) and choose a
 new output directory. With four workers the following run took about two minutes

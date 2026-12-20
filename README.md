@@ -8,7 +8,7 @@ Barcelona Computational Foundation
 
 Can a planetary thermostat arise from a single population of gray daisies? In this model, every daisy retains its shade. The temperature of the planet and each daisy’s reflectivity determine how readily it reproduces. As dark and light daisies compete for vacancies, they change the amount of starlight the planet absorbs. The simulations ask when that feedback brings temperature closer to the optimum for growth.
 
-This repository contains the model, simulation inputs, generated observations, analysis code and print figures. Download the [offline irradiance explorer](figures/WP0288_irradiance.html) and open it in a browser to inspect the survey. The [selected results](results/selected.csv) give 126 numerical comparisons. The [comparison of nine histories](figures/training.pdf) puts the light received, shade distribution and response to a temperature change on common axes. [The experiment guide](EXPERIMENTS.md) maps the paper’s methods, figures and tables to the underlying code and records.
+This repository contains the model, simulation inputs, generated observations, analysis code and print figures. Download the [offline irradiance explorer](figures/WP0288_irradiance.html) and open it in a browser to inspect the survey. The [selected results](results/selected.csv) give 225 numerical comparisons. The [comparison of nine histories](figures/training.pdf) puts the light received, shade distribution and response to a temperature change on common axes. [The experiment guide](EXPERIMENTS.md) maps the paper’s methods, figures and tables to the underlying code and records.
 
 ## Reproduce the results
 
@@ -32,6 +32,8 @@ python3 reproduce.py --full --map all --simulate all --redraw-artwork --out repl
 The long run needs substantial compute time. [The guide](EXPERIMENTS.md#simulation-options) gives smaller batches. The reference checks compare floating-point arrays and several text files exactly. Library versions and numerical differences among machines can change individual simulated histories. The program reports PDF byte differences separately from the numerical checks.
 
 [Figure 10 and the noise controls](experiments/training/) use the same starting population and random draws across exposures. The light levels of rows D and E agree exactly within each cycle. Reordering them changes which shades spread and how the population responds to a subsequent warming. The [regional experiment](figures/regions.pdf) separately changes which daisies compete for vacancies while preserving every shade.
+
+[The same seven tests](figures/tasks.pdf) compare copies of the nine populations on new light histories with mutation suspended. The population raised under rapid alternation had the smallest temperature error of the nine when each level lasted eight updates and the largest at four. [The test design and replication](experiments/training/README.md#seven-tests-on-copies) distinguish a population's ability to survive exposure from its later performance.
 
 ## Data and interpretation
 
