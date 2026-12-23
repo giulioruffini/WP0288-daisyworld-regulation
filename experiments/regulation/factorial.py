@@ -1,12 +1,12 @@
 """Replay the three archived histories and test their unaltered descendants.
 
-See factorial_plan.md. The two crosses share the same off/off cell. All
+See design.md. The two crosses share the same off/off cell. All
 measurements are read-only by default. Use --write with an empty output folder
 to generate the two data files, and --workers to adjust parallelism.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
-from gzip import compress, decompress
+from gzip import compress
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,12 +15,14 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from tables import check_csv_bytes
 import feedback_history as history
+from exposure_inputs import sine
 
 
 SOURCES = {"closed": ("closed", "separate"), "separate": ("closed", "separate", "thermal"),
            "thermal": ("thermal", "separate")}
-CYCLE = 1.26 + .36 * np.sin(2 * np.pi * np.arange(30) / 30)
+CYCLE = 1.26 + .36 * sine()[:30]
 
 
 def start(folder):
@@ -117,7 +119,7 @@ def output(args, data, name):
     if args.write:
         with f.open("xb") as stream:
             stream.write(compress(raw, mtime=0))
-    assert decompress(f.read_bytes()) == raw
+    check_csv_bytes(f, raw)
     print(name, len(data), "rows.", sha256(raw).hexdigest())
 
 

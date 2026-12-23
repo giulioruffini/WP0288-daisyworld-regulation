@@ -132,6 +132,7 @@ def main():
     repo = args.repo.resolve()
     sys.path.append(str(ROOT / "src/daisyworld"))
     from integrity import check_model
+    from tables import check_csv_bytes
     check_model(repo)
     assert features(np.array([0., 1.]))[-1] == 1.
     assert features(np.ones(4))[-1] == features(np.zeros(4))[-1] == 0.
@@ -142,7 +143,7 @@ def main():
     for name, table in tables.items():
         file = f"polarization_{name}.csv"
         raw = table.to_csv(index=False, float_format="%.12g", lineterminator="\n").encode()
-        assert raw == (INPUTS / file).read_bytes(), file
+        check_csv_bytes(INPUTS / file, raw)
         if args.out:
             (args.out / file).write_bytes(raw)
         print(file, len(table), "rows verified.")

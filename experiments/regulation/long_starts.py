@@ -6,13 +6,14 @@ comparison uses independently evolved pairs at ten starts per population.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
-from gzip import compress, decompress
+from gzip import compress
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
 import pandas as pd
 import cohorts as archive
+from tables import check_csv_bytes
 import feedback_history as history
 
 HERE = Path(__file__).parent
@@ -96,7 +97,7 @@ def export(rows, args, name):
     if args.write:
         with file.open("xb") as stream:
             stream.write(compress(raw,mtime=0))
-    assert raw==decompress(file.read_bytes())
+    check_csv_bytes(file, raw)
     print(name,len(frame),sha256(raw).hexdigest(),flush=True)
     return frame
 

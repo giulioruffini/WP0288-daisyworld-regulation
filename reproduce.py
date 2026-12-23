@@ -32,7 +32,7 @@ def run(directory, *args):
 
 def table_checks(folder):
     run(ROOT, "results/summarize.py")
-    run(CORE, "-m", "unittest", "-v", "test_core", "test_tables")
+    run(CORE, "-m", "unittest", "-v", "test_core", "test_tables", "test_exposure_inputs")
     for study, names in [
         ("controls", ["verification"]),
         ("training", ["check_tasks"]),

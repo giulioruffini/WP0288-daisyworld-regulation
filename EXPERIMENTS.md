@@ -107,6 +107,18 @@ The first command measures the temperature swings during exposure and counts the
 
 For example, `year` and `decade` denote periods of one and ten updates with a swing of 29% of mean irradiance. Their median errors after two updates of the step test are 1.97 and 1.68 K, respectively. [The independent check](experiments/fast_cycles/check_clocks.py) compares the archived prepared tests with a second implementation for each population. The period labels in the files set no time scale in years.
 
+### Light and mutation inputs
+
+Two computers can generate the same sequence of random choices yet differ in the last bit of a daisy's albedo. A checksum of 8,000 albedos then differs even if only one shade changed. We keep the original checksums and verify the external inputs before using them.
+
+The [input generator](src/daisyworld/exposure_inputs.py) uses the seeds, the number of sites and the replacement schedule. The [input file](src/daisyworld/inputs/exposure.npz) contains one sine wave sampled over 46 cycles and the positions and values of the standard normal draws beyond 3.5 standard deviations in either direction. The last bit of some of these draws differed between macOS and Linux. The file records 205,575 of 441,600,000 mutation draws across 400 streams. Founders with an initial spread use a single rounding of the product and sum in the normal draw.
+
+Run `python3 src/daisyworld/exposure_inputs.py --workers 4` to repeat this check independently of the population model. It compares all 1,380 sine values to within `2e-15`, requires every tail position to match and allows at most four units in the last place for a tail value. The replay uses the archived precision of these inputs. It computes all births, deaths and temperatures from the model. The same check runs under `--evolution` and `--full`.
+
+To record the native inputs of another machine without changing the references, use `python3 src/daisyworld/exposure_inputs.py --out local-inputs.npz`. The [input tests](src/daisyworld/test_exposure_inputs.py) check the order of the draws and reject discrepancies beyond the stated limit.
+
+In the [independent timing check](experiments/intervals/check_readings.py), we compare 276,480 pairs of planetary albedo and temperature readings with the archive. A calculated value and its archived value must be equal or adjacent floating-point numbers. Every albedo must fall on the same side of the reference shade, and every temperature must fall in the same class. The program reports how many values differ by one rounding step. It also checks the light sequence and the mean shade at the start of each subsequent interval exactly.
+
 ### Computing resources
 
 The accelerated simulations use C++17 and shared libraries. Time-consuming batches may use a fixed number of workers even when `--workers` is supplied.

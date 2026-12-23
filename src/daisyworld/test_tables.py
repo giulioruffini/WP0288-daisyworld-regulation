@@ -29,6 +29,16 @@ class ComparisonTests(unittest.TestCase):
                 b.write_text(raw.replace(old,new))
                 tables.largest_difference(a,b)
 
+    def test_in_memory_replay(self):
+        a = self.root / "example.csv.gz"
+        saved = b"seed,T,count,state\n12001,297.2,800,healthy\n"
+        a.write_bytes(gzip.compress(saved))
+        tables.check_csv_bytes(a, saved.replace(b"297.2", b"297.2000000001"))
+        for old, new in ((b"12001", b"12002"), (b"297.2", b"297.3"),
+                         (b"800", b"799"), (b"healthy", b"stopped")):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                tables.check_csv_bytes(a, saved.replace(old, new))
+
     def test_compressed_csv(self):
         a, b = self.root / "a.csv.gz", self.root / "b.csv.gz"
         a.write_bytes(gzip.compress(b"v,n\n1.0,2\n", mtime=1))

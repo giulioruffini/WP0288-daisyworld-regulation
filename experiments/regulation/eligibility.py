@@ -5,13 +5,14 @@ the register. Columns n01 to n30 count possible parents before each update.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
-from gzip import compress, decompress
+from gzip import compress
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
 import cohorts as archive
+from tables import check_csv_bytes
 import feedback_history as history
 import factorial as f
 
@@ -103,7 +104,7 @@ def main():
     if args.write:
         with dest.open("xb") as fp:
             fp.write(compress(raw,mtime=0))
-    assert raw==decompress(dest.read_bytes())
+    check_csv_bytes(dest, raw)
     print("All 1,260,000 parent counts match the interruption records and terminal populations.")
     for key, block in table.groupby(["evolution","test","cycle","status"]):
         print(key,len(block),int(block.any_ineligible.gt(0).sum()),int(block.below_800.gt(0).sum()),

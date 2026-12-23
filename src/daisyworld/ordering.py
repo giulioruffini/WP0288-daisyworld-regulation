@@ -12,6 +12,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+from exposure_inputs import Mutations, sine
 from switch import K, L0 as L, N, OPT as GRAY, Q, S, SIG, TOPT as T, update
 
 SEEDS = range(1931101, 1931201)
@@ -37,7 +38,7 @@ def irradiances(amp, block):
     idx = np.arange(30)
     swap = np.array([j for j in range(1, 15) if ((j - 1) // block) % 2], dtype=int)
     idx[swap], idx[swap + 15] = idx[swap + 15].copy(), idx[swap].copy()
-    wave = np.sin(2 * np.pi * np.arange(30) / 30)
+    wave = sine()[:30].copy()
     wave[15] = 0.0
     deviations = amp * np.tile(wave, 46) * np.minimum(1, np.arange(1380) / 840)
     original = (L * (1 + deviations)).reshape(46, 30)
@@ -223,7 +224,7 @@ def one(seed):
     # Preserve the common random stream even with identical founders and no noise.
     rng.normal(GRAY, 0.02, N)
     rng.normal(0, 1, 1380)
-    a, h = grow(np.full(N, GRAY), training["S"], rng)
+    a, h = grow(np.full(N, GRAY), training["S"], Mutations(rng, seed))
     row, tests = record(seed, "before", a, h)
     rows = [row]
     if a is None:
@@ -231,7 +232,7 @@ def one(seed):
     for name, (pattern, shift) in ARMS.items():
         lev = rotated(pattern, shift)
         rng = np.random.default_rng([seed, 18026, 1380])
-        b, h = grow(a, lev, rng)
+        b, h = grow(a, lev, Mutations(rng, seed, reorder=True))
         row, tmp = record(seed, name, b, h)
         rows.append(row)
         tests.extend(tmp)

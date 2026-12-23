@@ -247,12 +247,13 @@ on the reference machine. Numerical results can vary across environments.
 
 ```sh
 python3 src/daisyworld/ordering.py replay-order --workers 4
-cmp src/daisyworld/data/ordering/histories.csv replay-order/histories.csv
-cmp src/daisyworld/data/ordering/tests.csv replay-order/tests.csv
+python3 src/daisyworld/tables.py src/daisyworld/data/ordering/histories.csv replay-order/histories.csv
+python3 src/daisyworld/tables.py src/daisyworld/data/ordering/tests.csv replay-order/tests.csv
 ```
 
-Both comparisons are silent on an exact match. If they differ, inspect the first
-differing seed and the environment before interpreting the discrepancy. The
+Each comparison reports the largest rounding difference. Counts, labels and
+population checksums must match exactly. If a comparison fails, inspect the
+first differing seed and check the [inputs](EXPERIMENTS.md#light-and-mutation-inputs). The
 [experiment guide](EXPERIMENTS.md#simulation-options) gives the other commands
 and identifies the longer runs, including the 39,600-run survey.
 

@@ -13,6 +13,7 @@ import pandas as pd
 
 from check_feedback_history import A0, history, physical, digest
 import cohorts as archive
+from exposure_inputs import sine
 
 
 def trace(z, seed, phase, mode, length, factor=None, counts=None):
@@ -23,7 +24,7 @@ def trace(z, seed, phase, mode, length, factor=None, counts=None):
     ends = []
     for k in range(length):
         if factor is None:
-            sunlight = 1.26 + .36 * np.sin(2*np.pi*((phase+k) % 30)/30)
+            sunlight = 1.26 + .36 * sine()[(phase+k) % 30]
         else:
             sunlight = 1.26 * factor
         a = z[alive]

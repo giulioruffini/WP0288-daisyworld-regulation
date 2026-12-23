@@ -31,6 +31,7 @@ def checked_bytes(root, name):
 
 def check_model(root):
     for name in ("src/daisyworld/switch.py", "src/daisyworld/coding.py",
+                 "src/daisyworld/exposure_inputs.py", "src/daisyworld/inputs/exposure.npz",
                  "experiments/controls/replay.py", "experiments/controls/coupled.py",
                  "experiments/fast_cycles/gray_cycles.py"):
         checked_bytes(root, name)

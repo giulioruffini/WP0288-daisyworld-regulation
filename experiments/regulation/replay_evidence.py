@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from tables import check_csv_bytes
 
 HERE = Path(__file__).resolve().parent
 MODS = ("src/daisyworld/switch.py", "src/daisyworld/rechallenge.py",
@@ -52,8 +53,7 @@ def frame_output(frame, filename, args):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(gzip.compress(data, mtime=0) if filename.endswith(".gz") else data)
     else:
-        stored = gzip.decompress(path.read_bytes()) if filename.endswith(".gz") else path.read_bytes()
-        assert stored == data, filename
+        check_csv_bytes(path, data)
     print(filename, len(frame), "rows", sha256(data).hexdigest()[:16], flush=True)
 
 

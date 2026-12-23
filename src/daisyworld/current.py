@@ -22,6 +22,7 @@ def check_observations(run, out):
 def replay(run, out, n):
     """Reconstruct individual histories before comparing any errors or code lengths."""
     workers = ["--workers", n]
+    run(ROOT / "src/daisyworld", "exposure_inputs.py", *workers)
     run(ART, "polarization.py", "--out", out / "polarization", *workers)
     for name in ("turnover", "replay_evidence", "feedback_history", "check_feedback_history",
                  "factorial", "shade_cycles", "eligibility", "check_factorial",

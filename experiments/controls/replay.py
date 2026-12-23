@@ -17,6 +17,7 @@ ARCHIVE = CODE/"data"/"gray"
 sys.path[:0] = [str(ANNEX),str(CODE)]
 from gray_cycles import test_copy
 import switch as sw
+import exposure_inputs as inputs
 
 SEEDS = range(7,107)
 STEPS = 46*sw.PERIOD
@@ -37,7 +38,10 @@ def starting(seed, history, *, amplitude=sw.AMP, noisy=True, period=sw.PERIOD,
     t = np.arange(length)
     delay = 420 if history=="late" else 0
     strength = amplitude if history=="full" else amplitude*np.clip((t-delay)/(840-delay),0,1)
-    levels = (sw.L0+strength*np.sin(2*np.pi*t/period))*(1+noisy*err)
+    wave = inputs.sine() if period == 30 and length == inputs.STEPS else np.sin(2*np.pi*t/period)
+    levels = (sw.L0+strength*wave)*(1+noisy*err)
+    if 12001 <= seed < 12101 and length == inputs.STEPS and n == inputs.N and sw.D == inputs.D:
+        rng = inputs.Mutations(rng, seed)
     return np.full(n,sw.OPT),levels,rng
 
 

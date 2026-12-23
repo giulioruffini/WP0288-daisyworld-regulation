@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from tables import check_csv_bytes
 import feedback_history as history
 
 N, D = 8000, 800
@@ -123,7 +124,7 @@ def store(args, rows, name):
     if args.write:
         with file.open("xb") as stream:
             stream.write(raw)
-    assert raw == file.read_bytes()
+    check_csv_bytes(file, raw)
     print(name, len(rows), sha256(raw).hexdigest())
 
 

@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 import compare
+from exposure_inputs import sine
 
 MODES = {"closed": ("closed", "separate"), "separate": ("closed", "separate"),
          "inherited": ("closed",)}
@@ -33,9 +34,9 @@ def continuation(seed, series, levels):
     future = np.random.default_rng([288, seed, 60223]).normal(size=30)
     extra = sw.weather(future, eta[-1])
     t = np.arange(1380)
-    base = sw.L0 + .36 * np.clip(t/840, 0, 1) * np.sin(2*np.pi*t/30)
+    base = sw.L0 + .36 * np.clip(t/840, 0, 1) * sine()
     assert np.array_equal(base * (1 + (series == "fresh") * eta), levels)
-    cycle = sw.L0 + .36 * np.sin(2*np.pi*np.arange(30)/30)
+    cycle = sw.L0 + .36 * sine()[:30]
     if series == "sine":
         # Exact periodic representation used for the trials in Table S2.
         return np.tile(cycle, 2)

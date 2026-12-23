@@ -34,7 +34,9 @@ python3 reproduce.py --full --workers 4 --out output-full
 
 `--evolution` replays the comparisons of competition and communication, persistence, temperature coding, turnover and surface cover. `--full` includes that replay, both founder treatments, the ordering and regional experiments, and independent timing checks. Run either command according to the question. The [simulation options](EXPERIMENTS.md#simulation-options) list the separate 39,600-run survey and additional studies.
 
-The archived measurements and seed lists are inputs. Replays write to a new directory and compare their results with the archive. Decimal calculations can differ in the last few digits across numerical libraries. The [comparison tests](src/daisyworld/test_tables.py) require exact counts, identifiers and labels. For decimal entries the tolerance is `max(1e-9, 1e-9 × max(|x|, |y|))`. The [print PDFs](figures/) are the reference for appearance. PDF encoding and font rendering can differ across platforms.
+The [input check](EXPERIMENTS.md#light-and-mutation-inputs) regenerates sunlight and mutation draws from the schedule and seeds before comparing them with the stored inputs. The simulation computes the population and temperature records. Replays write to a new directory. The checks require the recorded population fingerprints to match exactly.
+
+Decimal calculations can differ in the last few digits across numerical libraries. The [comparison tests](src/daisyworld/test_tables.py) require exact counts, identifiers and labels. For decimal entries the tolerance is `max(1e-9, 1e-9 × max(|x|, |y|))`. The [print PDFs](figures/) are the reference for appearance. PDF encoding and font rendering can differ across platforms.
 
 ## Citation and licenses
 

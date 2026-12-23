@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from binary import load_csv
+import exposure_inputs as inputs
 from switch import (AMP, HERE, LENGTH, L0, N, OPT, PERIOD, Q, distribution,
                     snapshot, update, weather, write_csv)
 
@@ -17,14 +18,15 @@ TOTAL = 46*PERIOD
 
 def evolve(seed, arm, archived):
     rng = np.random.default_rng(seed)
-    a = np.clip(rng.normal(OPT,.02,N),0,1)
+    a = np.clip(inputs.initial_shades(rng, OPT, N),0,1)
     if not archived:
         a.fill(OPT)
     delay = 14*PERIOD if arm=="late" else 0
     t = np.arange(TOTAL)
     amp = (0. if arm=="weather" else AMP)*np.clip((t-delay)/(PLATEAU-delay),0,1)
     err = weather(rng.normal(0,1,TOTAL),None)
-    L = (L0+amp*np.sin(2*np.pi*t/PERIOD))*(1+err)
+    L = (L0 + amp * inputs.sine()) * (1 + err)
+    rng = inputs.Mutations(rng, seed)
     score, records = [], []
     for j, level in enumerate(L):
         if j%PERIOD==0:

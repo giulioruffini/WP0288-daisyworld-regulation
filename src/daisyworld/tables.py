@@ -5,6 +5,7 @@ Allow decimal values to differ by at most one part in 10^9, or 10^-9 near zero.
 """
 import csv
 import gzip
+from io import StringIO
 from itertools import zip_longest
 import json
 import math
@@ -57,6 +58,16 @@ def csv_gap(old, new, name):
     return largest
 
 
+def check_csv_bytes(original, raw):
+    """Compare a CSV held in memory under the same rules as a file on disk."""
+    opener = gzip.open if original.suffix == ".gz" else open
+    with opener(original, "rb") as stream:
+        saved = stream.read()
+    if saved != raw:
+        gap = csv_gap(StringIO(saved.decode()), StringIO(raw.decode()), original.name)
+        print(f"Verified {original.name}, rounding differences up to {gap:.1e}", flush=True)
+
+
 def largest_difference(original, fresh):
     if original.read_bytes() == fresh.read_bytes():
         return 0.
@@ -89,3 +100,14 @@ def compare(original, fresh):
             else:
                 np.testing.assert_array_equal(x, y, strict=True, err_msg=key)
     print(f"Verified arrays in {original.name}", flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("reference", type=Path)
+    parser.add_argument("replay", type=Path)
+    args = parser.parse_args()
+    compare(args.reference, args.replay)

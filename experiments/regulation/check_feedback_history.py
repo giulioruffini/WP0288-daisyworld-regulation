@@ -13,9 +13,10 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from exposure_inputs import Mutations, sine
 
 A0 = 1 - 5.67e-8 * 295.5**4 / (917. * 1.26)
-L = 1.26 + .36 * np.minimum(1., np.arange(1380)/840) * np.sin(2*np.pi*np.arange(1380)/30)
+L = 1.26 + .36 * np.minimum(1., np.arange(1380)/840) * sine()
 
 
 def digest(a):
@@ -42,6 +43,7 @@ def can_grow(a, light):
 def history(seed, signal, fingerprint, final_cycle=None, observe=None):
     rng = np.random.default_rng(seed)
     rng.standard_normal(8000 + 1380)
+    rng = Mutations(rng, seed)
     z = np.full(8000, A0)
     # A phase check distinguishes the state at the end of the last dim
     # half-cycle from the other temperatures reached during that cycle.

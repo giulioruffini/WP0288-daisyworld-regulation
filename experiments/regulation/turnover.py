@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from tables import check_csv_bytes
 
 
 def setup(folder):
@@ -157,7 +158,7 @@ def main():
         args.out.mkdir(exist_ok=True, parents=True)
         with file.open("xb") as stream:
             stream.write(raw)
-    assert raw == file.read_bytes()
+    check_csv_bytes(file, raw)
     print("turnover.csv", len(frame), sha256(raw).hexdigest())
 
 

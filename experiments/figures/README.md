@@ -1,6 +1,6 @@
 # The figures and the polarization index
 
-[Article figures](article_figures.py) renders six PDFs for Figures 1–5. The separate files for panels A,B and C,D of Figure 5 share one caption. [Supplementary figures](feedback_figures.py) renders Figures S3 and S16. The other supplementary plots are drawn by [the original analysis scripts](../../src/daisyworld/reproduce.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments. Their filenames do not assign them to a figure in the article.
+The [article script](article_figures.py) renders six PDFs for Figures 1–5. The separate files for panels A,B and C,D of Figure 5 share one caption. The [supplement script](feedback_figures.py) renders Figures S3 and S16. The other supplementary plots are drawn by [the original analysis scripts](../../src/daisyworld/reproduce.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments. Their filenames do not assign them to a figure in the article.
 
 ## Balance and separation of the two groups
 

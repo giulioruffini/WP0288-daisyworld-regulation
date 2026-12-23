@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 
 import cohorts as archive
+from exposure_inputs import Mutations, sine
+from tables import check_csv_bytes
 
 
 def digest(a):
@@ -37,9 +39,10 @@ def recover(row, final_cycle=None, observe=None):
     rng = np.random.default_rng(row["seed"])
     rng.normal(sw.OPT, .02, sw.N)
     rng.normal(size=1380)
+    rng = Mutations(rng, row["seed"])
     a = np.full(sw.N, sw.OPT)
     t = np.arange(1380)
-    levels = sw.L0 + .36 * np.minimum(1., t / 840) * np.sin(2 * np.pi * t / sw.PERIOD)
+    levels = sw.L0 + .36 * np.minimum(1., t / 840) * sine()
     assert digest(levels) == row["light_sha256"]
     live = row["signal"] == "thermal"
     assert live or row["signal"] in ("separate", "closed")
@@ -132,7 +135,7 @@ def write_or_check(args, table, filename):
         with output.open("x") as stream:
             stream.write(contents)
     else:
-        assert contents == output.read_text()
+        check_csv_bytes(output, contents.encode())
     print(filename, len(table), "rows.", sha256(contents.encode()).hexdigest()[:16])
 
 

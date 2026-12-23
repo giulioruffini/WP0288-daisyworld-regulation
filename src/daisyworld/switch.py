@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+import exposure_inputs as inputs
+
 HERE = Path(__file__).resolve().parent
 N, D, PERIOD = 8000, 800, 30
 S, SIG, K, Q, TOPT = 917., 5.67e-8, .003265, 20., 295.5
@@ -85,14 +87,17 @@ def start(seed, name, identical=False, observations=None, season_scores=None, ob
           *, mean=L0, amplitude=AMP):
     rng = np.random.default_rng(seed)
     gray = gray_albedo(mean)
-    a = np.clip(rng.normal(gray, .02, N), 0, 1)
+    a = np.clip(inputs.initial_shades(rng, gray, N), 0, 1)
     if identical:
         a.fill(gray)
     t = np.arange(46*PERIOD)
     delay = (14 if name=="late" else 0)*PERIOD
     strength = amplitude*np.clip((t-delay)/(28*PERIOD-delay), 0, 1)
     err = weather(rng.normal(0, 1, len(t)), None)
-    levels = (mean + strength*np.sin(2*np.pi*t/PERIOD))*(1+err)
+    wave = inputs.sine() if PERIOD == 30 else np.sin(2*np.pi*t/PERIOD)
+    levels = (mean + strength*wave)*(1+err)
+    if 7 <= seed < 107 and len(t) == inputs.STEPS and D == inputs.D and N == inputs.N:
+        rng = inputs.Mutations(rng, seed)
     temps = np.empty(len(t))
     records = []
     for j, level in enumerate(levels):

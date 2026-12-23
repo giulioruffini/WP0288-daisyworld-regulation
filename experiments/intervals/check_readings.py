@@ -33,8 +33,15 @@ def replay(job):
         after[j] = a.mean()
     with np.load(CODE / "data/gray/binary.npz") as archive:
         np.testing.assert_array_equal(bits, archive[key+"bits"])
-        np.testing.assert_array_equal(readings[:, :, 0], archive[key+"A"])
-        np.testing.assert_array_equal(readings[:, :, 1], archive[key+"T"])
+        # Different math libraries can round a mean or a fourth root to
+        # adjacent floats. Check every classification separately and exactly.
+        mean, temp = readings[:, :, 0], readings[:, :, 1]
+        stored_mean, stored_temp = archive[key+"A"], archive[key+"T"]
+        np.testing.assert_array_max_ulp(mean, stored_mean, maxulp=1)
+        np.testing.assert_array_max_ulp(temp, stored_temp, maxulp=1)
+        np.testing.assert_array_equal(mean > OPT, stored_mean > OPT)
+        np.testing.assert_array_equal(classes(temp), classes(stored_temp))
+        changes = int((mean != stored_mean).sum()), int((temp != stored_temp).sum())
         np.testing.assert_array_equal(after[:-1], archive[key+"A"][1:, 0])
     before, temp = readings[:, -1, :].T
     assert (classes(temp) == 1).all()
@@ -48,7 +55,7 @@ def replay(job):
     triples = (bits[:-2] == bits[2:]) & (bits[:-2] != bits[1:-1])
     for albedo in (before, after):
         assert (albedo[2:][triples] != albedo[:-2][triples]).all()
-    return int(triples[:-1].sum()), int(triples[-1])
+    return int(triples[:-1].sum()), int(triples[-1]), *changes
 
 
 if __name__ == "__main__":
@@ -58,8 +65,9 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=3) as pool:
         counts = list(pool.map(replay, identical_jobs(CODE / "data")))
     assert len(counts) == 108
-    stored, extra = np.sum(counts, axis=0)
+    stored, extra, means, temps = np.sum(counts, axis=0)
     assert (stored, extra) == (6625, 27)
-    print(f"{len(counts)*M*BLOCK:,} readings matched both archived variables.")
+    print(f"All {len(counts)*M*BLOCK:,} albedo and temperature classifications matched.")
+    print(f"One rounding step apart: {means} mean albedos and {temps} temperatures.")
     print(f"Both samples identified the light in all {len(counts)*M:,} intervals.")
     print(f"Alternating triples after update ten: {stored:,} archived, {extra} more by replay.")

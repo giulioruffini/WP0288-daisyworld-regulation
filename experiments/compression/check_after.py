@@ -2,16 +2,20 @@
 
 This replay uses site ancestry after exposure, a separate phrase counter for LZ78,
 and the unrounded temperatures of all three evolving populations and fixed gray.
-It reads only the resulting tables and NumPy's random streams.
+The independent calculation uses the same exogenous light and mutation inputs.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 import math
+import sys
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/daisyworld"))
+from exposure_inputs import Mutations, sine
 
 GRAY = 1 - 295.5**4 * 5.67e-8 / (917. * 1.26)
 D = 800
@@ -57,11 +61,8 @@ def exposure(seed, noisy):
         for i in range(1,len(weather)):
             last = weather[i-1]
             weather[i] = last - (1/15)*last + .03*np.sqrt(2/15)*innovations[i]
-    dates = np.arange(1410)
-    if noisy:
-        dates[1380:] -= 1380
-    lights = (1.26+.36*np.minimum(np.arange(1410)/840,1.)*np.sin(2*np.pi*dates/30))*(1+weather)
-    return lights, rng
+    lights = (1.26+.36*np.minimum(np.arange(1410)/840,1.)*np.r_[sine(), sine()[:30]])*(1+weather)
+    return lights, Mutations(rng, seed)
 
 
 def descendant(z, seed, row, levels):
@@ -139,7 +140,7 @@ def verify(args):
     for row in tests.itertuples():
         phase = row.phase
         light = (lights[1350+phase:1380+phase] if noisy else
-                 1.26+.36*np.sin(2*np.pi*((phase+np.arange(30))%30)/30))
+                 1.26+.36*sine()[(phase+np.arange(30))%30])
         descendant(saved[row.evolution][phase-1],seed,row,light)
     return len(data),len(tests)
 
