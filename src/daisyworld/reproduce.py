@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import numpy as np
+import tables
 
 HERE = Path(__file__).resolve().parent
 
@@ -20,9 +21,15 @@ def compare(original, fresh):
         with np.load(original) as a, np.load(fresh) as b:
             assert set(a.files)==set(b.files), original.name
             for key in a.files:
-                np.testing.assert_array_equal(a[key],b[key],strict=True,err_msg=key)
+                if a[key].dtype.kind == "f":
+                    np.testing.assert_allclose(b[key],a[key],rtol=tables.TOLERANCE,atol=tables.TOLERANCE,strict=True,err_msg=key)
+                else:
+                    np.testing.assert_array_equal(a[key],b[key],strict=True,err_msg=key)
     elif original.suffix == ".gz":
         assert gzip.decompress(original.read_bytes())==gzip.decompress(fresh.read_bytes())
+    elif original.suffix in (".csv", ".json"):
+        tables.check(original, fresh)
+        return
     else:
         assert original.read_bytes()==fresh.read_bytes(), str(original)
     print("Verified", original.relative_to(HERE.parents[1]), flush=True)

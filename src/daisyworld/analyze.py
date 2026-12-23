@@ -101,7 +101,7 @@ def information(data, histories, out):
             code = encode_word(b,y)
             assert len(code)==int(record["stream_bits"]) and recover_word(code,y)==list(b)
             L, seasonal_t = seasonal[key+"L"], seasonal[key+"T"]
-            np.testing.assert_array_equal(histories[s],L)
+            np.testing.assert_allclose(histories[s],L,rtol=0,atol=1e-12)
             fixed = temperature(OPT,L)
             for grid in MEASURES:
                 rows.append(contrast(s,h,"seasonal",fixed,seasonal_t,grid))

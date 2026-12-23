@@ -29,7 +29,7 @@ To repeat the main simulations from seeds, include `--full`. To repeat the indep
 python3 reproduce.py --full --map all --simulate all --redraw-artwork --out replay
 ```
 
-The long run needs substantial compute time. [The guide](EXPERIMENTS.md#simulation-options) gives smaller batches. The reference checks compare floating-point arrays and several text files exactly. Library versions and numerical differences among machines can change individual simulated histories. The program reports PDF byte differences separately from the numerical checks.
+The long run needs substantial compute time. [The guide](EXPERIMENTS.md#simulation-options) gives smaller batches. Decimal numbers recomputed from the archived histories must match to one part in 10⁹, because mathematical libraries round the last digits differently. Labels and counts must match exactly. Library versions and numerical differences among machines can change individual simulated histories. The program reports PDF byte differences separately from the numerical checks.
 
 [Figure 10 and the noise controls](experiments/training/) use the same starting population and random draws across exposures. The light levels of rows D and E agree exactly within each cycle. Reordering them changes which shades spread and how the population responds to a subsequent warming. The [regional experiment](figures/regions.pdf) separately changes which daisies compete for vacancies while preserving every shade.
 

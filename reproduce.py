@@ -10,6 +10,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 CORE = ROOT / "src" / "daisyworld"
 EXP = ROOT / "experiments"
+sys.path.insert(0, str(CORE))
+import tables
+
 PYTHON = sys.executable
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg",
            OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
@@ -58,13 +61,10 @@ def table_checks(folder):
         run(EXP / "modifier", name + ".py", src)
     run(EXP / "local_cooling", "pairing.py", folder / "pairing")
     for filename in ["steps.csv", "sites.csv"]:
-        expected = EXP / "local_cooling" / "data" / filename
-        if checksum(folder / "pairing" / filename) != checksum(expected):
-            raise ValueError(f"Different table in {filename}")
+        tables.check(EXP / "local_cooling" / "data" / filename, folder / "pairing" / filename)
     run(EXP / "alignment", "alignment.py", folder / "alignment.csv")
     run(EXP / "alignment", "check.py", folder / "alignment.csv")
-    if checksum(EXP / "alignment" / "data" / "alignment.csv") != checksum(folder / "alignment.csv"):
-        raise ValueError("Different one-vacancy comparisons")
+    tables.check(EXP / "alignment" / "data" / "alignment.csv", folder / "alignment.csv")
 
 
 def independent(n):

@@ -81,12 +81,12 @@ def check():
                     for j, magnitude in enumerate(draws):
                         for probe, delta in (("bright", magnitude), ("dim", -magnitude), ("steady", 0.)):
                             r = trials.pop((seed, history, matched, j, probe))
-                            assert float(r["change"]) == delta and int(r["completed"]) == 10
-                            assert float(r["mean"]) == start.mean() and float(r["sd"]) == start.std()
+                            assert abs(float(r["change"])-delta) < 1e-12 and int(r["completed"]) == 10
+                            assert abs(float(r["mean"])-start.mean()) < 1e-12 and abs(float(r["sd"])-start.std()) < 1e-12
                             y = start.copy()
                             demographic = np.random.default_rng([288, seed, 4712, j])
                             T = [step(y, L0*(1+delta), demographic, False) for _ in range(10)]
-                            assert T[0] == float(r["first"]) and T[9] == float(r["tenth"])
+                            assert abs(T[0]-float(r["first"])) < 1e-10 and abs(T[9]-float(r["tenth"])) < 1e-10
                             if matched:
                                 pair = (seed, j, probe)
                                 if history == "gradual":
