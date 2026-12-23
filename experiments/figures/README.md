@@ -1,0 +1,29 @@
+# The figures and the polarization index
+
+[Article figures](article_figures.py) renders six PDFs for Figures 1–5. The separate files for panels A,B and C,D of Figure 5 share one caption. [Supplementary figures](feedback_figures.py) renders Figures S3 and S16. The other supplementary plots are drawn by [the original analysis scripts](../../src/daisyworld/reproduce.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments. Their filenames do not assign them to a figure in the article.
+
+## Balance and separation of the two groups
+
+Let `p` be the fraction of a population with albedo at least 0.5. Let `a_light` and `a_dark` be the mean albedos on the two sides of the threshold. For a population with members on both sides, the index is
+
+```text
+Π = 2 sqrt(p (1 − p)) (a_light − a_dark).
+```
+
+We set Π to zero when one side is empty. The index reaches one for equal numbers at albedos zero and one. A single broad peak can span the threshold and give a positive value. The [two-peak criterion](../../src/daisyworld/switch.py) instead measures the depth of the trough in a smoothed histogram with 30 bins.
+
+[Figure 2C](../../figures/polarization.pdf) uses [one population at each census](data/polarization_seed7.csv), seed 7 of the gradual schedule. Its mean albedo can return close to founding gray while individual daisies still differ. The index at 138 and 198 lifetimes falls from 0.82 to 0.47. The two peaks merge later.
+
+[Figure 4A,B](../../figures/restoration.pdf) uses [one index per condition and cycle](data/polarization_cycles.csv). The [replay](polarization.py) computes Π before every replacement, averages the 30 values within each population and takes the median of those averages over 100 populations. The columns `p10` and `p90` are the 10th and 90th percentiles across those averages. In cycle 46 the medians are 0.32 with communication and 0.75 without it. The [background histograms](../regulation/data/shade_cycles.csv) pool the observations across populations and phases. They serve a different purpose from the index.
+
+## Reproduction from the repository root
+
+```sh
+python3 experiments/figures/polarization.py --workers 4
+python3 experiments/figures/article_figures.py --out output-figures
+python3 experiments/figures/feedback_figures.py --out output-figures
+```
+
+The first command reconstructs individual shades and verifies 213 census histograms, 92 cycle histograms and both polarization tables. The drawing commands use saved data. They read the [survey counts](../../src/daisyworld/data/phase/seasonal_map.npz), [founder samples](../../src/daisyworld/inputs/figure_samples.npz), [shade counts for Figure 5](data/shades_seed7.csv) and [paired observations](../paired/data/seeds.csv) from this checkout. Figure 3F interpolates the measured outcome frequencies in log period and amplitude. The [explorer](../../figures/WP0288_irradiance.html) gives the measured values at the original grid points.
+
+Use `python3 reproduce.py --out output` for all the figures. It writes the paper's graphics to `output/replay/figures/` and the auxiliary plots to `output/replay/diagnostics/`. The print files use the fonts available on the original machine. A different font or PDF renderer can change the bytes and glyph placement.

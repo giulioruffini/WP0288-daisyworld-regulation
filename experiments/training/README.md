@@ -1,6 +1,6 @@
 # The order of light levels and the response to warming
 
-[Figure 10](../../figures/training.pdf) compares the response to the same temperature after nine different histories of light. A daisy retains its reflectivity throughout its life. The population can nevertheless change the fraction of light it reflects when some shades leave more offspring than others.
+[Figure S10](../../figures/training.pdf) compares the response to the same temperature after nine different histories of light. A daisy retains its reflectivity throughout its life. The population can nevertheless change the fraction of light it reflects when some shades leave more offspring than others.
 
 ## The paired exposures
 
@@ -18,7 +18,7 @@ Each comparison starts from 8,000 identical gray daisies in each treatment. The 
 | H | levels3 | Blocks of three light levels in random order |
 | I | levels5 | Blocks of five light levels in random order |
 
-The nominal final amplitude of C, D and E is 24% of reference irradiance. C, D, E and G have equal root mean square variation at full amplitude. H and I use three updates per hold and two intermediate readings per transition. The final ratio of brightest to dimmest level is 1.54. Only D and E match the entire set of light readings within each cycle. Their order differs from the outset. The separately reported 100 pairs of Table S8 share a history of smooth cycles before the treatments diverge.
+The nominal final amplitude of C, D and E is 24% of reference irradiance. C, D, E and G have equal root mean square variation at full amplitude. H and I use three updates per hold and two intermediate readings per transition. The final ratio of brightest to dimmest level is 1.54. Only D and E match the entire set of light readings within each cycle. Their order differs from the outset. The separately reported 100 pairs of Table S9 share a history of smooth cycles before the treatments diverge.
 
 ## How to read the distributions
 
@@ -34,9 +34,9 @@ For the step test we exposed separate copies to 12% less or 12% more than the re
 
 ## Seven tests on copies
 
-[Figure 11](../../figures/tasks.pdf) asks which changes in starlight each population can regulate. Each row represents an exposure in Figure 10, each column a subsequent test. No test score affects the chances of reproduction. In the [design](task_design.md) the nine-way ranking was chosen after the first comparison and before the additional runs.
+[Figure S11](../../figures/tasks.pdf) asks which changes in starlight each population can regulate. Each row represents an exposure in Figure S10, each column a subsequent test. No test score affects the chances of reproduction. In the [design](task_design.md) the nine-way ranking was chosen after the first comparison and before the additional runs.
 
-In [the task records](data/tasks.csv), a trial begins with a fresh copy. Mutation is off throughout the test, so an offspring inherits its parent's shade exactly. The population can still change its composition. `matched=1` uses the same prepared, mean-matched populations as Figure 10. The other copies keep the mean albedo they reached after ten updates at mean irradiance.
+In [the task records](data/tasks.csv), a trial begins with a fresh copy. Mutation is off throughout the test, so an offspring inherits its parent's shade exactly. The population can still change its composition. `matched=1` uses the same prepared, mean-matched populations as Figure S10. The other copies keep the mean albedo they reached after ten updates at mean irradiance.
 
 The test lasts 240 updates. `mean` keeps the light at its mean. `held` uses a permanent 12% decrease on one copy and a permanent 12% increase on the other. `eight`, `four`, `two` and `one` alternate between those same levels, holding each for the stated number of updates. `shuffled` randomizes the order of 120 dim and 120 bright readings. The second copy always receives the complementary pattern. Thus all six tests away from the mean contain 240 readings of each level per pair.
 

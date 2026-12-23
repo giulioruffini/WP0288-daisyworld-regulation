@@ -2,15 +2,15 @@
 
 ## Question
 
-Does selection under fluctuating starlight produce a general improvement in planetary regulation, or does the benefit depend on the subsequent pattern of light? A population can already have a lower temperature error after a sustained change and a higher error at constant irradiance. The separate comparison of two orders of the same irradiances suggests that a vigorous correction may be costly if the star changes again soon. A common test across the nine exposures of Figure 10 can distinguish the effects of timing at fixed amplitude.
+Does selection under fluctuating starlight produce a general improvement in planetary regulation, or does the benefit depend on the subsequent pattern of light? A population can already have a lower temperature error after a sustained change and a higher error at constant irradiance. The separate comparison of two orders of the same irradiances suggests that a vigorous correction may be costly if the star changes again soon. A common test across the nine exposures of Figure S10 can distinguish the effects of timing at fixed amplitude.
 
 ## Status before the comparison
 
-We chose this analysis on December 20, 2026 after seeing the distributions and the two-update tests in Figure 10 and the separate order experiment in Table S8. We fixed the comparisons below before running the new sequences. This is a further analysis of existing populations. It uses no new populations for training and makes no claim to independent replication.
+We chose this analysis on December 20, 2026 after seeing the distributions and the two-update tests in Figure S10 and the separate order experiment in Table S9. We fixed the comparisons below before running the new sequences. This is a further analysis of existing populations. It uses no new populations for training and makes no claim to independent replication.
 
 ## Exposures and copies
 
-Use the 48 sets of nine populations in `experiments/training/data` at public revision `d8e874e2c2833bf6e4ab885556902ba03289984c`. In each set all populations began with identical gray founders, grew for 234 lifetimes and then experienced one lifetime of preparation at mean irradiance without mutation. Start each trial on a new copy. For the primary comparison adjust the mean albedo to founding gray as in Figure 10. Repeat every trial on an unadjusted copy because matching can narrow the range of shades. Keep exact inheritance throughout the trials. The share of each shade can still change by differential reproduction.
+Use the 48 sets of nine populations in `experiments/training/data` at public revision `d8e874e2c2833bf6e4ab885556902ba03289984c`. In each set all populations began with identical gray founders, grew for 234 lifetimes and then experienced one lifetime of preparation at mean irradiance without mutation. Start each trial on a new copy. For the primary comparison adjust the mean albedo to founding gray as in Figure S10. Repeat every trial on an unadjusted copy because matching can narrow the range of shades. Keep exact inheritance throughout the trials. The share of each shade can still change by differential reproduction.
 
 ## Test inputs
 

@@ -14,7 +14,7 @@ For the smooth and alternating schedules, continue the unprepared populations to
 
 ## Comparison with random light
 
-The question about entropy arose after the eight histories had been simulated. We tested the effect of replacing the periodic light with random light having the same probabilities for individual levels. The first comparison reused the 48 streams of Figure 10. We specified five correlations (0, ±0.5 and ±0.9) for the 15 levels of the 24% sine, a separate permutation of each 30-update cycle, and correlations of 0 and ±0.9 at a weaker amplitude giving 3% root mean square variation. All used a gradual rise and the original stopping rule. The independent and positively correlated sources at 24% all interrupted reproduction before the planned observation date.
+The question about entropy arose after the eight histories had been simulated. We tested the effect of replacing the periodic light with random light having the same probabilities for individual levels. The first comparison reused the 48 streams of Figure S10. We specified five correlations (0, ±0.5 and ±0.9) for the 15 levels of the 24% sine, a separate permutation of each 30-update cycle, and correlations of 0 and ±0.9 at a weaker amplitude giving 3% root mean square variation. All used a gradual rise and the original stopping rule. The independent and positively correlated sources at 24% all interrupted reproduction before the planned observation date.
 
 We retained the first interruption and separately followed a variant in which the adults wait. We also tested amplitudes of 18%, 20% and 22% with correlations of 0 and ±0.9. The 48 seeds in these comparisons were the original exploratory seeds.
 
