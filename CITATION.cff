@@ -6,8 +6,6 @@ authors:
   - family-names: Ruffini
     given-names: Giulio
     orcid: "https://orcid.org/0000-0003-3084-0177"
-  - family-names: Solé
-    given-names: Ricard
   - family-names: Castaldo
     given-names: Francesca
 repository-code: "https://github.com/giulioruffini/WP0288-daisyworld-regulation"
@@ -25,8 +23,6 @@ preferred-citation:
     - family-names: Ruffini
       given-names: Giulio
       orcid: "https://orcid.org/0000-0003-3084-0177"
-    - family-names: Solé
-      given-names: Ricard
     - family-names: Castaldo
       given-names: Francesca
   institution:

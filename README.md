@@ -1,6 +1,6 @@
 # The evolution of regulation in Daisyworld
 
-**WP0288 · Giulio Ruffini, Ricard Solé and Francesca Castaldo**
+**WP0288 · Giulio Ruffini and Francesca Castaldo**
 
 Barcelona Computational Foundation
 

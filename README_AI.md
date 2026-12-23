@@ -2,7 +2,7 @@
 
 **WP0288 · The evolution of regulation in Daisyworld**
 
-Giulio Ruffini, Ricard Solé and Francesca Castaldo
+Giulio Ruffini and Francesca Castaldo
 
 Can competition among initially identical gray daisies produce a population that
 corrects a change in planetary temperature? This guide covers the
