@@ -1,4 +1,4 @@
-"""Build the print version of WP0288 Figure 1 from the original vector artwork.
+"""Build the standalone rules diagram from the original vector artwork.
 
 Run at the WP0288 root. The separate screen infographic and its fonts are unchanged.
 """

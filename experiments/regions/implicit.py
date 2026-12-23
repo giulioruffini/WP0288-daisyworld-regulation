@@ -93,7 +93,7 @@ def information(error):
 
 
 def report_medians(results):
-    """Table S17. Round the two endpoints *outward* after taking the medians."""
+    """Table S19. Round the two endpoints *outward* after taking the medians."""
     med = results.groupby(level="west_change").median()
     assert len(results) == 798
     rows = []
@@ -105,7 +105,7 @@ def report_medians(results):
             hi = np.ceil(10*values[rule+"_upper_K"])/10
             entries.append(f"{lo:.1f}--{hi:.1f}")
         rows.append(entries)
-    print("Table S17, western darkening & western lightening (K)")
+    print("Table S19, western darkening & western lightening (K)")
     for name, dark, light in zip(("initial", "actual", "held", "exchanged"), *rows):
         print(f"{name} & {dark} & {light}")
 

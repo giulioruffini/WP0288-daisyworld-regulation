@@ -1,24 +1,6 @@
 """Optional simulation batches for reproduce.py. Every batch writes to a new directory."""
 import gzip
-import filecmp
-
-import numpy as np
-
-
-def compare(original, fresh):
-    if original.suffix == ".npz":
-        with np.load(original, allow_pickle=False) as a, np.load(fresh, allow_pickle=False) as b:
-            assert set(a.files) == set(b.files), original.name
-            for key in a.files:
-                np.testing.assert_array_equal(a[key], b[key], strict=True, err_msg=key)
-    elif original.suffix == ".gz":
-        with gzip.open(original) as a, gzip.open(fresh) as b:
-            assert a.read() == b.read(), original.name
-    elif original.suffix == ".csv":
-        assert original.read_text() == fresh.read_text(), original.name
-    else:
-        assert filecmp.cmp(original, fresh, shallow=False), original.name
-    print("Matched", original.name, flush=True)
+from tables import compare, csv_gap
 
 
 def check_folder(original, fresh, patterns=("*.csv", "*.gz", "*.npz")):
@@ -63,8 +45,8 @@ def additional(run, exp, folder, n, requested):
         run(study, "western_replay.py", target / "trials.csv", target / "magnitudes.csv", n)
         run(study, "western_check.py", target / "trials.csv", target / "summary.csv")
         run(study, "sensitivity.py", target / "trials.csv", target / "slopes.csv", n)
-        with gzip.open(study / "data" / "trials.csv.gz") as stream:
-            assert stream.read() == (target / "trials.csv").read_bytes()
+        with gzip.open(study / "data/trials.csv.gz", "rt", newline="") as a, (target / "trials.csv").open(newline="") as b:
+            csv_gap(a, b, "trials.csv")
         for filename in ("regions.csv", "rates.csv", "exposure.csv", "traces.npz", "counts.csv",
                          "magnitudes.csv", "summary.csv", "slopes.csv"):
             compare(study / "data" / filename, target / filename)

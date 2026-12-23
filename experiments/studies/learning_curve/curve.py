@@ -109,7 +109,7 @@ def check(path):
             mine = end[arm][int(r["seed"])]["paired_" + ("changed" if r["probe"] == "changed" else "steady")]
             if r["probe"] in ("changed", "steady"):
                 worst = max(worst, abs(float(mine) - float(r[col])))
-    print(f"Figure 7 (pairs after 46 cycles): {len(end['cycles'])} pairs, largest difference from the archive {worst:.2e} K")
+    print(f"Figure 5A,B (pairs after 46 cycles): {len(end['cycles'])} pairs, largest difference from the archive {worst:.2e} K")
     stages = {"founding": get("cycles", "exposure", 0), "seasons": get("cycles", "exposure", CYCLES),
               "constant": get("cycles", "steady", CALM[-1]), "return": get("cycles", "return", CYCLES)}
     worst, n = 0., 0
@@ -121,7 +121,7 @@ def check(path):
             continue
         n += 1
         worst = max(worst, abs(float(mine["single_changed"]) - float(r["changed"])), abs(float(mine["single_steady"]) - float(r["steady"])))
-    print(f"Figure 8 (four dates): {n} tests compared, largest difference from the archive {worst:.2e} K")
+    print(f"Figure 5C,D (four dates): {n} tests compared, largest difference from the archive {worst:.2e} K")
 
 
 def main():

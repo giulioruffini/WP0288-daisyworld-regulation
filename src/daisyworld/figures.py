@@ -279,7 +279,7 @@ def map_frequencies(logp, amplitudes, frequencies, x, y):
 
 
 def period_map(args, *, lifetimes=True, name="phase"):
-    """The independent forcing experiments of Figure 4, with a common peak rule."""
+    """The independent forcing experiments of Figure 3, with a common peak rule."""
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     from matplotlib.colors import to_rgb

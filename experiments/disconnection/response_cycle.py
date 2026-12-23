@@ -1,4 +1,4 @@
-"""Plot albedo and temperature at each phase of the cycles in Table 3."""
+"""Plot albedo and temperature at each phase of the cycles in Table S20."""
 
 import argparse
 from pathlib import Path

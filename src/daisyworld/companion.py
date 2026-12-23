@@ -1,4 +1,4 @@
-"""Build the Figure 4 companion from the archived histograms and survey counts."""
+"""Build the Figure 3 companion from the archived histograms and survey counts."""
 import argparse
 import json
 from pathlib import Path

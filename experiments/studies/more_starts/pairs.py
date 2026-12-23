@@ -1,6 +1,6 @@
-"""The paired test of Figure 7 on ten times more pairs.
+"""The paired test of Figure 5A,B on ten times more pairs.
 
-Figure 7 compares 83 populations raised with cycles with controls of the same age that received
+Figure 5A,B compares 83 populations raised with cycles with controls of the same age that received
 the same random fluctuations of light without the sinusoid. Here the same test (imported from
 ../learning_curve/curve.py, which reproduces the archive to rounding) is applied to the 852
 further starts that complete the gradual increase (seeds 107 to 1106, from survival.csv).

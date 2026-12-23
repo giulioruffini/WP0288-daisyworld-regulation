@@ -1,9 +1,10 @@
 """Recompute the short table of results from individual observations."""
 import argparse
 import csv
+import gzip
 import json
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "experiments"
@@ -12,18 +13,83 @@ OUT = Path(__file__).with_name("selected.csv")
 
 
 def read(path):
-    with path.open(newline="") as stream:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
+def evolution():
+    records = EXP / "regulation/data"
+    turns = read(records / "turnover.csv")
+    for schedule in ("gradual", "late"):
+        group = [r for r in turns if r["history"] == schedule]
+        for arm in ("living", "fixed"):
+            yield ("Section 3.1", schedule + ", " + arm, "mean RMS error over 18 cycles",
+                   len(group), round(mean(float(r[arm + "_rms_K"]) for r in group), 1), "K")
+
+    steps = EXP / "plateaus/data"
+    population = [r for r in read(steps / "audit.csv") if r["arm"] == "coupled"]
+    for start, label in (("direct","gray founders"), ("grown","steady light"), ("trained","cycles")):
+        group = (read(steps / "trained.csv") if start == "trained" else
+                 [r for r in population if r["start"] == start])
+        for sign in ("dimmer", "brighter"):
+            times = [float(r["first_half"]) for r in group if r["sign"] == sign]
+            yield ("Table 3", label + ", " + sign, "median time to halve error with mutation",
+                   len(times), median(times)/10, "lifetimes")
+
+    for r in read(EXP / "figures/data/polarization_cycles.csv"):
+        if r["cycle"] == "46":
+            yield ("Figure 4A,B", r["evolution"], "median of the cycle means of polarization",
+                   100, round(float(r["pi"]), 2), "index")
+    trials = read(records / "feedback_cycles.csv.gz")
+    for arm in ("closed","separate"):
+        group = [r for r in trials if r["evolution"] == arm and r["test"] == "closed"]
+        assert len(group) == 3000
+        yield ("Table S2", arm + " during evolution", "first-cycle trials with a missed replacement",
+               len({r["seed"] for r in group}), sum(int(r["miss1"]) != 0 for r in group), "starts out of 3000")
+
+    histories = read(EXP / "controls/data/histories.csv")
+    for schedule in ("gradual", "late", "full"):
+        group = [r for r in histories if r["arm"] == "exposure" and r["history"] == schedule]
+        for criterion, limit in (("strict", 0), ("lenient", 10)):
+            yield ("Table 4A", schedule, criterion + " failures", len(group),
+                   sum(int(r["longest"]) > limit for r in group), "populations")
+    for amplitude in ("0.36", "0.63"):
+        rows = read(EXP / f"persistence/data/failure_{amplitude}.csv.gz")
+        for arm in ("both", "no competition", "no communication"):
+            group = [r for r in rows if r["arm"] == arm]
+            strict = sum(0 <= int(r["first_miss"]) < 30 for r in group)
+            lenient = sum(int(r["longest_gap"]) > 10 for r in group)
+            for name, count in (("strict",strict), ("lenient",lenient)):
+                yield ("Table 4B", f"{arm}, amplitude {amplitude}", name + " failures",
+                       len({r["seed"] for r in group}), count, "starts out of 3000")
+
+    dates = read(records / "deadline_dates.csv")
+    for field in ("two", "nine", "peaks"):
+        yield ("S4.3", "steady light", "median time to loss, " + field, len(dates),
+               median(int(r["withdrawal_" + field]) for r in dates), "lifetimes")
+
+    coding = EXP / "compression/data"
+    for r in read(coding / "paired.csv"):
+        if float(r["bin_K"]) == 1:
+            yield ("S5.6", r["series"] + ", " + r["reference"], "mean paired LZ78 saving at 1 K",
+                   int(r["pairs"]), round(float(r["difference_bpr"]), 2), "bits per reading")
+    for r in read(coding / "after_summary.csv"):
+        if r["series"] == "fresh":
+            yield ("S1.4", r["evolution"] + " then " + r["test"], "successful noisy phase trials",
+                   int(r["populations"]), int(r["success"]), "starts out of " + r["trials"])
+
+
 def entries():
+    yield from evolution()
+
     original = read(CORE / "founders.csv")
     repeated = read(EXP / "studies/more_starts/survival.csv")
     for arm, name in [("gradual", "gradual rise"), ("late", "delayed rise")]:
         batch = [r for r in original if r["founder"] == "identical" and r["arm"] == arm]
         other = [r for r in repeated if r["history"] == arm and int(r["seed"]) >= 107]
         for tag, rows in [("original", batch), ("additional", other)]:
-            yield ("Figure 3", name + ", " + tag, "uninterrupted histories",
+            yield ("Table 2" if tag == "original" else "S4.5", name + ", " + tag, "uninterrupted histories",
                    len(rows), sum(int(r["complete"]) for r in rows), "histories")
 
     for condition, name in [("closed", "living albedo"), ("gray", "fixed gray signal")]:
@@ -48,14 +114,14 @@ def entries():
         for case in ("constant","step","slow","fast"):
             errors = [((table[i,"down"]**2 + table[i,"up"]**2)/2)**.5 if case=="step"
                       else table[i,case] for i in ids]
-            yield ("Table 3",rule + ", " + case,"median late RMS temperature error",
+            yield ("Table S20",rule + ", " + case,"median late RMS temperature error",
                    len(ids),round(median(errors),1),"K")
         when = [float(t["half_updates"]) for t in trials if t["arm"]==rule]
         if all(x==float("inf") for x in when):
-            yield ("Table 3",rule,"pairs that halved the step error",len(ids),0,"pairs")
+            yield ("Table S20",rule,"pairs that halved the step error",len(ids),0,"pairs")
         else:
             assert len(when)==len(ids)
-            yield ("Table 3",rule,"median time to halve the paired step error",len(ids),
+            yield ("Table S20",rule,"median time to halve the paired step error",len(ids),
                    round(median(when)/10,1),"lifetimes")
 
     timing = read(EXP / "disconnection/data/timing.csv")
@@ -76,14 +142,14 @@ def entries():
         group = {r["seed"]: r for r in regions if r["stage"] == stage}
         assert len(group) == 70
         samples[stage] = group
-        yield ("Section 3.3", stage, "rapid corrections after two updates",
+        yield ("Figure S17", stage, "rapid corrections after two updates",
                len(group), sum(int(r["rapid"]) for r in group.values()), "populations")
-        yield ("Section 3.3", stage, "median RMS temperature error after two updates",
+        yield ("Figure S17", stage, "median RMS temperature error after two updates",
                len(group), round(median(float(r["two"]) for r in group.values()), 1), "K")
     before, after = samples["steady"], samples["mixed"]
     assert before.keys() == after.keys()
     ratio = [float(after[i]["chi"]) / float(before[i]["chi"]) for i in before]
-    yield ("Section 3.3", "mixed / steady", "median of paired sensitivity ratios",
+    yield ("Figure S17", "mixed / steady", "median of paired sensitivity ratios",
            len(ratio), round(median(ratio), 2), "ratio")
     for key in ["H2_given_region", "H50_given_region"]:
         delta = [float(after[i][key]) - float(before[i][key]) for i in before]
@@ -94,7 +160,7 @@ def entries():
     for probe in ("changed", "steady"):
         batch = [r for r in rows if r["matched"] == "1" and r["probe"] == probe]
         for treatment, key in [("exposed", "gradual_rms"), ("control", "weather_rms")]:
-            yield ("Figure 8", treatment + ", " + probe + " light",
+            yield ("Figure 5A,B", treatment + ", " + probe + " light",
                    "median RMS temperature error", len(batch),
                    round(median(float(r[key]) for r in batch), 2), "K")
 
@@ -121,7 +187,7 @@ def entries():
             scores = [float(r["rms"]) for r in trials if r["matched"] == "1"
                       and r["task"] == task and r["history"] == arm]
             assert len(scores) == 48
-            yield ("Figure 11A", f"{arm}, {task}", "median RMS temperature error",
+            yield ("Figure S11A", f"{arm}, {task}", "median RMS temperature error",
                    len(scores), round(median(scores), 2), "K")
 
     phases = read(EXP / "training/data/within_hold.csv")
@@ -131,7 +197,7 @@ def entries():
                 sample = [float(r["rms"]) for r in phases if r["history"] == arm
                           and r["task"] == task and int(r["elapsed"]) == phase]
                 assert len(sample) == 48
-                yield ("Figure 11" + panel, f"{arm}, {phase} updates after a switch",
+                yield ("Figure S11" + panel, f"{arm}, {phase} updates after a switch",
                        "median RMS temperature error", len(sample), round(median(sample), 2), "K")
 
     repeat = read(EXP / "training/data/confirmation.csv")
@@ -160,9 +226,9 @@ def entries():
         smooth, rapid = by_seed("smooth"), by_seed("alternating")
         assert smooth.keys() == rapid.keys() and len(rapid) == 48
         ratios = [rapid[s] / smooth[s] for s in rapid]
-        yield ("Figure 10", "alternating / smooth, " + name,
+        yield ("Figure S10", "alternating / smooth, " + name,
                "median of paired sensitivity ratios", len(ratios), round(median(ratios), 2), "ratio")
-        yield ("Figure 10", "alternating vs smooth, " + name,
+        yield ("Figure S10", "alternating vs smooth, " + name,
                "greater sensitivity after alternation", len(ratios), sum(x > 1 for x in ratios), "pairs")
 
     # Fresh copies from each history face the same sustained 12% change in light.
@@ -171,7 +237,7 @@ def entries():
         assert len(tests) == len({r["seed"] for r in tests}) == 48
         fast = [float(r["error2"]) <= 0.5 * float(r["error0"]) for r in tests]
         assert [int(r["rapid"]) for r in tests] == fast
-        yield ("Figure 10", arm + ", matched", "halved error after two updates",
+        yield ("Figure S10", arm + ", matched", "halved error after two updates",
                len(tests), sum(fast), "histories")
         yield ("S4.12", arm + ", matched", "median error after two updates",
                len(tests), round(median(float(r["error2"]) for r in tests), 2), "K")
@@ -198,7 +264,7 @@ def entries():
         for arm in ("S", "A"):
             batch = [r for r in rows if r["arm"] == arm and r["test"] == test
                      and float(r["amplitude"]) == .12]
-            yield ("Table S8", labels[arm] + " exposure, " + labels[test] + " test",
+            yield ("Table S9", labels[arm] + " exposure, " + labels[test] + " test",
                    "median RMS temperature error", len(batch),
                    round(median(float(r["rmse_K"]) for r in batch), 2), "K")
 
@@ -206,7 +272,7 @@ def entries():
     for shades, best in [("clip", "fixed 0.128"), ("reflect", "fixed 0.064")]:
         for version in ("heritable", best):
             batch = [r for r in rows if r["shades"] == shades and r["version"] == version]
-            yield ("Table S3", shades + ", " + version, "median pooled RMS temperature error",
+            yield ("Table S4", shades + ", " + version, "median pooled RMS temperature error",
                    len(batch), round(median(float(r["error: all"]) for r in batch), 2), "K")
 
     rows = read(EXP / "modifier/confirm_hybrid.csv")
@@ -217,7 +283,7 @@ def entries():
                sum(float(r["both"]) >= .90 for r in batch), "populations")
 
     archive = json.loads((CORE.parent / "results/gray/summary.json").read_text())["challenge"]
-    yield ("Figure 12", "dim and bright", "interval ends in the target band",
+    yield ("Figure S12", "dim and bright", "interval ends in the target band",
            108, archive["end"], "readings")
 
 

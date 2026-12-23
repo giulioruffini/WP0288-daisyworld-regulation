@@ -1,4 +1,4 @@
-"""Reproduce the regional sensitivity, entropy and placement tests (Section 3.3 and S6.3).
+"""Reproduce the regional sensitivity, entropy and placement tests (Figure S17 and S6.3).
 
 Run without arguments to check the archived tables. With --replay FILE, reconstruct
 each population from seed, rerun the light tests and save the checked rows in a

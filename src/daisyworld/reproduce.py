@@ -1,12 +1,11 @@
-"""Replay both founding treatments, compare archives and rebuild all figures."""
+"""Replay both founding treatments, compare histories and redraw supporting plots."""
 import argparse
 import gzip
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-import numpy as np
-import tables
+from tables import compare
 
 HERE = Path(__file__).resolve().parent
 
@@ -14,25 +13,6 @@ HERE = Path(__file__).resolve().parent
 def run(script, *args):
     print("Running", script, *args, flush=True)
     subprocess.run([sys.executable, HERE/script, *map(str,args)], check=True)
-
-
-def compare(original, fresh):
-    if original.suffix == ".npz":
-        with np.load(original) as a, np.load(fresh) as b:
-            assert set(a.files)==set(b.files), original.name
-            for key in a.files:
-                if a[key].dtype.kind == "f":
-                    np.testing.assert_allclose(b[key],a[key],rtol=tables.TOLERANCE,atol=tables.TOLERANCE,strict=True,err_msg=key)
-                else:
-                    np.testing.assert_array_equal(a[key],b[key],strict=True,err_msg=key)
-    elif original.suffix == ".gz":
-        assert gzip.decompress(original.read_bytes())==gzip.decompress(fresh.read_bytes())
-    elif original.suffix in (".csv", ".json"):
-        tables.check(original, fresh)
-        return
-    else:
-        assert original.read_bytes()==fresh.read_bytes(), str(original)
-    print("Verified", original.relative_to(HERE.parents[1]), flush=True)
 
 
 def finish(data, results, original, stats, workers, identical=False):
@@ -135,23 +115,23 @@ def main():
     run(disconnection/"check.py")
     run(disconnection/"draw.py","--out",base/"figures")
     run(disconnection/"response_cycle.py","--out",base/"figures")
-    diagrams = {
+    # Keep diagnostic plots separate from the article, even where basenames coincide.
+    reference = project / "experiments/figures/diagnostics"
+    diagnostics = base / "diagnostics"
+    diagnostics.mkdir()
+    artwork = {
         "rules.pdf": HERE.parent/"tools/print_rules.py",
         "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",
     }
-    for name, script in diagrams.items():
-        dest = base/"figures"/name
-        if args.redraw_artwork:
-            subprocess.run([sys.executable, script, dest], check=True, cwd=project)
+    for p in sorted(reference.glob("*.pdf")):
+        dest = diagnostics / p.name
+        if p.name not in artwork:
+            (base / "figures" / p.name).rename(dest)
+        elif args.redraw_artwork:
+            subprocess.run([sys.executable, artwork[p.name], dest], check=True, cwd=project)
         else:
-            print(f"Using archived {name}. Use --redraw-artwork to rebuild both diagrams.")
-            shutil.copyfile(HERE.parents[1]/"figures"/name, dest)
-    for p in sorted((HERE.parents[1]/"figures").glob("*.pdf")):
-        result=base/"figures"/p.name
-        if not result.is_file():
-            raise FileNotFoundError(f"Missing figure in replay: {result}")
-        status="byte identical" if p.read_bytes()==result.read_bytes() else "rendered"
-        print(p.name,status)
+            print(f"Using archived {p.name}. Use --redraw-artwork to rebuild both diagrams.")
+            shutil.copyfile(p, dest)
     print("Finished verification.")
 
 

@@ -1,8 +1,8 @@
 """Measure how much of a four- or eight-update hold is spent correcting a reversal.
 
-A diagnostic replay of Figure 11. Every reading is taken before replacement.
+A diagnostic replay of Figure S11. Every reading is taken before replacement.
 The first hold has no preceding reversal and is kept separately. Codes D and
-E refer to the smooth and reordered exposure histories of Figure 10.
+E refer to the smooth and reordered exposure histories of Figure S10.
 """
 
 from pathlib import Path

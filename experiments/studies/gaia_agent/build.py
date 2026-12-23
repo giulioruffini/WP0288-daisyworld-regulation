@@ -1,4 +1,4 @@
-"""Draw and check Figure 2, showing Gaia and the individual daisy."""
+"""Draw the supplemental diagram of Gaia and the individual daisy."""
 import importlib.util
 import os
 import sys
@@ -126,6 +126,6 @@ def diagram():
 
 
 if __name__ == "__main__":
-    pr.diagram = diagram                      # print with Figure 1's fonts and PDF settings
+    pr.diagram = diagram                      # print with the rules diagram's fonts and PDF settings
     pr.render(OUT)
     pr.inspect(OUT)

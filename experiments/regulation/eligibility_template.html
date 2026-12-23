@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reproduction in Daisyworld · WP0288</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163244;background:#f6f7f5;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1080px;padding:36px 36px 72px;margin:auto}h1,h2,h3,p{margin:0 0 .45em}h1{font:normal clamp(32px,5vw,47px)/1.07 Georgia,serif;letter-spacing:-.03em}h2{font:normal 26px/1.16 Georgia,serif;margin-top:8px}h3{font-size:17px}p{max-width:83ch}header{border-top:4px solid #006b63;padding:12px 0 16px}.cap{font:700 12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#13695f;margin-bottom:13px}.note,small,.fine{color:#4d6571;font-size:14px}.note{margin:8px 0}section,details{background:white;border:1px solid #d5deda;border-radius:8px;padding:18px 22px;margin-top:15px}table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #d9e1df;padding:8px 6px;vertical-align:bottom}th{font-size:13px;line-height:1.3;color:#4d6571}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}tr.active{background:#e8f4ef}strong{font-weight:650}.ok{color:#006958}.bad{color:#9e3d11}.wrap{overflow:auto}.form{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0}select,input,button{font:inherit;color:#123344;padding:7px 10px;background:white;border-radius:5px;border:1px solid #aebeba;max-width:100%}button{cursor:pointer}button:hover,button:focus{border-color:#006958;background:#f0f9f6}label{font-size:13px;font-weight:600;display:grid;gap:5px}label select,label input{font-size:15px;font-weight:400}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row button{font-size:14px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}.caption{font-size:14px}.card{padding:10px 0 0;border-top:2px solid #d9e1df}.annot{min-height:43px}svg{display:block;width:100%;height:auto}summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:14px}.series{font-variant-numeric:tabular-nums}#nav{margin:15px 0 0;justify-content:space-between}#stage{padding:14px 0 1px}.counter{font-size:14px;min-height:1.5em}.data{margin-top:7px;text-align:right}.data button{font-size:14px}.descriptor{padding-top:10px;border-top:1px solid #d9e1df;margin-top:10px}
+@media(max-width:720px){main{padding:20px 14px}section,details{padding:13px 12px}.pair{grid-template-columns:1fr;gap:12px}th,td{font-size:12px;padding:7px 3px}input{width:108px}body{font-size:15px}.form label:first-child{width:100%}} @media(max-width:590px){#summary, #results, #results tr{display:block;width:100%}#summary thead{display:none}#results tr{padding:10px 8px;border-block-start:1px solid #d5deda}#results td{display:flex;padding:2px 3px;border:0;justify-content:space-between;font-size:13px}#results td:first-child{font-size:14px;font-weight:650;margin-bottom:3px}#results td:nth-child(2)::before{content:"No parent in cycle 1"}#results td:nth-child(3)::before{content:"Completed cycle 1"}#results td:nth-child(4)::before{content:"Successful in cycle 1"}#results td:nth-child(5)::before{content:"Completed cycle 2"}}@media print{body{background:white}button,.form,#nav,.data{display:none}main{padding:0}section,details{break-inside:avoid}h1{font-size:30px}}
+</style></head>
+<body><main><header><div class="cap">WP0288 &nbsp;·&nbsp; Figure 4 and Table S2</div>
+<h1>Reproduction in Daisyworld</h1>
+<p>When the daisies could affect one another’s chances of reproducing from the first generation, all 100 populations regulated at every starting point. When that influence began only at testing, each population passed at 14 to 17 of the 30 starting points.</p></header>
+<section><h2>Reproduction and temperature control</h2>
+<p>Each row covers 100 populations tested at 30 points in the light cycle. A successful population must reproduce at every update and keep its root mean square temperature error below that of fixed gray under the same light (15.2&nbsp;K).</p>
+<div class="wrap"><table id="summary"><thead><tr><th>Communication during evolution<br>and during the test</th><th>No parent<br>in cycle 1</th><th>Completed<br>cycle 1</th><th>Successful<br>cycle 1</th><th>Reached and<br>completed cycle 2</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">Each row contains 3,000 starts. Repeated starts from one population share its evolutionary history. The 1,412 failures after restoration all occurred at the first replacement. All 8,000 daisies were too hot in 982 cases and too cold in 430.</p></section>
+<section><h2>Inspect a simulation</h2>
+<div class="form"><label>Communication<select id="condition"></select></label><label>Seed<select id="seed"></select></label><label>Starting point<select id="phase"></select></label><button id="partner">Compare paired population</button></div>
+<div class="row"><small>Examples</small><button data-ex="hot">All too hot</button><button data-ex="cold">All too cold</button><button data-ex="one">One eligible parent</button><button data-ex="control">Continuous communication</button></div>
+<div id="nav" class="row"><div><button id="prev" aria-label="Previous start">←</button> <button id="next" aria-label="Next start">→</button></div><div class="counter" id="counter"></div></div>
+<div id="stage" aria-live="polite"></div>
+<div id="normal" class="pair"></div>
+<p class="note">Each bar shows how many of the 8,000 daisies could supply offspring before a replacement. The horizontal axis counts updates within the light cycle. The dashed line marks 800 vacancies. A single adult can supply all 800 offspring. A blank after a failure means the update never took place.</p>
+<details id="numbers"><summary>Parent counts at each update</summary><div id="observations" class="wrap"></div></details>
+<details id="paused"><summary>Separate test with deaths suspended</summary><p id="why"></p><div id="extra" class="pair"></div></details>
+<div class="data"><button id="csv">Download all starts in this condition as CSV</button></div></section>
+<section><h2>How to read the counts</h2>
+<p>At every update we calculate a reproductive weight for each adult from the temperature used for selection. A daisy with zero weight cannot be a parent at that update. This happens in every trial of the four main conditions. A population fails to replace its losses when no parent is eligible. The simulation stops before vacating sites.</p>
+<p>In 106 of the 1,588 completed tests after restoration, only 1 to 799 adults could reproduce at the first update. In the corresponding tests with communication throughout, at least 3,642 could reproduce at every update of the first cycle. In one test a single eligible parent supplied all 800 offspring (seed 12046, start 14).</p>
+<p class="note">Each light cycle lasts 30 updates. One mean lifetime under normal replacement is 10 updates. Each start follows the indicated update of cycle 46. All simulations then continue the same light cycle with mutation suspended. The additional controls fix the local temperature offset relative to the founding gray, as in Supplement S1.4.</p>
+<p class="fine descriptor">WP0288 · Giulio Ruffini and Francesca Castaldo · December 22, 2026<br>Simulated data from the verification archive. The simulations can be inspected offline. Temperatures are rounded to the nearest millikelvin in this reader.</p></section>
+<noscript>Enable JavaScript to inspect the individual simulations.</noscript>
+</main><script>
+"use strict";
+const get=id=>document.getElementById(id);
+const bytes=Uint8Array.from(atob("REGISTER_DATA"),c=>c.charCodeAt(0));
+const array=new DataView(bytes.buffer);
+const labels=["On throughout","Off in evolution, on at test","On in evolution, off at test","Off throughout","Fixed offset · on throughout","Fixed offset · restored at test","Fixed offset · off at test"];
+const pair=[1,0,3,2,5,4,3],format=n=>n.toLocaleString("en-US"),gray=15.199299137882415;
+const cs=get("condition"),sd=get("seed"),ph=get("phase");
+labels.forEach((v,i)=>cs.add(new Option(v,i)));
+for(let i=12001;i<=12100;i++)sd.add(new Option(i,i));
+for(let i=1;i<=30;i++)ph.add(new Option(i,i));
+function cycle(t,s,p,c){
+  const pos=(((t*100+s-12001)*30+p-1)*2+c-1)*66;
+  const read=i=>array.getUint16(pos+2*i,true);
+  const a=Array.from({length:30},(_,i)=>read(i+3));
+  return {a,hot:read(0),cold:read(1),rms:read(2)/1000,stop:a.indexOf(0),min:Math.min(...a)};
+}
+function table(){
+ let html="";
+ for(let t=0;t<4;t++){
+  let reached=0,passed=0,second=0;
+  for(let n=0;n<3000;n++){
+   const s=12001+Math.floor(n/30),p=1+n%30;
+   const one=cycle(t,s,p,1);
+   if(one.stop<0){
+    reached++;
+    if(one.rms<gray)passed++;
+    if(cycle(t,s,p,2).stop<0)second++;
+   }
+  }
+  html+='<tr id="cond'+t+'"><td>'+labels[t]+'</td><td>'+format(3000-reached)+'</td><td>'+format(reached)+'</td><td><strong>'+format(passed)+'</strong></td><td>'+format(second)+'</td></tr>';
+ }
+ get("results").innerHTML=html;
+}
+function chart(data,until,label){
+ const left=48,dx=13,width=450,base=159;
+ const y=n=>base-0.017*n;
+ let h='<svg viewBox="0 0 450 188" role="img" aria-label="'+label+'"><g font-size="12" fill="#46606e">';
+ [8000,4000,800,0].forEach(n=>{
+   h+='<line x1="48" x2="438" y1="'+y(n)+'" y2="'+y(n)+'" stroke="'+(n===800?'#997442':'#d9e3e1')+'" '+(n===800?'stroke-dasharray="4 2"':'')+'/><text text-anchor="end" x="42" y="'+(y(n)+4)+'">'+format(n)+'</text>';
+ });
+ data.a.forEach((n,j)=>{
+   const x=left+j*dx;
+   if([1,5,10,15,20,25,30].includes(j+1))h+='<text x="'+(x+6)+'" y="179" text-anchor="middle">'+(j+1)+'</text>';
+   if(j<until){
+    const high=Math.max(3,base-y(n)),color=n===0?"#ae3f16":n<800?"#a16703":"#087d76";
+    h+='<rect x="'+(x+1)+'" width="10" y="'+(base-high)+'" height="'+high+'" fill="'+color+'"><title>Update '+(j+1)+' · '+format(n)+' eligible</title></rect>';
+   }
+ });
+ return h+'</g></svg>';
+}
+function show(c,d,valid,alt=false){
+ let title,desc="",length=30;
+ if(!valid&&!alt){
+    title="Not reached";desc="The run ended in cycle 1.";length=0;
+ }else if(d.stop>=0&&!alt){
+    title="Failed at update "+(d.stop+1);desc="All 8,000 daisies were too "+(d.hot?"hot":"cold")+" to reproduce. No temperature score.";length=d.stop+1;
+ }else{
+    title=(alt?"Continuation":d.rms<gray?"Successful":"No improvement on gray")+" · "+d.rms.toFixed(2)+" K";
+    desc=(alt&&d.stop>=0?"All adults stayed alive through "+(d.hot+d.cold)+" missed updates.":"Fewest eligible parents at one update · "+format(d.min))+
+    (d.min===1?" One parent supplied all 800 offspring.":"");
+ }
+ return '<div class="card"><small>Cycle '+c+'</small><h3 class="'+(length<30||d.rms>=gray?'bad':'ok')+'">'+title+'</h3><div class="caption annot">'+desc+'</div>'+chart(d,length,"Eligible parents in cycle "+c+". "+title)+
+ '<div class="fine">'+(length?d.a.slice(0,length).filter(n=>n<8000).length+' of '+length+' observed updates had at least one ineligible adult.':"No replacements attempted.")+'</div></div>';
+}
+function update(){
+ const s=+sd.value,p=+ph.value,t=+cs.value;
+ const a=cycle(t,s,p,1),b=cycle(t,s,p,2),ok=a.stop<0;
+ for(let i=0;i<4;i++)get("cond"+i).classList.toggle("active",t===i);
+ get("counter").textContent=format((s-12001)*30+p)+" of 3,000 starts in this condition";
+ get("stage").innerHTML='<strong>'+labels[t]+'</strong> · Seed '+s+' · Start '+p+' of 30';
+ get("normal").innerHTML=show(1,a,true)+show(2,b,ok);
+ get("paused").open=false;get("paused").hidden=ok;
+ get("why").textContent="For this separate calculation, every adult stayed alive when no offspring could be produced. Light continued to change. Its temperature scores include the interruption. The original run still counts as a failure.";
+ get("extra").innerHTML=ok?"":show(1,a,true,true)+show(2,b,true,true);
+ let rows="<table><thead><tr><th>Update</th><th>Cycle 1</th><th>Cycle 2</th></tr></thead><tbody>";
+ for(let j=0;j<30;j++)rows+="<tr><td>"+(j+1)+"</td><td>"+(ok||j<=a.stop?format(a.a[j]):"—")+"</td><td>"+(ok?format(b.a[j]):"—")+"</td></tr>";
+ get("observations").innerHTML=rows+"</tbody></table>";
+}
+function select(t,s,p){cs.value=t;sd.value=s;ph.value=p;update()}
+function advance(i){const n=((+sd.value-12001)*30+(+ph.value)-1+i+3000)%3000;select(cs.value,12001+Math.floor(n/30),n%30+1)}
+get("prev").onclick=()=>advance(-1);
+get("next").onclick=()=>advance(1);
+get("partner").onclick=()=>select(pair[+cs.value],sd.value,ph.value);
+for(const el of [cs,sd,ph])el.onchange=update;
+const examples={hot:[1,12001,30],cold:[1,12001,16],one:[1,12046,14],control:[0,12001,30]};
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>select(...examples[b.dataset.ex]));
+get("csv").onclick=()=>{
+ const t=+cs.value;
+ const header=["condition","seed","start","cycle","status","cause","rms_K_completed","eligible_min","updates_any_ineligible",...Array.from({length:30},(_,i)=>"eligible_"+(i+1))];
+ const lines=[header.join(",")];
+ for(let s=12001;s<=12100;s++)for(let p=1;p<=30;p++){
+  let valid=true;
+  for(let c=1;c<=2;c++){
+    const d=cycle(t,s,p,c),completed=valid&&d.stop<0;
+    const a=valid?d.a.slice(0,completed?30:d.stop+1):[];
+    const status=!valid?"not_reached":!completed?"failed":d.rms<gray?"regulated":"completed_above_gray";
+    const line=['"'+labels[t]+'"',s,p,c,status,valid&&d.stop>=0?(d.hot?"hot":"cold"):"",completed?d.rms:"",a.length?Math.min(...a):"",a.length?a.filter(n=>n<8000).length:"",...a];
+    while(line.length<header.length)line.push("");
+    lines.push(line.join(","));valid=completed;
+  }
+ }
+ const url=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download="WP0288-"+["on-on","off-on","on-off","off-off","offset-on","offset-restored","offset-off"][t]+".csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+table();select(...examples.hot);
+</script></body></html>

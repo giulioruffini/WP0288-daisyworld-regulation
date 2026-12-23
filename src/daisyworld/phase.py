@@ -1,4 +1,4 @@
-"""Reproduce the histograms, founder comparisons and six period cells in Figure 4.
+"""Reproduce the histograms, founder comparisons and six period cells in Figure 3.
 Use --full to replay all 39,600 runs of the period survey. Score after replacement."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -35,6 +35,20 @@ def snapshots(samples):
     """Preserve each contemporaneous distribution as well as the pooled counts."""
     return dict(observed=np.stack([histogram(a) for a in samples]),
                 scores=np.array([distribution(a)[0] for a in samples]))
+
+
+def map_frequencies(logp, amplitudes, frequencies, x, y):
+    """Bilinear interpolation in log period and amplitude within the sampled range."""
+    # Use one set of nonnegative weights for the three frequencies at each point.
+    def along_axis(knots, target, values):
+        if target.min() < knots[0] or target.max() > knots[-1]:
+            raise ValueError("The map cannot extend beyond the observed conditions")
+        j = np.searchsorted(knots, target, side="right").clip(1, len(knots)-1)
+        w = ((target - knots[j-1]) / (knots[j] - knots[j-1]))[:, None, None]
+        return (1-w)*values[j-1] + w*values[j]
+
+    rows = along_axis(logp, x, frequencies.swapaxes(0, 1)).swapaxes(0, 1)
+    return along_axis(amplitudes, y, rows)
 
 
 def load_map(path=ARCHIVE):

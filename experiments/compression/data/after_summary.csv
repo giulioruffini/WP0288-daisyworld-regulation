@@ -1,0 +1,11 @@
+series,evolution,test,populations,trials,completed,success,first_update_failure,median_success,min_success,max_success,median_complete_rms_K
+fresh,closed,closed,100,3000,3000,3000,0,30,30,30,11.1605005167
+fresh,closed,separate,100,3000,2392,0,32,0,0,0,24.0753031374
+fresh,inherited,closed,100,3000,2897,2897,103,30,25,30,12.8330709524
+fresh,separate,closed,33,990,501,501,489,15,14,17,6.14602989364
+fresh,separate,separate,33,990,967,0,0,0,0,0,34.0469641222
+sine,closed,closed,100,3000,3000,3000,0,30,30,30,11.2699802867
+sine,closed,separate,100,3000,3000,0,0,0,0,0,24.2382125795
+sine,inherited,closed,100,3000,3000,3000,0,30,30,30,12.9235053569
+sine,separate,closed,100,3000,1588,1588,1412,16,14,17,6.65944130048
+sine,separate,separate,100,3000,3000,0,0,0,0,0,32.2353200052

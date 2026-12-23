@@ -1,4 +1,4 @@
-"""Measure the delay of albedo relative to the irradiance cycles in Table 3.
+"""Measure the delay of albedo relative to the irradiance cycles in Table S20.
 
 The phase is measured in scheduled updates. Divide by LIFE for daisy lifetimes.
 The expected data directory contains the outputs of measure.py.

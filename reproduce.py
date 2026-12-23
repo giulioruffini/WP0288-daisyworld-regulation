@@ -12,6 +12,8 @@ CORE = ROOT / "src" / "daisyworld"
 EXP = ROOT / "experiments"
 sys.path.insert(0, str(CORE))
 import tables
+from integrity import validate_inputs
+import current
 
 PYTHON = sys.executable
 ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg",
@@ -23,17 +25,6 @@ def checksum(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def validate_inputs():
-    manifest = ROOT / "results" / "SHA256SUMS"
-    files = 0
-    for row in manifest.read_text().splitlines():
-        expected, name = row.split("  ", 1)
-        if checksum(ROOT / name) != expected:
-            raise ValueError(f"Changed reference file: {name}")
-        files += 1
-    print(f"Verified the SHA-256 digests of {files} reference files.", flush=True)
-
-
 def run(directory, *args):
     print("\n+", directory.relative_to(ROOT), *args, flush=True)
     subprocess.run([PYTHON, "-B", *map(str, args)], check=True, cwd=directory, env=ENV)
@@ -41,7 +32,7 @@ def run(directory, *args):
 
 def table_checks(folder):
     run(ROOT, "results/summarize.py")
-    run(CORE, "-m", "unittest", "-v", "test_core")
+    run(CORE, "-m", "unittest", "-v", "test_core", "test_tables")
     for study, names in [
         ("controls", ["verification"]),
         ("training", ["check_tasks"]),
@@ -79,7 +70,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="New directory for replays and figures. The default is temporary.")
     parser.add_argument("--workers", type=int, default=4, help="Workers for simulations with a configurable pool.")
-    parser.add_argument("--full", action="store_true", help="Repeat the main histories, both founder treatments and the regional experiment from seed.")
+    parser.add_argument("--full", action="store_true", help="Repeat both founder treatments, ordering, regional and evolution experiments from seed, including independent checks.")
+    parser.add_argument("--evolution", action="store_true", help="Replay the evolution, restoration, persistence, coding, turnover and cover comparisons.")
     parser.add_argument("--independent", action="store_true", help="Run the independent implementations of the timing and level tests.")
     parser.add_argument("--map", choices=["sample", "all"], help="Replay six or all 990 settings in the period survey.")
     parser.add_argument("--redraw-artwork", action="store_true", help="Rebuild the two diagrams with the TeX fonts and librsvg.")
@@ -89,12 +81,13 @@ def main():
         parser.error("Enable Python assertions by unsetting PYTHONOPTIMIZE and running without -O.")
     if args.workers < 1:
         parser.error("--workers must be positive")
-    validate_inputs()
+    validate_inputs(ROOT)
     with tempfile.TemporaryDirectory(prefix="daisyworld-") as tmp:
         folder = Path(tmp)
         if args.out:
             folder = args.out.resolve()
             folder.mkdir(parents=True, exist_ok=False)
+        current.check_observations(run, folder)
         table_checks(folder)
         options = ["--workers", args.workers]
         if not args.full:
@@ -107,22 +100,9 @@ def main():
         page = "WP0288_irradiance.html"
         if checksum(figures / page) != checksum(ROOT / "figures" / page):
             raise ValueError("The offline irradiance explorer differs from its reference copy.")
-        originals = sorted((ROOT / "figures").glob("*.pdf"))
-        if len(originals) != 27:
-            raise ValueError("Expected 27 figure and table graphics.")
-        different = []
-        import pymupdf
-        for p in originals:
-            copy = figures / p.name
-            if checksum(p) != checksum(copy):
-                different.append(p.name)
-                with pymupdf.open(copy) as a, pymupdf.open(p) as b:
-                    if len(a) != 1 or a[0].rect != b[0].rect:
-                        raise ValueError(f"Different page dimensions in {p.name}")
-        if different:
-            print("PDF encoding or rendering differs. Inspect the following figures:", different)
-        else:
-            print(f"All {len(originals)} figure PDFs matched byte for byte.")
+        current.redraw(run, folder / "replay")
+        if args.evolution or args.full:
+            current.replay(run, folder, args.workers)
         if args.independent or args.full:
             independent(args.workers)
         if args.map:

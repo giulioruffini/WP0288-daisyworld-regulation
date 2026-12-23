@@ -149,7 +149,7 @@ def advance(a0, light, rng, arm, ident, *, reference=OPT):
 
 
 def illustrative_history(seed, *, mean, swing):
-    """Figure 3C follows one population outside the main paired experiment."""
+    """The auxiliary illustration follows one population outside the main paired experiment."""
     a, levels, _, _, initial, stop = start(
         seed, "gradual", identical=True, mean=mean, amplitude=mean*swing)
     if a is None:

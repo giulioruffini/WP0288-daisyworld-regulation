@@ -1,47 +1,93 @@
 reference,treatment,quantity,histories,value,unit
-Figure 3,"gradual rise, original",uninterrupted histories,100,83,histories
-Figure 3,"gradual rise, additional",uninterrupted histories,1000,852,histories
-Figure 3,"delayed rise, original",uninterrupted histories,100,25,histories
-Figure 3,"delayed rise, additional",uninterrupted histories,1000,318,histories
+Section 3.1,"gradual, living",mean RMS error over 18 cycles,83,13.8,K
+Section 3.1,"gradual, fixed",mean RMS error over 18 cycles,83,27.8,K
+Section 3.1,"late, living",mean RMS error over 18 cycles,25,13.9,K
+Section 3.1,"late, fixed",mean RMS error over 18 cycles,25,27.8,K
+Table 3,"gray founders, dimmer",median time to halve error with mutation,16,27.5,lifetimes
+Table 3,"gray founders, brighter",median time to halve error with mutation,16,27.6,lifetimes
+Table 3,"steady light, dimmer",median time to halve error with mutation,16,5.1,lifetimes
+Table 3,"steady light, brighter",median time to halve error with mutation,16,4.3,lifetimes
+Table 3,"cycles, dimmer",median time to halve error with mutation,16,0.1,lifetimes
+Table 3,"cycles, brighter",median time to halve error with mutation,16,0.1,lifetimes
+"Figure 4A,B",closed,median of the cycle means of polarization,100,0.32,index
+"Figure 4A,B",separate,median of the cycle means of polarization,100,0.75,index
+Table S2,closed during evolution,first-cycle trials with a missed replacement,100,0,starts out of 3000
+Table S2,separate during evolution,first-cycle trials with a missed replacement,100,1412,starts out of 3000
+Table 4A,gradual,strict failures,100,17,populations
+Table 4A,gradual,lenient failures,100,8,populations
+Table 4A,late,strict failures,100,75,populations
+Table 4A,late,lenient failures,100,18,populations
+Table 4A,full,strict failures,100,100,populations
+Table 4A,full,lenient failures,100,98,populations
+Table 4B,"both, amplitude 0.36",strict failures,100,0,starts out of 3000
+Table 4B,"both, amplitude 0.36",lenient failures,100,0,starts out of 3000
+Table 4B,"no competition, amplitude 0.36",strict failures,100,4,starts out of 3000
+Table 4B,"no competition, amplitude 0.36",lenient failures,100,0,starts out of 3000
+Table 4B,"no communication, amplitude 0.36",strict failures,100,1413,starts out of 3000
+Table 4B,"no communication, amplitude 0.36",lenient failures,100,1113,starts out of 3000
+Table 4B,"both, amplitude 0.63",strict failures,100,0,starts out of 3000
+Table 4B,"both, amplitude 0.63",lenient failures,100,0,starts out of 3000
+Table 4B,"no competition, amplitude 0.63",strict failures,100,3000,starts out of 3000
+Table 4B,"no competition, amplitude 0.63",lenient failures,100,81,starts out of 3000
+Table 4B,"no communication, amplitude 0.63",strict failures,100,1616,starts out of 3000
+Table 4B,"no communication, amplitude 0.63",lenient failures,100,493,starts out of 3000
+S4.3,steady light,"median time to loss, two",83,36,lifetimes
+S4.3,steady light,"median time to loss, nine",83,90,lifetimes
+S4.3,steady light,"median time to loss, peaks",83,111,lifetimes
+S5.6,"fresh, fixed",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
+S5.6,"fresh, separate",mean paired LZ78 saving at 1 K,33,2.23,bits per reading
+S5.6,"fresh, inherited",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
+S5.6,"sine, fixed",mean paired LZ78 saving at 1 K,100,-1.99,bits per reading
+S5.6,"sine, separate",mean paired LZ78 saving at 1 K,100,2.73,bits per reading
+S5.6,"sine, inherited",mean paired LZ78 saving at 1 K,100,-1.84,bits per reading
+S1.4,closed then closed,successful noisy phase trials,100,3000,starts out of 3000
+S1.4,closed then separate,successful noisy phase trials,100,0,starts out of 3000
+S1.4,inherited then closed,successful noisy phase trials,100,2897,starts out of 3000
+S1.4,separate then closed,successful noisy phase trials,33,501,starts out of 990
+S1.4,separate then separate,successful noisy phase trials,33,0,starts out of 990
+Table 2,"gradual rise, original",uninterrupted histories,100,83,histories
+S4.5,"gradual rise, additional",uninterrupted histories,1000,852,histories
+Table 2,"delayed rise, original",uninterrupted histories,100,25,histories
+S4.5,"delayed rise, additional",uninterrupted histories,1000,318,histories
 S1.4,"living albedo, pauses allowed",median RMS temperature error,100,13.8,K
 S1.4,"fixed gray signal, pauses allowed",median RMS temperature error,100,32.2,K
 Figure S1,"thermal feedback, 29% cycles",median RMS temperature error,100,11.5,K
 Figure S1,"no thermal feedback, 29% cycles",median RMS temperature error,100,28.4,K
-Table 3,"model, constant",median late RMS temperature error,16,0.4,K
-Table 3,"model, step",median late RMS temperature error,16,0.4,K
-Table 3,"model, slow",median late RMS temperature error,16,11.5,K
-Table 3,"model, fast",median late RMS temperature error,16,12.3,K
-Table 3,model,median time to halve the paired step error,16,5.6,lifetimes
-Table 3,"own, constant",median late RMS temperature error,16,0.2,K
-Table 3,"own, step",median late RMS temperature error,16,0.2,K
-Table 3,"own, slow",median late RMS temperature error,16,9.1,K
-Table 3,"own, fast",median late RMS temperature error,16,26.8,K
-Table 3,own,median time to halve the paired step error,16,4.7,lifetimes
-Table 3,"linked, constant",median late RMS temperature error,16,0.4,K
-Table 3,"linked, step",median late RMS temperature error,16,0.9,K
-Table 3,"linked, slow",median late RMS temperature error,16,11.6,K
-Table 3,"linked, fast",median late RMS temperature error,16,11.9,K
-Table 3,linked,median time to halve the paired step error,16,5.8,lifetimes
-Table 3,"gray, constant",median late RMS temperature error,16,1.4,K
-Table 3,"gray, step",median late RMS temperature error,16,91.6,K
-Table 3,"gray, slow",median late RMS temperature error,16,92.2,K
-Table 3,"gray, fast",median late RMS temperature error,16,29.1,K
-Table 3,gray,median time to halve the paired step error,16,3.5,lifetimes
-Table 3,"site, constant",median late RMS temperature error,16,14.3,K
-Table 3,"site, step",median late RMS temperature error,16,16.7,K
-Table 3,"site, slow",median late RMS temperature error,16,30.5,K
-Table 3,"site, fast",median late RMS temperature error,16,30.6,K
-Table 3,site,pairs that halved the step error,16,0,pairs
-Table 3,"lottery, constant",median late RMS temperature error,16,21.1,K
-Table 3,"lottery, step",median late RMS temperature error,16,22.9,K
-Table 3,"lottery, slow",median late RMS temperature error,16,35.0,K
-Table 3,"lottery, fast",median late RMS temperature error,16,34.5,K
-Table 3,lottery,pairs that halved the step error,16,0,pairs
-Table 3,"fixed, constant",median late RMS temperature error,1,0.0,K
-Table 3,"fixed, step",median late RMS temperature error,1,8.9,K
-Table 3,"fixed, slow",median late RMS temperature error,1,27.7,K
-Table 3,"fixed, fast",median late RMS temperature error,1,27.7,K
-Table 3,fixed,pairs that halved the step error,1,0,pairs
+Table S20,"model, constant",median late RMS temperature error,16,0.4,K
+Table S20,"model, step",median late RMS temperature error,16,0.4,K
+Table S20,"model, slow",median late RMS temperature error,16,11.5,K
+Table S20,"model, fast",median late RMS temperature error,16,12.3,K
+Table S20,model,median time to halve the paired step error,16,5.6,lifetimes
+Table S20,"own, constant",median late RMS temperature error,16,0.2,K
+Table S20,"own, step",median late RMS temperature error,16,0.2,K
+Table S20,"own, slow",median late RMS temperature error,16,9.1,K
+Table S20,"own, fast",median late RMS temperature error,16,26.8,K
+Table S20,own,median time to halve the paired step error,16,4.7,lifetimes
+Table S20,"linked, constant",median late RMS temperature error,16,0.4,K
+Table S20,"linked, step",median late RMS temperature error,16,0.9,K
+Table S20,"linked, slow",median late RMS temperature error,16,11.6,K
+Table S20,"linked, fast",median late RMS temperature error,16,11.9,K
+Table S20,linked,median time to halve the paired step error,16,5.8,lifetimes
+Table S20,"gray, constant",median late RMS temperature error,16,1.4,K
+Table S20,"gray, step",median late RMS temperature error,16,91.6,K
+Table S20,"gray, slow",median late RMS temperature error,16,92.2,K
+Table S20,"gray, fast",median late RMS temperature error,16,29.1,K
+Table S20,gray,median time to halve the paired step error,16,3.5,lifetimes
+Table S20,"site, constant",median late RMS temperature error,16,14.3,K
+Table S20,"site, step",median late RMS temperature error,16,16.7,K
+Table S20,"site, slow",median late RMS temperature error,16,30.5,K
+Table S20,"site, fast",median late RMS temperature error,16,30.6,K
+Table S20,site,pairs that halved the step error,16,0,pairs
+Table S20,"lottery, constant",median late RMS temperature error,16,21.1,K
+Table S20,"lottery, step",median late RMS temperature error,16,22.9,K
+Table S20,"lottery, slow",median late RMS temperature error,16,35.0,K
+Table S20,"lottery, fast",median late RMS temperature error,16,34.5,K
+Table S20,lottery,pairs that halved the step error,16,0,pairs
+Table S20,"fixed, constant",median late RMS temperature error,1,0.0,K
+Table S20,"fixed, step",median late RMS temperature error,1,8.9,K
+Table S20,"fixed, slow",median late RMS temperature error,1,27.7,K
+Table S20,"fixed, fast",median late RMS temperature error,1,27.7,K
+Table S20,fixed,pairs that halved the step error,1,0,pairs
 S7.4,"model, slow",median first harmonic amplitude,16,0.196,albedo
 S7.4,"model, slow",median delay of albedo relative to light,16,6.4,lifetimes
 S7.4,"model, fast",median first harmonic amplitude,16,0.216,albedo
@@ -50,110 +96,110 @@ S7.4,"own, slow",median first harmonic amplitude,16,0.211,albedo
 S7.4,"own, slow",median delay of albedo relative to light,16,5.04,lifetimes
 S7.4,"own, fast",median first harmonic amplitude,16,0.111,albedo
 S7.4,"own, fast",median delay of albedo relative to light,16,0.75,lifetimes
-Section 3.3,cycles,rapid corrections after two updates,70,70,populations
-Section 3.3,cycles,median RMS temperature error after two updates,70,1.4,K
-Section 3.3,steady,rapid corrections after two updates,70,0,populations
-Section 3.3,steady,median RMS temperature error after two updates,70,8.0,K
-Section 3.3,mixed,rapid corrections after two updates,70,70,populations
-Section 3.3,mixed,median RMS temperature error after two updates,70,2.8,K
-Section 3.3,mixed / steady,median of paired sensitivity ratios,70,4.62,ratio
+Figure S17,cycles,rapid corrections after two updates,70,70,populations
+Figure S17,cycles,median RMS temperature error after two updates,70,1.4,K
+Figure S17,steady,rapid corrections after two updates,70,0,populations
+Figure S17,steady,median RMS temperature error after two updates,70,8.0,K
+Figure S17,mixed,rapid corrections after two updates,70,70,populations
+Figure S17,mixed,median RMS temperature error after two updates,70,2.8,K
+Figure S17,mixed / steady,median of paired sensitivity ratios,70,4.62,ratio
 S6.3,H2_given_region,median paired change in conditional entropy after mixing,70,0.64,bits
 S6.3,H50_given_region,median paired change in conditional entropy after mixing,70,0.83,bits
-Figure 8,"exposed, changed light",median RMS temperature error,83,1.81,K
-Figure 8,"control, changed light",median RMS temperature error,83,7.8,K
-Figure 8,"exposed, steady light",median RMS temperature error,83,1.66,K
-Figure 8,"control, steady light",median RMS temperature error,83,0.18,K
+"Figure 5A,B","exposed, changed light",median RMS temperature error,83,1.81,K
+"Figure 5A,B","control, changed light",median RMS temperature error,83,7.8,K
+"Figure 5A,B","exposed, steady light",median RMS temperature error,83,1.66,K
+"Figure 5A,B","control, steady light",median RMS temperature error,83,0.18,K
 S4.3,cycle 17,two peaks,83,83,populations
 S4.3,cycle 17,error halved after two updates,83,0,populations
 S4.3,cycle 26,two peaks,83,80,populations
 S4.3,cycle 26,error halved after two updates,83,83,populations
-Figure 11A,"steady, mean",median RMS temperature error,48,0.32,K
-Figure 11A,"steady, held",median RMS temperature error,48,3.55,K
-Figure 11A,"steady, eight",median RMS temperature error,48,8.95,K
-Figure 11A,"steady, four",median RMS temperature error,48,8.97,K
-Figure 11A,"steady, two",median RMS temperature error,48,8.97,K
-Figure 11A,"steady, one",median RMS temperature error,48,8.97,K
-Figure 11A,"steady, shuffled",median RMS temperature error,48,8.94,K
-Figure 11A,"noise, mean",median RMS temperature error,48,0.29,K
-Figure 11A,"noise, held",median RMS temperature error,48,3.6,K
-Figure 11A,"noise, eight",median RMS temperature error,48,8.95,K
-Figure 11A,"noise, four",median RMS temperature error,48,8.96,K
-Figure 11A,"noise, two",median RMS temperature error,48,8.97,K
-Figure 11A,"noise, one",median RMS temperature error,48,8.97,K
-Figure 11A,"noise, shuffled",median RMS temperature error,48,8.94,K
-Figure 11A,"slow, mean",median RMS temperature error,48,0.3,K
-Figure 11A,"slow, held",median RMS temperature error,48,4.6,K
-Figure 11A,"slow, eight",median RMS temperature error,48,8.94,K
-Figure 11A,"slow, four",median RMS temperature error,48,8.94,K
-Figure 11A,"slow, two",median RMS temperature error,48,8.94,K
-Figure 11A,"slow, one",median RMS temperature error,48,8.94,K
-Figure 11A,"slow, shuffled",median RMS temperature error,48,8.93,K
-Figure 11A,"smooth, mean",median RMS temperature error,48,0.59,K
-Figure 11A,"smooth, held",median RMS temperature error,48,1.87,K
-Figure 11A,"smooth, eight",median RMS temperature error,48,8.97,K
-Figure 11A,"smooth, four",median RMS temperature error,48,9.05,K
-Figure 11A,"smooth, two",median RMS temperature error,48,9.07,K
-Figure 11A,"smooth, one",median RMS temperature error,48,9.08,K
-Figure 11A,"smooth, shuffled",median RMS temperature error,48,8.98,K
-Figure 11A,"alternating, mean",median RMS temperature error,48,0.8,K
-Figure 11A,"alternating, held",median RMS temperature error,48,1.36,K
-Figure 11A,"alternating, eight",median RMS temperature error,48,7.58,K
-Figure 11A,"alternating, four",median RMS temperature error,48,9.87,K
-Figure 11A,"alternating, two",median RMS temperature error,48,11.62,K
-Figure 11A,"alternating, one",median RMS temperature error,48,12.72,K
-Figure 11A,"alternating, shuffled",median RMS temperature error,48,10.68,K
-Figure 11A,"strong, mean",median RMS temperature error,48,1.04,K
-Figure 11A,"strong, held",median RMS temperature error,48,1.43,K
-Figure 11A,"strong, eight",median RMS temperature error,48,7.82,K
-Figure 11A,"strong, four",median RMS temperature error,48,9.25,K
-Figure 11A,"strong, two",median RMS temperature error,48,10.0,K
-Figure 11A,"strong, one",median RMS temperature error,48,10.2,K
-Figure 11A,"strong, shuffled",median RMS temperature error,48,9.52,K
-Figure 11A,"combined, mean",median RMS temperature error,48,0.38,K
-Figure 11A,"combined, held",median RMS temperature error,48,2.57,K
-Figure 11A,"combined, eight",median RMS temperature error,48,8.98,K
-Figure 11A,"combined, four",median RMS temperature error,48,9.01,K
-Figure 11A,"combined, two",median RMS temperature error,48,9.02,K
-Figure 11A,"combined, one",median RMS temperature error,48,9.02,K
-Figure 11A,"combined, shuffled",median RMS temperature error,48,8.96,K
-Figure 11A,"levels3, mean",median RMS temperature error,48,0.72,K
-Figure 11A,"levels3, held",median RMS temperature error,48,1.31,K
-Figure 11A,"levels3, eight",median RMS temperature error,48,8.53,K
-Figure 11A,"levels3, four",median RMS temperature error,48,9.19,K
-Figure 11A,"levels3, two",median RMS temperature error,48,9.4,K
-Figure 11A,"levels3, one",median RMS temperature error,48,9.46,K
-Figure 11A,"levels3, shuffled",median RMS temperature error,48,9.12,K
-Figure 11A,"levels5, mean",median RMS temperature error,48,0.58,K
-Figure 11A,"levels5, held",median RMS temperature error,48,1.53,K
-Figure 11A,"levels5, eight",median RMS temperature error,48,8.93,K
-Figure 11A,"levels5, four",median RMS temperature error,48,9.12,K
-Figure 11A,"levels5, two",median RMS temperature error,48,9.17,K
-Figure 11A,"levels5, one",median RMS temperature error,48,9.18,K
-Figure 11A,"levels5, shuffled",median RMS temperature error,48,9.01,K
-Figure 11B,"smooth, 0 updates after a switch",median RMS temperature error,48,9.58,K
-Figure 11B,"smooth, 1 updates after a switch",median RMS temperature error,48,9.22,K
-Figure 11B,"smooth, 2 updates after a switch",median RMS temperature error,48,8.88,K
-Figure 11B,"smooth, 3 updates after a switch",median RMS temperature error,48,8.58,K
-Figure 11B,"alternating, 0 updates after a switch",median RMS temperature error,48,17.28,K
-Figure 11B,"alternating, 1 updates after a switch",median RMS temperature error,48,9.03,K
-Figure 11B,"alternating, 2 updates after a switch",median RMS temperature error,48,3.43,K
-Figure 11B,"alternating, 3 updates after a switch",median RMS temperature error,48,1.78,K
-Figure 11C,"smooth, 0 updates after a switch",median RMS temperature error,48,10.24,K
-Figure 11C,"smooth, 1 updates after a switch",median RMS temperature error,48,9.79,K
-Figure 11C,"smooth, 2 updates after a switch",median RMS temperature error,48,9.41,K
-Figure 11C,"smooth, 3 updates after a switch",median RMS temperature error,48,9.08,K
-Figure 11C,"smooth, 4 updates after a switch",median RMS temperature error,48,8.76,K
-Figure 11C,"smooth, 5 updates after a switch",median RMS temperature error,48,8.47,K
-Figure 11C,"smooth, 6 updates after a switch",median RMS temperature error,48,8.19,K
-Figure 11C,"smooth, 7 updates after a switch",median RMS temperature error,48,7.94,K
-Figure 11C,"alternating, 0 updates after a switch",median RMS temperature error,48,18.53,K
-Figure 11C,"alternating, 1 updates after a switch",median RMS temperature error,48,10.28,K
-Figure 11C,"alternating, 2 updates after a switch",median RMS temperature error,48,3.85,K
-Figure 11C,"alternating, 3 updates after a switch",median RMS temperature error,48,1.95,K
-Figure 11C,"alternating, 4 updates after a switch",median RMS temperature error,48,1.07,K
-Figure 11C,"alternating, 5 updates after a switch",median RMS temperature error,48,0.85,K
-Figure 11C,"alternating, 6 updates after a switch",median RMS temperature error,48,0.9,K
-Figure 11C,"alternating, 7 updates after a switch",median RMS temperature error,48,1.03,K
+Figure S11A,"steady, mean",median RMS temperature error,48,0.32,K
+Figure S11A,"steady, held",median RMS temperature error,48,3.55,K
+Figure S11A,"steady, eight",median RMS temperature error,48,8.95,K
+Figure S11A,"steady, four",median RMS temperature error,48,8.97,K
+Figure S11A,"steady, two",median RMS temperature error,48,8.97,K
+Figure S11A,"steady, one",median RMS temperature error,48,8.97,K
+Figure S11A,"steady, shuffled",median RMS temperature error,48,8.94,K
+Figure S11A,"noise, mean",median RMS temperature error,48,0.29,K
+Figure S11A,"noise, held",median RMS temperature error,48,3.6,K
+Figure S11A,"noise, eight",median RMS temperature error,48,8.95,K
+Figure S11A,"noise, four",median RMS temperature error,48,8.96,K
+Figure S11A,"noise, two",median RMS temperature error,48,8.97,K
+Figure S11A,"noise, one",median RMS temperature error,48,8.97,K
+Figure S11A,"noise, shuffled",median RMS temperature error,48,8.94,K
+Figure S11A,"slow, mean",median RMS temperature error,48,0.3,K
+Figure S11A,"slow, held",median RMS temperature error,48,4.6,K
+Figure S11A,"slow, eight",median RMS temperature error,48,8.94,K
+Figure S11A,"slow, four",median RMS temperature error,48,8.94,K
+Figure S11A,"slow, two",median RMS temperature error,48,8.94,K
+Figure S11A,"slow, one",median RMS temperature error,48,8.94,K
+Figure S11A,"slow, shuffled",median RMS temperature error,48,8.93,K
+Figure S11A,"smooth, mean",median RMS temperature error,48,0.59,K
+Figure S11A,"smooth, held",median RMS temperature error,48,1.87,K
+Figure S11A,"smooth, eight",median RMS temperature error,48,8.97,K
+Figure S11A,"smooth, four",median RMS temperature error,48,9.05,K
+Figure S11A,"smooth, two",median RMS temperature error,48,9.07,K
+Figure S11A,"smooth, one",median RMS temperature error,48,9.08,K
+Figure S11A,"smooth, shuffled",median RMS temperature error,48,8.98,K
+Figure S11A,"alternating, mean",median RMS temperature error,48,0.8,K
+Figure S11A,"alternating, held",median RMS temperature error,48,1.36,K
+Figure S11A,"alternating, eight",median RMS temperature error,48,7.58,K
+Figure S11A,"alternating, four",median RMS temperature error,48,9.87,K
+Figure S11A,"alternating, two",median RMS temperature error,48,11.62,K
+Figure S11A,"alternating, one",median RMS temperature error,48,12.72,K
+Figure S11A,"alternating, shuffled",median RMS temperature error,48,10.68,K
+Figure S11A,"strong, mean",median RMS temperature error,48,1.04,K
+Figure S11A,"strong, held",median RMS temperature error,48,1.43,K
+Figure S11A,"strong, eight",median RMS temperature error,48,7.82,K
+Figure S11A,"strong, four",median RMS temperature error,48,9.25,K
+Figure S11A,"strong, two",median RMS temperature error,48,10.0,K
+Figure S11A,"strong, one",median RMS temperature error,48,10.2,K
+Figure S11A,"strong, shuffled",median RMS temperature error,48,9.52,K
+Figure S11A,"combined, mean",median RMS temperature error,48,0.38,K
+Figure S11A,"combined, held",median RMS temperature error,48,2.57,K
+Figure S11A,"combined, eight",median RMS temperature error,48,8.98,K
+Figure S11A,"combined, four",median RMS temperature error,48,9.01,K
+Figure S11A,"combined, two",median RMS temperature error,48,9.02,K
+Figure S11A,"combined, one",median RMS temperature error,48,9.02,K
+Figure S11A,"combined, shuffled",median RMS temperature error,48,8.96,K
+Figure S11A,"levels3, mean",median RMS temperature error,48,0.72,K
+Figure S11A,"levels3, held",median RMS temperature error,48,1.31,K
+Figure S11A,"levels3, eight",median RMS temperature error,48,8.53,K
+Figure S11A,"levels3, four",median RMS temperature error,48,9.19,K
+Figure S11A,"levels3, two",median RMS temperature error,48,9.4,K
+Figure S11A,"levels3, one",median RMS temperature error,48,9.46,K
+Figure S11A,"levels3, shuffled",median RMS temperature error,48,9.12,K
+Figure S11A,"levels5, mean",median RMS temperature error,48,0.58,K
+Figure S11A,"levels5, held",median RMS temperature error,48,1.53,K
+Figure S11A,"levels5, eight",median RMS temperature error,48,8.93,K
+Figure S11A,"levels5, four",median RMS temperature error,48,9.12,K
+Figure S11A,"levels5, two",median RMS temperature error,48,9.17,K
+Figure S11A,"levels5, one",median RMS temperature error,48,9.18,K
+Figure S11A,"levels5, shuffled",median RMS temperature error,48,9.01,K
+Figure S11B,"smooth, 0 updates after a switch",median RMS temperature error,48,9.58,K
+Figure S11B,"smooth, 1 updates after a switch",median RMS temperature error,48,9.22,K
+Figure S11B,"smooth, 2 updates after a switch",median RMS temperature error,48,8.88,K
+Figure S11B,"smooth, 3 updates after a switch",median RMS temperature error,48,8.58,K
+Figure S11B,"alternating, 0 updates after a switch",median RMS temperature error,48,17.28,K
+Figure S11B,"alternating, 1 updates after a switch",median RMS temperature error,48,9.03,K
+Figure S11B,"alternating, 2 updates after a switch",median RMS temperature error,48,3.43,K
+Figure S11B,"alternating, 3 updates after a switch",median RMS temperature error,48,1.78,K
+Figure S11C,"smooth, 0 updates after a switch",median RMS temperature error,48,10.24,K
+Figure S11C,"smooth, 1 updates after a switch",median RMS temperature error,48,9.79,K
+Figure S11C,"smooth, 2 updates after a switch",median RMS temperature error,48,9.41,K
+Figure S11C,"smooth, 3 updates after a switch",median RMS temperature error,48,9.08,K
+Figure S11C,"smooth, 4 updates after a switch",median RMS temperature error,48,8.76,K
+Figure S11C,"smooth, 5 updates after a switch",median RMS temperature error,48,8.47,K
+Figure S11C,"smooth, 6 updates after a switch",median RMS temperature error,48,8.19,K
+Figure S11C,"smooth, 7 updates after a switch",median RMS temperature error,48,7.94,K
+Figure S11C,"alternating, 0 updates after a switch",median RMS temperature error,48,18.53,K
+Figure S11C,"alternating, 1 updates after a switch",median RMS temperature error,48,10.28,K
+Figure S11C,"alternating, 2 updates after a switch",median RMS temperature error,48,3.85,K
+Figure S11C,"alternating, 3 updates after a switch",median RMS temperature error,48,1.95,K
+Figure S11C,"alternating, 4 updates after a switch",median RMS temperature error,48,1.07,K
+Figure S11C,"alternating, 5 updates after a switch",median RMS temperature error,48,0.85,K
+Figure S11C,"alternating, 6 updates after a switch",median RMS temperature error,48,0.9,K
+Figure S11C,"alternating, 7 updates after a switch",median RMS temperature error,48,1.03,K
 S4.12,"original, matched",complete sets,48,48,sets
 S4.12,"original, matched",strict reversals,48,48,sets
 S4.12,"original, unadjusted",complete sets,48,48,sets
@@ -162,15 +208,15 @@ S4.12,"fresh, matched",complete sets,48,47,sets
 S4.12,"fresh, matched",strict reversals,48,47,sets
 S4.12,"fresh, unadjusted",complete sets,48,47,sets
 S4.12,"fresh, unadjusted",strict reversals,48,47,sets
-Figure 10,"alternating / smooth, matched",median of paired sensitivity ratios,48,9.55,ratio
-Figure 10,"alternating vs smooth, matched",greater sensitivity after alternation,48,48,pairs
-Figure 10,"alternating / smooth, original",median of paired sensitivity ratios,48,8.47,ratio
-Figure 10,"alternating vs smooth, original",greater sensitivity after alternation,48,48,pairs
-Figure 10,"smooth, matched",halved error after two updates,48,0,histories
+Figure S10,"alternating / smooth, matched",median of paired sensitivity ratios,48,9.55,ratio
+Figure S10,"alternating vs smooth, matched",greater sensitivity after alternation,48,48,pairs
+Figure S10,"alternating / smooth, original",median of paired sensitivity ratios,48,8.47,ratio
+Figure S10,"alternating vs smooth, original",greater sensitivity after alternation,48,48,pairs
+Figure S10,"smooth, matched",halved error after two updates,48,0,histories
 S4.12,"smooth, matched",median error after two updates,48,7.77,K
-Figure 10,"alternating, matched",halved error after two updates,48,48,histories
+Figure S10,"alternating, matched",halved error after two updates,48,48,histories
 S4.12,"alternating, matched",median error after two updates,48,1.56,K
-Figure 10,"strong, matched",halved error after two updates,48,48,histories
+Figure S10,"strong, matched",halved error after two updates,48,48,histories
 S4.12,"strong, matched",median error after two updates,48,3.78,K
 S4.13,smooth,median entropy of light level,48,3.91,bits
 S4.13,smooth,median entropy of matched shade,48,4.33,bits
@@ -185,18 +231,18 @@ S4.13,alternating light at 22%,uninterrupted to 234 lifetimes,96,88,histories
 S4.13,persistent light at 24%,uninterrupted to 234 lifetimes,96,0,histories
 S4.13,independent light at 24%,uninterrupted to 234 lifetimes,96,0,histories
 S4.13,alternating light at 24%,uninterrupted to 234 lifetimes,96,2,histories
-Table S8,"smooth exposure, smooth test",median RMS temperature error,100,6.36,K
-Table S8,"alternating exposure, smooth test",median RMS temperature error,100,3.27,K
-Table S8,"smooth exposure, alternating test",median RMS temperature error,100,6.52,K
-Table S8,"alternating exposure, alternating test",median RMS temperature error,100,9.03,K
-Table S3,"clip, heritable",median pooled RMS temperature error,12,8.12,K
-Table S3,"clip, fixed 0.128",median pooled RMS temperature error,12,9.04,K
-Table S3,"reflect, heritable",median pooled RMS temperature error,12,8.05,K
-Table S3,"reflect, fixed 0.064",median pooled RMS temperature error,12,9.44,K
+Table S9,"smooth exposure, smooth test",median RMS temperature error,100,6.36,K
+Table S9,"alternating exposure, smooth test",median RMS temperature error,100,3.27,K
+Table S9,"smooth exposure, alternating test",median RMS temperature error,100,6.52,K
+Table S9,"alternating exposure, alternating test",median RMS temperature error,100,9.03,K
+Table S4,"clip, heritable",median pooled RMS temperature error,12,8.12,K
+Table S4,"clip, fixed 0.128",median pooled RMS temperature error,12,9.04,K
+Table S4,"reflect, heritable",median pooled RMS temperature error,12,8.05,K
+Table S4,"reflect, fixed 0.064",median pooled RMS temperature error,12,9.44,K
 S1.11,mixed,sustained split in mutation size,24,24,populations
 S1.11,"single, RMS matched",sustained split in mutation size,24,24,populations
 S1.11,"single, 50%",sustained split in mutation size,24,0,populations
-Figure 12,dim and bright,interval ends in the target band,108,27648,readings
+Figure S12,dim and bright,interval ends in the target band,108,27648,readings
 S1.4,coupled,median RMS temperature error over four slow cycles,16,2.8,K
 S1.4,reference,median RMS temperature error over four slow cycles,16,32.5,K
 S1.4,constant,median RMS temperature error over four slow cycles,16,8.5,K

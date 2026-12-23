@@ -83,7 +83,7 @@ def validation(files=None):
     else:
         residual, i = (pd.read_csv(path, float_precision="round_trip") for path in files)
     u = residual.query("kind=='direct' and phase==0")
-    print("Table S9. Period (updates), amplitude (relative irradiance), n, peaks, "
+    print("Table S10. Period (updates), amplitude (relative irradiance), n, peaks, "
           "rapid responses, median error (K), damping (%)")
     for p,m,name in [(0,0.,"flat"),(1,.15,"weakY"),(10,.15,"weakD"),(1,.36,"year"),(10,.36,"decade")]:
         base=u[u.condition==name].set_index("seed")
@@ -188,11 +188,11 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path)
-    parser.add_argument("--table-s9", nargs=2, type=Path, metavar=("RESIDUAL", "INTACT"),
+    parser.add_argument("--table-s10", "--table-s9", nargs=2, type=Path, metavar=("RESIDUAL", "INTACT"),
                         help="Check replayed cycles and prepared step tests against the archive.")
     opt=parser.parse_args()
     result=compare()
-    data,equal,follow=validation(opt.table_s9)
+    data,equal,follow=validation(opt.table_s10)
     short,long=summary(data),summary(follow)
     period_map()
     if opt.out:
