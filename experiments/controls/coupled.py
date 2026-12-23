@@ -64,7 +64,7 @@ def transfers(a,seed,kind):
 
 def one(job):
     s,amp,kind=job
-    a,seq,rng=starting(s,"gradual",amplitude=amp)
+    a,seq,rng=starting(s,"gradual",amplitude=amp,standard_draws=True)
     r=simulate(a,seq,rng,s,update=rule(kind))
     t=transfers(a,s,kind)
     for k in ("two","rapid","measured","initial"):

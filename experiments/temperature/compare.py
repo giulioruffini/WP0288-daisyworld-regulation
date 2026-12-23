@@ -37,7 +37,8 @@ def thermal(a, level, rng, mutate):
 
 def trial(job):
     series, seed, amplitude, kind = job
-    a, levels, rng = starting(seed, "gradual", amplitude=amplitude, noisy=series != "sine")
+    a, levels, rng = starting(seed, "gradual", amplitude=amplitude,
+                              noisy=series != "sine", standard_draws=True)
     update = thermal if kind == "thermal" else rule(kind)
     begin = STEPS - LAST
     temps = np.empty(STEPS)

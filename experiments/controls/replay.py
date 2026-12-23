@@ -30,7 +30,7 @@ def digest(a):
 
 
 def starting(seed, history, *, amplitude=sw.AMP, noisy=True, period=sw.PERIOD,
-             n=sw.N, length=STEPS):
+             n=sw.N, length=STEPS, standard_draws=False):
     """Preserve the exact random stream, even for discarded draws."""
     rng = np.random.default_rng(seed)
     rng.normal(sw.OPT,.02,sw.N)
@@ -40,7 +40,10 @@ def starting(seed, history, *, amplitude=sw.AMP, noisy=True, period=sw.PERIOD,
     strength = amplitude if history=="full" else amplitude*np.clip((t-delay)/(840-delay),0,1)
     wave = inputs.sine() if period == 30 and length == inputs.STEPS else np.sin(2*np.pi*t/period)
     levels = (sw.L0+strength*wave)*(1+noisy*err)
-    if 12001 <= seed < 12101 and length == inputs.STEPS and n == inputs.N and sw.D == inputs.D:
+    # Some auxiliary rules reuse seeds 7 through 106 with a different
+    # number of draws. Only opt in for the original replacement schedule.
+    paired = 12001 <= seed < 12101 or (standard_draws and seed in SEEDS)
+    if paired and length == inputs.STEPS and n == inputs.N and sw.D == inputs.D:
         rng = inputs.Mutations(rng, seed)
     return np.full(n,sw.OPT),levels,rng
 
@@ -94,7 +97,7 @@ def simulate(a,levels,rng,seed,*,tail=LAST,update=sw.update,checkpoints=(),
 def main_history(seed):
     rows=[]
     for history in ("gradual","late","full"):
-        a,levels,rng=starting(seed,history)
+        a,levels,rng=starting(seed,history,standard_draws=True)
         r=simulate(a,levels,rng,seed,checkpoints=(420,840,870,1110))
         rows.append(dict(seed=seed,history=history,arm="exposure",**r))
         if not r["strict"] or history=="full":
@@ -118,7 +121,7 @@ def fast_history(seed):
         for history in ("gradual","full"):
             for p in (5,10,30):
                 if amp==.28 and history=="gradual":continue
-                a,l,rng=starting(seed,history,amplitude=amp,noisy=False,period=p)
+                a,l,rng=starting(seed,history,amplitude=amp,noisy=False,period=p,standard_draws=True)
                 r=simulate(a,l,rng,seed,period=p,checkpoints=(60,720))
                 rows.append(dict(seed=seed,history=history,amplitude=amp,period=p,**r))
     return rows

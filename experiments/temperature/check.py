@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from optimum import final_shades
+
 HERE = Path(__file__).resolve().parent
 OLD = HERE.parent / "controls" / "data"
 
@@ -87,6 +89,9 @@ def verify(data):
     assert controls.signal.value_counts().to_dict() == {"constant": 300, "shared": 300}
     assert controls.split.eq(0).all() and optimum.strict.eq(1).all()
     assert optimum.groupby("seed").sha256.nunique().eq(1).all()
+    # This stream includes a tail draw that rounds differently on macOS and Linux.
+    # Check all three amplitudes in the short run. The full run checks every seed.
+    assert set(optimum.loc[optimum.seed == 63, "sha256"]) == {final_shades(63)}
     table = pd.concat([original, controls], ignore_index=True)
     assert not table.duplicated(shared).any()
     assert table.groupby(["amplitude", "seed"]).size().eq(6).all()

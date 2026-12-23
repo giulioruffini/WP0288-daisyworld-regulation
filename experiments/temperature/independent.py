@@ -4,7 +4,12 @@ from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
 from pathlib import Path
+import sys
 import numpy as np
+
+# Share only the external random draws and light wave, keeping the model below independent.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "daisyworld"))
+from exposure_inputs import Mutations, sine
 
 
 def hash_vector(values):
@@ -41,9 +46,10 @@ def replay(row):
     rng = np.random.default_rng(int(row["seed"]))
     rng.normal(a0, .02, 8000)
     rng.normal(size=1380)
+    rng = Mutations(rng, int(row['seed']))
     a = np.full(8000, a0)
     t = np.arange(1380)
-    L = 1.26 + .36 * np.minimum(1., t / 840) * np.sin(2 * np.pi * t / 30)
+    L = 1.26 + .36 * np.minimum(1., t / 840) * sine()
     assert hash_vector(L) == row["light_sha256"]
     live = row["signal"] == "thermal"
     assert live or row["signal"] == "separate"

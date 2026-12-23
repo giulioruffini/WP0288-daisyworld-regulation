@@ -2,9 +2,12 @@
 import csv
 import hashlib
 from pathlib import Path
+import sys
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "daisyworld"))
+from exposure_inputs import Mutations
 
 DATA = Path(__file__).resolve().parents[1] / "controls" / "data" / "coupled.csv"
 
@@ -23,6 +26,9 @@ def final_shades(seed):
     # No value from either set of draws enters the calculation.
     rng.normal(founding_gray, .02, n)
     rng.normal(size=steps)
+    # Use the same precision for rare mutation draws as in the paired
+    # exposures. No irradiance or population records enter this control.
+    rng = Mutations(rng, seed)
     for _ in range(steps):
         # Keep the original order of floating-point operations for exact replay.
         local = optimum + q * (a.mean() - a)
