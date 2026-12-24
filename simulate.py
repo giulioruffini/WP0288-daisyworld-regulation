@@ -15,7 +15,10 @@ def additional(run, exp, folder, n, requested):
     workers = ["--workers", n]
     selected = set(requested)
     if "all" in selected:
-        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "tasks", "competition", "plateaus", "disconnection"}
+        selected = {"modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "tasks", "competition", "plateaus", "disconnection", "healthy_life"}
+
+    if "healthy_life" in selected:
+        run(exp / "healthy_life", "check.py", "--replay", *workers)
 
     if "disconnection" in selected:
         study = exp / "disconnection"

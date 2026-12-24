@@ -1,6 +1,6 @@
 # The figures and the polarization index
 
-The [article script](article_figures.py) renders six PDFs for Figures 1–5. Figure 5 uses one file for panels A and B and another for C and D. The [supplement script](supplement_figures.py) draws [Figures S1–S10](supplement_early.py), [Figures S11–S20 and the panels of Table S20](supplement_late.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments.
+The [article script](article_figures.py) renders six PDFs for Figures 1–5. Figure 5 uses one file for panels A and B and another for C and D. The [supplement script](supplement_figures.py) draws [Figures S1–S10](supplement_early.py), [Figures S11–S20 and the panels of Table S20](supplement_late.py). The [print directory](../../figures/) contains these 27 PDFs and the two drawn by the [study of healthy life](../healthy_life/), Figures 6 and S21. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments.
 
 ## Balance and separation of the two groups
 

@@ -1,6 +1,6 @@
 # Reproducing the Daisyworld experiments
 
-This guide follows the five figures, four tables and Algorithm 1 of WP0288 Draft 20 and the twenty figures and twenty tables of its supplement. All observations are simulated. [The setup instructions](README.md#reproduce-the-results) apply to every command below. The [claim guide](README_AI.md) gives worked checks and the conditions under which the comparisons hold.
+This guide follows the six figures, four tables and Algorithm 1 of WP0288 Draft 23 and the 21 figures and 21 tables of its supplement. All observations are simulated. [The setup instructions](README.md#reproduce-the-results) apply to every command below. The [claim guide](README_AI.md) gives worked checks and the conditions under which the comparisons hold.
 
 ## Article
 
@@ -18,6 +18,7 @@ This guide follows the five figures, four tables and Algorithm 1 of WP0288 Draft
 | Table 4B | Failure after restoring competition or communication in a separate set of populations | [Definitions](experiments/persistence/), [29%](experiments/persistence/data/failure_0.36.csv.gz), [50%](experiments/persistence/data/failure_0.63.csv.gz), [replay](experiments/persistence/failure_modes.py) |
 | [Figure 5A,B](figures/paired.pdf), Section 3.5 | Response to unfamiliar changes in light and to unchanged light in 83 pairs | [Pairs](experiments/paired/data/seeds.csv), [trials](experiments/paired/data/trials.csv.gz), [verification](experiments/paired/verify.py) |
 | [Figure 5C,D](figures/course.pdf), Section 3.5 | Repeated tests at 63 dates in the 78 gradual histories that completed replay | [Measurements](experiments/learning/data/course.csv.gz), [analysis](experiments/learning/check.py), [independent checks](experiments/studies/learning_curve/) |
+| Sections 2.6 and 3.6, [Figure 6](figures/machine.pdf) | Health, death and bare ground in the demographic extension, the persistence score and what survives as daisies are replaced | [Rules and files](experiments/healthy_life/), [planets](experiments/healthy_life/data/planets.csv), [main model under the same light](experiments/healthy_life/data/readouts.csv), [checks](experiments/healthy_life/check.py) |
 
 In Table 3, select `arm=coupled` and use `start=direct` for identical founders or `start=grown` for one group raised in steady light. Take the median of `first_half` for each sign in the 16 populations in each condition. Divide by ten to express updates in mean lifetimes. In the common test of Sections 2.4 and S4.14, mutation is suspended. The error there combines the two signs at a specified date.
 
@@ -48,6 +49,7 @@ The [figure guide](experiments/figures/) gives the individual plotting commands 
 | S6.3–S6.6, [Figure S17](figures/regions.pdf), [Figure S18](figures/organization.pdf), Tables S18–S19 | Placement of the same shades, forecasting and the response to a local signal | [Regional register](experiments/regulation/regional_starts.csv), [paired measurements](experiments/regions/organization.csv), [steps](experiments/regulation/data/regional_steps.csv), [forecasts](experiments/regions/score.py), [recruitment](experiments/regions/implicit.py) |
 | S7.1–S7.3, [Figure S19](figures/step_distribution.pdf) | Permanent steps, recorded climates and repeated cycles | [Protocol](experiments/plateaus/), [population distributions](experiments/plateaus/data/densities.npz), [continuations](experiments/plateaus/cycles.py) |
 | S7.4, Table S20, [Figure S20](figures/response_cycle.pdf) | Six rules for assigning parents and the timing of the response | [Rules](experiments/disconnection/), [table](experiments/disconnection/data/table.csv), [distributions in the table](figures/disconnection.pdf), [cycle averages](experiments/disconnection/data/windows.csv), [final censuses](experiments/disconnection/final_census.pdf) |
+| S8, Table S21, [Figure S21](figures/healthy_life.pdf) | Persistence score, its proxies in the main model, endurance, slow cycles, health at birth and supply of seeds | [Simulation](experiments/healthy_life/simulate.py), [second program](experiments/healthy_life/independent.py), [terms along the main histories](experiments/healthy_life/histories.py), [records](experiments/healthy_life/data/) |
 
 Section S5.4 separates what the final population records about the incoming light from what the outgoing light reveals beyond it. Adding the reflected and emitted fluxes recovers the incident flux, even on a barren planet. The experiments in S5.7 measure the code length of the temperature record alone.
 
@@ -92,6 +94,7 @@ Run the following from the repository root. Choose a new output directory each t
 | `python3 reproduce.py --simulate competition --out output-c` | Regenerate the slow feedback controls, reordered cycles, regional interventions, two-level tests and independent western replay |
 | `python3 reproduce.py --simulate plateaus --out output-duration` | Repeat the steps, the recorded-climate comparison and long continuations, check the population distributions and solve the deterministic balance. |
 | `python3 reproduce.py --simulate disconnection --out output-sites` | Repeat the six parent rules in Table S20, including the neutral histories to 44,400 lifetimes, and check the table, distributions and response delays. |
+| `python3 reproduce.py --simulate healthy_life --out output-h` | Repeat every planet of the demographic extension in Table S21, Figure S21 and S8, the second program and the terms along the main histories. |
 | `python3 reproduce.py --simulate all --out output-s` | Run all batches listed under `--simulate`. The phase survey and `--full` are separate options. |
 
 [simulate.py](simulate.py) lists the individual commands and their input dependencies. An additional batch can start from an archived state that was generated in an earlier experiment. The main replay checks the original outputs against those states. [SHA256SUMS](results/SHA256SUMS) covers simulated records, inputs, numerical summaries and the print figures. Some scripts exercise optional controls beyond the printed comparisons.

@@ -1,6 +1,6 @@
 # The evolution of regulation in Daisyworld
 
-**WP0288 · Draft 20 · Giulio Ruffini and Francesca Castaldo**
+**WP0288 · Draft 23 · Giulio Ruffini and Francesca Castaldo**
 
 Barcelona Computational Foundation
 
@@ -11,6 +11,8 @@ All daisies on the simulated planet start out the same shade of gray. Each repro
 Under some cycles of sunlight, dark and light groups evolve together. The planet can then warm or cool by changing their relative abundance. [Figure 2](figures/polarization.pdf) follows the distribution of shades. [Figure 3](figures/phase.pdf) shows how the outcome depends on the period and amplitude of the cycle.
 
 The distinction between two groups and reliable regulation is visible in [Figure 4](figures/restoration.pdf). We let selection act with or without information about the temperature the daisies collectively produced. Dark and light groups evolved in both treatments. After communication returned, 47% of the tests stopped before the first replacement because no daisy could reproduce. With communication throughout evolution, reproduction continued in every test. Each population raised without communication succeeded at some starting phases and failed at others. The [restoration records](experiments/regulation/) include every starting phase and every interruption.
+
+In these experiments the planet stays covered. A [further set of simulations](experiments/healthy_life/) lets heat and cold kill daisies and leaves ground bare. Regulation then sustained more healthy life if the daisies could outlive the part of the cycle in which they could not grow.
 
 ## Reproduce the results
 

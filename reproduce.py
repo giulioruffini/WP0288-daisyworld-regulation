@@ -53,6 +53,7 @@ def table_checks(folder):
     run(EXP / "local_cooling", "pairing.py", folder / "pairing")
     for filename in ["steps.csv", "sites.csv"]:
         tables.check(EXP / "local_cooling" / "data" / filename, folder / "pairing" / filename)
+    run(EXP / "healthy_life", "check.py")
     run(EXP / "alignment", "alignment.py", folder / "alignment.csv")
     run(EXP / "alignment", "check.py", folder / "alignment.csv")
     tables.check(EXP / "alignment" / "data" / "alignment.csv", folder / "alignment.csv")
@@ -75,7 +76,7 @@ def main():
     parser.add_argument("--independent", action="store_true", help="Run the independent implementations of the timing and level tests.")
     parser.add_argument("--map", choices=["sample", "all"], help="Replay six or all 990 settings in the period survey.")
     parser.add_argument("--redraw-artwork", action="store_true", help="Rebuild the two diagrams with the TeX fonts and librsvg.")
-    parser.add_argument("--simulate", nargs="+", choices=["profiles", "modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "tasks", "competition", "plateaus", "disconnection", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
+    parser.add_argument("--simulate", nargs="+", choices=["profiles", "modifiers", "learning", "extensions", "feedback", "levels", "controls", "training", "tasks", "competition", "plateaus", "disconnection", "healthy_life", "all"], help="Repeat additional simulations. See EXPERIMENTS.md for run times and scope.")
     args = parser.parse_args()
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         parser.error("Enable Python assertions by unsetting PYTHONOPTIMIZE and running without -O.")

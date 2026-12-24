@@ -1,0 +1,26 @@
+block,condition,"1 lifetimes, 29%","2 lifetimes, 29%","2 lifetimes, 40%","2 lifetimes, 50%","3 lifetimes, 29%","3 lifetimes, 40%","3 lifetimes, 50%"
+A. Persistence score at full amplitude,Both interactions,0.11,0.83,0.68,0.52,0.88,0.85,0.61
+A. Persistence score at full amplitude,Births follow a gray planet,0.39,0.70,0.42,0.36,0.77,0.63,0.47
+A. Persistence score at full amplitude,No competition,0.52,0.67,0.50,0.33,0.73,0.57,0.50
+A. Persistence score at full amplitude,Climate ignores the daisies,0.43,0.78,0.52,0.40,0.84,0.67,0.51
+A. Persistence score at full amplitude,One fixed shade,0.42,0.63,0.48,0.23,0.70,0.55,0.49
+B. Persistence score over all 360 lifetimes,Both interactions,0.27,0.84,0.71,0.57,0.89,0.85,0.65
+B. Persistence score over all 360 lifetimes,Births follow a gray planet,0.49,0.74,0.51,0.44,0.81,0.68,0.54
+B. Persistence score over all 360 lifetimes,No competition,0.59,0.72,0.57,0.43,0.77,0.63,0.56
+B. Persistence score over all 360 lifetimes,Climate ignores the daisies,0.53,0.80,0.58,0.47,0.86,0.71,0.57
+B. Persistence score over all 360 lifetimes,One fixed shade,0.52,0.69,0.55,0.34,0.75,0.62,0.55
+"C. Planets with living daisies at the end, of 30",Both interactions,6,30,28,30,30,30,30
+"C. Planets with living daisies at the end, of 30",Births follow a gray planet,29,30,30,30,30,30,30
+"C. Planets with living daisies at the end, of 30",No competition,30,30,30,30,30,30,30
+"C. Planets with living daisies at the end, of 30",Climate ignores the daisies,29,30,30,30,30,30,30
+"C. Planets with living daisies at the end, of 30",One fixed shade,16,30,30,27,30,30,30
+D. Mean health read from the main model,Both interactions,0.73,0.84,0.83,0.81,0.89,0.88,0.86
+D. Mean health read from the main model,Births follow a gray planet,0.50,0.68,0.59,0.45,0.77,0.70,0.57
+D. Mean health read from the main model,No competition,0.60,0.76,0.59,0.45,0.83,0.69,0.56
+D. Mean health read from the main model,Climate ignores the daisies,0.65,0.79,0.63,0.48,0.85,0.73,0.60
+D. Mean health read from the main model,One fixed shade,0.46,0.64,0.44,0.35,0.74,0.56,0.46
+E. RMS temperature error of the main model (K),Both interactions,,11.2,11.9,13.4,,,
+E. RMS temperature error of the main model (K),Births follow a gray planet,,34.9,31.5,30.0,,,
+E. RMS temperature error of the main model (K),No competition,,15.6,21.8,27.8,,,
+E. RMS temperature error of the main model (K),Climate ignores the daisies,,15.6,21.8,27.8,,,
+E. RMS temperature error of the main model (K),One fixed shade,,15.6,21.8,27.8,,,

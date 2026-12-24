@@ -1,10 +1,10 @@
 # Checking the evidence for regulation in Daisyworld
 
-**WP0288 · Draft 20 · The evolution of regulation in Daisyworld**
+**WP0288 · Draft 23 · The evolution of regulation in Daisyworld**
 
 Giulio Ruffini and Francesca Castaldo
 
-The paper asks how selection among daisies can produce a population that regulates planetary temperature. This guide follows the five-figure article and supplement linked to this revision. Cite the paper, the figure or table, the files you read and the output of `git rev-parse HEAD`. Separate a calculation on saved records from a simulation you repeated. The [experiment index](EXPERIMENTS.md) gives the source of each figure and table.
+The paper asks how selection among daisies can produce a population that regulates planetary temperature. This guide follows the six-figure article and supplement linked to this revision. Cite the paper, the figure or table, the files you read and the output of `git rev-parse HEAD`. Separate a calculation on saved records from a simulation you repeated. The [experiment index](EXPERIMENTS.md) gives the source of each figure and table.
 
 A useful question for a reader or an assistant is
 

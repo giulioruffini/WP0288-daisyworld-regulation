@@ -78,5 +78,6 @@ def redraw(run, base):
     figures = base / "figures"
     for script in ("article_figures.py", "supplement_figures.py"):
         run(ART, script, "--out", figures)
-    check_graphics(ROOT / "figures", figures, 27, "article and supplement")
+    run(EXP / "healthy_life", "figures.py", "--out", figures)
+    check_graphics(ROOT / "figures", figures, 29, "article and supplement")
     check_graphics(ART / "diagnostics", base / "diagnostics", 8, "diagnostic")
