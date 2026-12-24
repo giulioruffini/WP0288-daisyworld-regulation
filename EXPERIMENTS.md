@@ -49,7 +49,7 @@ The [figure guide](experiments/figures/) gives the individual plotting commands 
 | S7.1–S7.3, [Figure S19](figures/step_distribution.pdf) | Permanent steps, recorded climates and repeated cycles | [Protocol](experiments/plateaus/), [population distributions](experiments/plateaus/data/densities.npz), [continuations](experiments/plateaus/cycles.py) |
 | S7.4, Table S20, [Figure S20](figures/response_cycle.pdf) | Six rules for assigning parents and the timing of the response | [Rules](experiments/disconnection/), [table](experiments/disconnection/data/table.csv), [distributions in the table](figures/disconnection.pdf), [cycle averages](experiments/disconnection/data/windows.csv), [final censuses](experiments/disconnection/final_census.pdf) |
 
-Section S5.4 derives an energy balance from the model. At each update the reflected and emitted fluxes sum to the incoming sunlight. Together they recover the incident light even on a barren planet. The experiments in S5.7 measure the code length of the temperature record alone.
+Section S5.4 separates what the final population records about the incoming light from what the outgoing light reveals beyond it. Adding the reflected and emitted fluxes recovers the incident flux, even on a barren planet. The experiments in S5.7 measure the code length of the temperature record alone.
 
 ## The organization of the response
 
