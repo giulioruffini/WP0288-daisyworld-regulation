@@ -1,6 +1,6 @@
 # The figures and the polarization index
 
-The [article script](article_figures.py) renders six PDFs for Figures 1–5. The separate files for panels A,B and C,D of Figure 5 share one caption. The [supplement script](feedback_figures.py) renders Figures S3 and S16. The other supplementary plots are drawn by [the original analysis scripts](../../src/daisyworld/reproduce.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments. Their filenames do not assign them to a figure in the article.
+The [article script](article_figures.py) renders six PDFs for Figures 1–5. Figure 5 uses one file for panels A and B and another for C and D. The [supplement script](supplement_figures.py) draws [Figures S1–S10](supplement_early.py), [Figures S11–S20 and the panels of Table S20](supplement_late.py). The [print directory](../../figures/) contains all 27 PDFs. The [diagnostics](diagnostics/) retain separate illustrations and plots of the component experiments.
 
 ## Balance and separation of the two groups
 
@@ -21,9 +21,11 @@ We set Π to zero when one side is empty. The index reaches one for equal number
 ```sh
 python3 experiments/figures/polarization.py --workers 4
 python3 experiments/figures/article_figures.py --out output-figures
-python3 experiments/figures/feedback_figures.py --out output-figures
+python3 experiments/figures/supplement_figures.py --out output-figures
 ```
 
 The first command reconstructs individual shades and verifies 213 census histograms, 92 cycle histograms and both polarization tables. The drawing commands use saved data. They read the [survey counts](../../src/daisyworld/data/phase/seasonal_map.npz), [founder samples](../../src/daisyworld/inputs/figure_samples.npz), [shade counts for Figure 5](data/shades_seed7.csv) and [paired observations](../paired/data/seeds.csv) from this checkout. Figure 3F interpolates the measured outcome frequencies in log period and amplitude. The [explorer](../../figures/WP0288_irradiance.html) gives the measured values at the original grid points.
 
-Use `python3 reproduce.py --out output` for all the figures. It writes the paper's graphics to `output/replay/figures/` and the auxiliary plots to `output/replay/diagnostics/`. The print files use the fonts available on the original machine. A different font or PDF renderer can change the bytes and glyph placement.
+Use `--only` followed by the PDF names without extensions to redraw selected plots. For example, `python3 experiments/figures/supplement_figures.py --only mutation_shade levels returns --out output-figures` draws Figures S5, S14 and S15. The gray scales in S5 saturate at 25% in panels A and B and 2% in C and D. In S14 the gray scale is linear in the square root of the percentage in a bin. Integer histogram counts are promoted before multiplication by 100.
+
+Use `python3 reproduce.py --out output` for all the figures. The replay runs the individual studies’ checks in a temporary directory so their plots cannot replace the print files. It writes the paper's graphics to `output/replay/figures/` and the auxiliary plots to `output/replay/diagnostics/`. The print files use the fonts available on the original machine. A different font or PDF renderer can change the bytes and glyph placement.

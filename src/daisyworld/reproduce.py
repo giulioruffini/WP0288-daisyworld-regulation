@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 from tables import compare
 
 HERE = Path(__file__).resolve().parent
@@ -78,60 +79,64 @@ def main():
     run(project/"experiments/modifier/summary.py")
     studies=project/"experiments/controls"
     run(studies/"samples.py","--check",HERE/"inputs/figure_samples.npz")
-    run("figures.py","--data",primary,"--stats",base/"gray_results","--out",base/"figures")
-    run(studies/"draw.py","profiles","feedback","--out",base/"figures")
-    run(project/"experiments/levels/draw.py","--out",base/"figures")
-    temperature=project/"experiments/temperature"
-    run(temperature/"check.py")
-    if not args.analysis_only:
-        run(temperature/"optimum.py")
-    run(temperature/"draw.py","--out",base/"figures")
-    recovery=project/"experiments/recovery"
-    run(recovery/"check.py")
-    run(recovery/"draw.py","--out",base/"figures")
-    regions=project/"experiments/regions"
-    regional_data=regions/"data"
-    if not args.analysis_only:
-        regional_data=base/"regions"
-        run(regions/"run.py",regional_data,*workers)
-        run(regions/"score.py",regional_data,"--out",regional_data/"scores.csv")
-        for path in sorted((regions/"data").glob("*.csv")):
-            compare(path,regional_data/path.name)
-    run(regions/"check.py",regional_data)
-    organization=regions/"organization.csv" if args.analysis_only else base/"organization.csv"
-    run(regions/"organization.py", *([] if args.analysis_only else ["--replay",organization,*workers]))
-    run(regions/"draw.py","--data",regional_data,"--organization",organization,"--out",base/"figures")
-    training=project/"experiments/training"
-    run(training/"pilot.py")
-    run(training/"analysis.py")
-    run(training/"entropies.py")
-    run(training/"continuity.py")
-    run(training/"draw.py","--out",base/"figures")
-    run(training/"draw_tasks.py","--out",base/"figures")
-    mutation=project/"experiments/modifier"
-    run(mutation/"draw_split.py","--out",base/"figures")
-    run(project/"experiments/plateaus/draw.py","--out",base/"figures")
-    disconnection=project/"experiments/disconnection"
-    run(disconnection/"check.py")
-    run(disconnection/"draw.py","--out",base/"figures")
-    run(disconnection/"response_cycle.py","--out",base/"figures")
-    # Keep diagnostic plots separate from the article, even where basenames coincide.
-    reference = project / "experiments/figures/diagnostics"
-    diagnostics = base / "diagnostics"
-    diagnostics.mkdir()
-    artwork = {
-        "rules.pdf": HERE.parent/"tools/print_rules.py",
-        "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",
-    }
-    for p in sorted(reference.glob("*.pdf")):
-        dest = diagnostics / p.name
-        if p.name not in artwork:
-            (base / "figures" / p.name).rename(dest)
-        elif args.redraw_artwork:
-            subprocess.run([sys.executable, artwork[p.name], dest], check=True, cwd=project)
-        else:
-            print(f"Using archived {p.name}. Use --redraw-artwork to rebuild both diagrams.")
-            shutil.copyfile(p, dest)
+    # The independent study scripts check the numbers they plot. Some of
+    # their files share names with print figures but have different panels.
+    with tempfile.TemporaryDirectory(dir=base) as temp:
+        scratch = Path(temp)
+        run("figures.py","--data",primary,"--stats",base/"gray_results","--out",scratch)
+        run(studies/"draw.py","profiles","feedback","--out",scratch)
+        run(project/"experiments/levels/draw.py","--out",scratch)
+        temperature=project/"experiments/temperature"
+        run(temperature/"check.py")
+        if not args.analysis_only:
+            run(temperature/"optimum.py")
+        run(temperature/"draw.py","--out",scratch)
+        recovery=project/"experiments/recovery"
+        run(recovery/"check.py")
+        run(recovery/"draw.py","--out",scratch)
+        regions=project/"experiments/regions"
+        regional_data=regions/"data"
+        if not args.analysis_only:
+            regional_data=base/"regions"
+            run(regions/"run.py",regional_data,*workers)
+            run(regions/"score.py",regional_data,"--out",regional_data/"scores.csv")
+            for path in sorted((regions/"data").glob("*.csv")):
+                compare(path,regional_data/path.name)
+        run(regions/"check.py",regional_data)
+        organization=regions/"organization.csv" if args.analysis_only else base/"organization.csv"
+        run(regions/"organization.py", *([] if args.analysis_only else ["--replay",organization,*workers]))
+        run(regions/"draw.py","--data",regional_data,"--organization",organization,"--out",scratch)
+        training=project/"experiments/training"
+        run(training/"pilot.py")
+        run(training/"analysis.py")
+        run(training/"entropies.py")
+        run(training/"continuity.py")
+        run(training/"draw.py","--out",scratch)
+        run(training/"draw_tasks.py","--out",scratch)
+        mutation=project/"experiments/modifier"
+        run(mutation/"draw_split.py","--out",scratch)
+        run(project/"experiments/plateaus/draw.py","--out",scratch)
+        disconnection=project/"experiments/disconnection"
+        run(disconnection/"check.py")
+        run(disconnection/"draw.py","--out",scratch)
+        run(disconnection/"response_cycle.py","--out",scratch)
+        # Keep diagnostic plots separate from the article, even where basenames coincide.
+        reference = project / "experiments/figures/diagnostics"
+        diagnostics = base / "diagnostics"
+        diagnostics.mkdir()
+        artwork = {
+            "rules.pdf": HERE.parent/"tools/print_rules.py",
+            "gaia.pdf": project/"experiments/studies/gaia_agent/build.py",
+        }
+        for p in sorted(reference.glob("*.pdf")):
+            dest = diagnostics / p.name
+            if p.name not in artwork:
+                shutil.copyfile(scratch / p.name, dest)
+            elif args.redraw_artwork:
+                subprocess.run([sys.executable, artwork[p.name], dest], check=True, cwd=project)
+            else:
+                print(f"Using archived {p.name}. Use --redraw-artwork to rebuild both diagrams.")
+                shutil.copyfile(p, dest)
     print("Finished verification.")
 
 

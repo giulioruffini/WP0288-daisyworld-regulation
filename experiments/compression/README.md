@@ -77,7 +77,7 @@ compressed length is an empirical proxy for the change in complexity.
 A decoder and one lossless record give an upper bound on the complexity
 of that record, up to a fixed description cost. Subtracting two such
 bounds gives no bound on the difference. The Good Algorithmic Regulator
-Theorem in Section 4.2 concerns shortest descriptions and requires
+Theorem in Section 4.3 concerns shortest descriptions and requires
 additional assumptions to infer prior information in the regulator.
 
 ## Matched trials after evolution
@@ -135,7 +135,7 @@ more bits. The widths are 0.5, 1, 2 and 5 K.
   two record means separately. Compute the difference before rounding.
   The two codes provide separate comparisons. Neither the finite LZ78
   length per reading nor the difference between code lengths estimates
-  the mutual algorithmic information in Section 4.2.
+  the mutual algorithmic information in Section 4.3.
 
 The replay compares all 200 histories at 29% amplitude against
 [the temperature histories](../temperature/data/histories.csv), checking the light sequence,

@@ -47,7 +47,7 @@ In each trajectory [the timing calculation](timing.py) fits a sine and a cosine 
 
 These are medians over the 16 histories for the last 1,000 lifetimes. The ranking of A and B reverses when the cycle shortens. In each pair the smaller error accompanies a larger response with a shorter delay. The same relation holds over lifetimes 400 to 1,200 and 2,400 to 3,400. The [checks](check.py) compare the temperature errors in these intervals with the earlier observations, verify the phase convention using known signals and test the change in parental weights at fixed light.
 
-[Figure S20](../../figures/response_cycle.pdf) shows the whole cycle. Each row of [the phase averages](data/cycle_phase.csv) records the mean albedo, signed temperature deviation in kelvin and squared deviation in kelvin squared at one phase of one history, over the final 1,000 lifetimes. `phase` counts completed updates since the light crossed its mean on the way up. The [plotting script](response_cycle.py) reconstructs the amplitude, delay and root mean square error for every history and compares them with the values obtained from the full time series. The delay of the fitted sine can differ from the time of peak reflectivity because the observed response contains higher harmonics.
+[Figure S20](../../figures/response_cycle.pdf) shows the whole cycle. Each row of [the phase averages](data/cycle_phase.csv) records the mean albedo, signed temperature deviation in kelvin and squared deviation in kelvin squared at one phase of one history, over the final 1,000 lifetimes. `phase` counts completed updates since the light crossed its mean on the way up. The [timing check](response_cycle.py) reconstructs the amplitude, delay and root mean square error for every history and compares them with the values obtained from the full time series. The delay of the fitted sine can differ from the time of peak reflectivity because the observed response contains higher harmonics.
 
 ## Reproduction
 
@@ -55,10 +55,10 @@ Run these commands from the repository root with the [recorded environment](../.
 
 ```sh
 python3 experiments/disconnection/check.py
-python3 experiments/disconnection/draw.py --out plots
+python3 experiments/disconnection/response_cycle.py
 python3 experiments/disconnection/draw.py --last --out plots
-python3 experiments/disconnection/response_cycle.py --out plots
+python3 experiments/figures/supplement_figures.py --only disconnection response_cycle --out plots
 python3 reproduce.py --simulate disconnection --workers 4 --out output-sites
 ```
 
-The first command verifies the table, bounds, histograms and agreement with all 640 [earlier cycle measurements](data/repeated.csv). The next three draw the plots from the archive. The last command requires a new output directory. It repeats the simulations from seeds, saves all population paths in `output-sites/disconnection/paths` and compares all ten regenerated tables with their reference files. The full trajectories include the planetary mean at every update and counts and shade spread at every lifetime. The final row of each path is the state after the last replacement opportunity.
+The first command verifies the table, bounds, histograms and agreement with all 640 [earlier cycle measurements](data/repeated.csv). The timing check uses the phase averages. The drawing commands reproduce the final census, the panels in Table S20 and Figure S20. The last command requires a new output directory. It repeats the simulations from seeds, saves all population paths in `output-sites/disconnection/paths` and compares all ten regenerated tables with their reference files. The full trajectories include the planetary mean at every update and counts and shade spread at every lifetime. The final row of each path is the state after the last replacement opportunity.

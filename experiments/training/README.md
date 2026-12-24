@@ -70,8 +70,7 @@ Use the [repository environment](../../README.md#reproduce-the-results). The fir
 python3 experiments/training/analysis.py
 python3 experiments/training/entropies.py
 python3 experiments/training/continuity.py
-python3 experiments/training/draw.py --out output-figure
 python3 experiments/training/check_tasks.py
-python3 experiments/training/draw_tasks.py --out output-figure
+python3 experiments/figures/supplement_figures.py --only training tasks --out output-figure
 python3 reproduce.py --simulate training tasks --workers 4 --out output-training
 ```

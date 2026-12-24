@@ -44,7 +44,7 @@ mpl.rcParams.update({
     "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.pad": 2.5, "ytick.major.pad": 2.5,
     "axes.spines.right": False, "axes.spines.top": False, "axes.axisbelow": True,
     "lines.linewidth": LW, "lines.solid_capstyle": "butt", "pdf.fonttype": 42, "savefig.facecolor": "white",
-    "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic", "mathtext.bf": "Arial:bold"})
+    "mathtext.fontset": "custom", "mathtext.rm": font, "mathtext.it": font + ":italic", "mathtext.bf": font + ":bold"})
 mpl._mathtext.FontConstantsBase.sup1 = .45      # superscript height; the default sits too high in Arial
 DENSITY = LinearSegmentedColormap.from_list("density", ["#FFFFFF", "#CBD0D5", "#8A9299", "#454C53", "#0B0D0F"])
 DENSITY.set_over("#0B0D0F")
