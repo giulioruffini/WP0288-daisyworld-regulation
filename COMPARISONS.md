@@ -122,7 +122,7 @@ median for `steady`. The ratio is 44.91. This derivative describes a small
 change at the optimum. Use the paired observations above for the larger
 changes, where some daisies lose all reproductive weight.
 
-S5.7 asks whether the last reading tells us how quickly the planet can
+S5.8 asks whether the last reading tells us how quickly the planet can
 correct another change. In [the tests on copies](experiments/competition/data/probes.csv)
 compare `two` and `nine` with half of `onset` for each history. At interval
 256 the counts are 0 and 106 out of 108. For the [endpoint records](experiments/competition/endpoints.py),

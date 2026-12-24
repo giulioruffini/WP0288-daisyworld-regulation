@@ -25,7 +25,7 @@ The [paired observations](data/rates.csv) report `period` in updates, `rms` for 
 
 [Exposure](exposure.py) permutes a 301-sample sinusoid within a block. Each of 16 seeds has one, five or ten cycles per block at the three rates. All treatments reach 40% of mean irradiance in ten blocks. [Errors and subsequent reproduction](data/exposure.csv) refer to the end of block 30 and an extra block on copies. A blank temperature error indicates that reproduction stopped. [Traces](data/traces.npz) hold one example for each rate. [Group counts](counts.py) in [the table](data/counts.csv) use the S2.5 rule at each reading in blocks 29–30 and 59–60. Use 40 bins for the reported counts. Other resolutions show how classification depends on the bins. Each `end` is the number of completed updates.
 
-## S5.7. Speed of response and recovery of the sequence
+## S5.8. Speed of response and recovery of the sequence
 
 [The two-level replay](endpoints.py) checks every archived temperature and albedo, then starts again from the same prepared populations with fresh draws for both light and replacement. [The arrays](data/endpoints.npz) have one key per population. Their axes index series (original, fresh), 256 intervals, and three readings (bright indicator, albedo, temperature in kelvin). Each endpoint is reading ten, after nine updates.
 

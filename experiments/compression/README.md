@@ -1,7 +1,7 @@
 # Temperature records under periodic and irregular sunlight
 
 In Section 3.1 the living surface kept temperature closer to the growth
-optimum than fixed gray. In Section S5.6 we ask when those smaller swings
+optimum than fixed gray. In Section S5.7 we ask when those smaller swings
 also shorten a description of the temperature record. Each comparison
 uses identical sunlight for the two surfaces and the 540 readings before
 replacement in the final 18 cycles. We reset the encoder for each record.
@@ -35,7 +35,7 @@ The last two rows reuse the completed histories of the main experiment
 at amplitude 0.63. These means describe survivors. The differences between
 the second and third rows do not isolate amplitude, since the seeds and
 the share of histories that complete the experiment also differ. Section
-S5.6 reports the delayed results separately.
+S5.7 reports the delayed results separately.
 
 ## Removing one interaction from founding
 

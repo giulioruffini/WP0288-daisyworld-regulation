@@ -1,4 +1,4 @@
-"""Reproduce the temperature coding comparisons in WP0288 Sections 3.1 and S5.6."""
+"""Reproduce the temperature coding comparisons in WP0288 Sections 3.1 and S5.7."""
 
 import argparse
 import math

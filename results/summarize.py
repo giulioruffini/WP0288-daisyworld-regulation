@@ -72,7 +72,7 @@ def evolution():
     coding = EXP / "compression/data"
     for r in read(coding / "paired.csv"):
         if float(r["bin_K"]) == 1:
-            yield ("S5.6", r["series"] + ", " + r["reference"], "mean paired LZ78 saving at 1 K",
+            yield ("S5.7", r["series"] + ", " + r["reference"], "mean paired LZ78 saving at 1 K",
                    int(r["pairs"]), round(float(r["difference_bpr"]), 2), "bits per reading")
     for r in read(coding / "after_summary.csv"):
         if r["series"] == "fresh":
@@ -312,7 +312,7 @@ def entries():
     for t in (1, 64, 256):
         sample = [r for r in rows if int(r["interval"]) == t]
         for j in ("two", "nine"):
-            yield ("S5.7", f"interval {t}", f"halved new error in {j} updates", len(sample),
+            yield ("S5.8", f"interval {t}", f"halved new error in {j} updates", len(sample),
                    sum(2*float(r[j]) <= float(r["onset"]) for r in sample), "populations")
 
     rows = read(data / "summary.csv")

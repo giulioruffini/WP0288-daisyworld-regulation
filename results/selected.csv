@@ -34,12 +34,12 @@ Table 4B,"no communication, amplitude 0.63",lenient failures,100,493,starts out 
 S4.3,steady light,"median time to loss, two",83,36,lifetimes
 S4.3,steady light,"median time to loss, nine",83,90,lifetimes
 S4.3,steady light,"median time to loss, peaks",83,111,lifetimes
-S5.6,"fresh, fixed",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
-S5.6,"fresh, separate",mean paired LZ78 saving at 1 K,33,2.23,bits per reading
-S5.6,"fresh, inherited",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
-S5.6,"sine, fixed",mean paired LZ78 saving at 1 K,100,-1.99,bits per reading
-S5.6,"sine, separate",mean paired LZ78 saving at 1 K,100,2.73,bits per reading
-S5.6,"sine, inherited",mean paired LZ78 saving at 1 K,100,-1.84,bits per reading
+S5.7,"fresh, fixed",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
+S5.7,"fresh, separate",mean paired LZ78 saving at 1 K,33,2.23,bits per reading
+S5.7,"fresh, inherited",mean paired LZ78 saving at 1 K,100,0.64,bits per reading
+S5.7,"sine, fixed",mean paired LZ78 saving at 1 K,100,-1.99,bits per reading
+S5.7,"sine, separate",mean paired LZ78 saving at 1 K,100,2.73,bits per reading
+S5.7,"sine, inherited",mean paired LZ78 saving at 1 K,100,-1.84,bits per reading
 S1.4,closed then closed,successful noisy phase trials,100,3000,starts out of 3000
 S1.4,closed then separate,successful noisy phase trials,100,0,starts out of 3000
 S1.4,inherited then closed,successful noisy phase trials,100,2897,starts out of 3000
@@ -257,12 +257,12 @@ S1.4,isolated at 4 lifetimes per cycle,median RMS temperature error at 50% ampli
 S1.5,1 cycle per block,completed another block without mutation,16,1,populations
 S1.5,5 cycles per block,completed another block without mutation,16,16,populations
 S1.5,10 cycles per block,completed another block without mutation,16,16,populations
-S5.7,interval 1,halved new error in two updates,108,108,populations
-S5.7,interval 1,halved new error in nine updates,108,108,populations
-S5.7,interval 64,halved new error in two updates,108,32,populations
-S5.7,interval 64,halved new error in nine updates,108,108,populations
-S5.7,interval 256,halved new error in two updates,108,0,populations
-S5.7,interval 256,halved new error in nine updates,108,106,populations
+S5.8,interval 1,halved new error in two updates,108,108,populations
+S5.8,interval 1,halved new error in nine updates,108,108,populations
+S5.8,interval 64,halved new error in two updates,108,32,populations
+S5.8,interval 64,halved new error in nine updates,108,108,populations
+S5.8,interval 256,halved new error in two updates,108,0,populations
+S5.8,interval 256,halved new error in nine updates,108,106,populations
 S6.1,cycle10,both western changes corrected in one update,200,0,populations
 S6.1,cycle46,both western changes corrected in one update,200,198,populations
 S6.1,steady,both western changes corrected in one update,200,0,populations
