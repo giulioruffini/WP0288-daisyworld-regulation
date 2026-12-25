@@ -14,6 +14,8 @@ The distinction between two groups and reliable regulation is visible in [Figure
 
 In these experiments the planet stays covered. A [further set of simulations](experiments/healthy_life/) lets heat and cold kill daisies and leaves ground bare. Regulation then sustained more healthy life if the daisies could outlive the part of the cycle in which they could not grow.
 
+The [interactive simulator](https://www.giulioruffini.com/gaia/simulator.html) runs both models in a browser. Its source is in [`simulator/`](simulator/).
+
 ## Reproduce the results
 
 Use Python 3.14 and a C++17 compiler available as `c++`. In a fresh checkout, install the [pinned packages](requirements.txt) and run the checks with Python assertions enabled.

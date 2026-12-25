@@ -1,0 +1,31 @@
+// Checks of the model: exact equilibrium, health, seeds, counts, copies.  node tests/core_tests.js
+'use strict';
+const assert=require('node:assert/strict'),D=require('../daisyworld.js'),results=[];
+function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+function near(a,b,t=1e-10){assert.ok(Math.abs(a-b)<=t,`${a} versus ${b}`);}
+test('Float64 and exact gray equilibrium',()=>{const g=D.createPlanet({N:100},1);assert.ok(g.x instanceof Float64Array);assert.ok(g.h instanceof Float64Array);near(D.temperature(D.GRAY,D.L0),D.TOPT,1e-12);});
+test('Exact health and capped mortality',()=>{near(D.healthNext(.2,1,2,1),1-.8*Math.exp(-.5));near(D.healthNext(1,0,2,.1),.95);assert.equal(D.healthNext(1,0,.1,.1),0);assert.equal(D.deathProbability(.05,1),1);near(D.deathProbability(.05,0),.1);});
+test('Poisson support, mean and variance at small and large means',()=>{for(const mean of [1,40,8000]){const r=D.random(914,mean),n=40000;let sum=0,sq=0;for(let i=0;i<n;i++){const k=r.poisson(mean);assert.ok(Number.isInteger(k)&&k>=0);sum+=k;sq+=k*k;}const avg=sum/n,varn=sq/n-avg*avg;assert.ok(Math.abs(avg-mean)<7*Math.sqrt(mean/n));assert.ok(Math.abs(varn-mean)<.06*mean);}});
+test('RNG snapshot preserves normal spare and Poisson sequence',()=>{const r=D.random(50,1);r.normal();const state=r.snapshot(),a=[r.u(),r.normal(),r.poisson(300)];r.restore(state);assert.deepEqual(a,[r.u(),r.normal(),r.poisson(300)]);});
+test('Paper exact counts and strict censoring',()=>{const g=D.createPlanet({model:'paper'},1),o=g.step(D.L0);near(o.births,.1);assert.equal(g.born.filter(t=>t===1).length,800);const stop=g.step(10*D.L0),age=g.age.slice(),updates=g.updates;assert.equal(stop.valid,false);assert.equal(g.alive(),true);g.step(D.L0);assert.equal(g.updates,updates);assert.deepEqual(g.age,age);const s=D.createScore();s.add(o);s.add(stop);assert.equal(s.get().censored,true);assert.ok(Number.isNaN(s.get().persistence));near(s.get().partialPersistence,1);});
+test('Extinction valid zero tail and full horizon',()=>{const r=D.simulate({N:100,endurance:.1,lifespan:'fixed',fixedLifetime:100,seeds:0},{amplitude:0,noise:0,mean:.01},1,1,0);assert.equal(r.extinct,true);assert.equal(r.completed,true);near(r.died,.1);near(r.persistence,0);near(r.meanHealth,.1);assert.equal(r.validN,10);assert.ok(Number.isFinite(r.rms));const tail=r.planet.step(D.L0);assert.equal(tail.valid,true);near(tail.score,0);near(tail.T,D.TOPT);});
+test('Fixed age ignores inverse-health acceleration',()=>{const g=D.createPlanet({N:100,lifespan:'fixed',seeds:0,endurance:100000,deathLink:100},1);g.h.fill(.2);for(let i=0;i<9;i++){g.step(D.L0);assert.equal(g.population().living,100);}g.step(D.L0);assert.equal(g.population().living,0);near(g.extinctAt,1);});
+test('Health-off resets living health but does not revive empty sites',()=>{const g=D.createPlanet({N:100,health:false,lifespan:'fixed',seeds:0},1);g.h.fill(.2);g.h[0]=0;const o=g.step(D.L0);near(o.score,.99);near(o.health,1);near(g.h[0],0);near(g.h[1],1);});
+test('Unlimited recruitment versus finite zero seeds',()=>{const base={N:100,lifespan:'fixed',fixedLifetime:.1,mutation:0,health:false,seeds:0};const a=D.createPlanet({...base,recruitment:'unlimited'},1),b=D.createPlanet({...base,recruitment:'finite'},1);const x=a.step(D.L0),y=b.step(D.L0);near(x.postCover,1);near(y.postCover,0);assert.ok(Number.isNaN(x.seeds));});
+test('With communication off gray acts on the daisies and the real temperature is recorded',()=>{const b=D.createPlanet({N:100,communication:false},1);b.x.fill(.1);const y=b.step(D.L0);near(y.felt,D.TOPT);assert.ok(Math.abs(y.T-D.TOPT)>20);});
+test('No-competition genealogical counts unavailable',()=>{const g=D.createPlanet({N:100,competition:false,lifespan:'fixed',fixedLifetime:.1,recruitment:'unlimited'},1),s=D.createScore();s.add(g.step(D.L0));assert.equal(s.get().genealogyAvailable,false);assert.ok(Number.isNaN(s.get().children));assert.ok(Number.isNaN(g.population().children));});
+test('Snapshot clone and seeded intervention',()=>{const g=D.createPlanet({N:100},4);g.step(D.L0);const a=g.copy(),b=g.copy();assert.deepEqual(a.killFraction(.5,29),b.killFraction(.5,29));assert.deepEqual(a.step(D.L0),b.step(D.L0));assert.deepEqual(a.x,b.x);assert.deepEqual(a.h,b.h);assert.throws(()=>D.createPlanet({model:'paper'},1).killFraction(.5,1));});
+test('Light starts with no noise; amplitude follows mean',()=>{const star=D.createLight({mean:2,wave:'square',amplitude:.25,rise:0,noise:.3},1);near(star.next(),D.L0*2*1.25);});
+test('Invalid settings and empty matchMean reject safely',()=>{assert.throws(()=>D.createPlanet({N:1.5},1));assert.throws(()=>D.createLight({period:0},1));const g=D.createPlanet({N:10},1);g.h.fill(0);assert.equal(g.matchMean(.5),false);assert.equal(g.histogram(30).reduce((a,b)=>a+b),0);assert.throws(()=>D.simulate({}, {}, 1, 1, 1));});
+test('Passive paper health changes readout without changing dynamics',()=>{
+  const a=D.createPlanet({model:'paper',N:100,endurance:.2,pause:'wait'},88),b=D.createPlanet({model:'paper',N:100,endurance:5,pause:'wait'},88),sa=D.createScore(),sb=D.createScore();
+  for(let i=0;i<60;i++){const L=D.L0*(1+.2*Math.sin(i/5)),x=a.step(L),y=b.step(L);sa.add(x);sb.add(y);assert.equal(x.births,y.births);assert.equal(a.stopped,b.stopped);assert.deepEqual(a.x,b.x);assert.deepEqual(a.age,b.age);assert.deepEqual(a.born,b.born);}
+  assert.ok(Math.abs(sa.get().healthProxy-sb.get().healthProxy)>.01);assert.equal(a.population().living,100);near(sa.get().persistence,1);
+});
+test('Passive exact exposure, newborn reset and zero probe do not kill',()=>{
+  const g=D.createPlanet({model:'paper',N:100,endurance:2,mutation:0,pause:'wait'},1);g.probeHealth.fill(.2);g.step(D.L0);
+  for(let i=0;i<100;i++)near(g.probeHealth[i],g.age[i]===0?1:D.healthNext(.2,1,2),1e-12);
+  g.probeHealth.fill(0);const o=g.step(D.L0*10);near(o.healthProxy,0);assert.equal(g.population().living,100);near(g.probeHealth[0],0);
+  const clone=g.copy();assert.deepEqual(clone.probeHealth,g.probeHealth);
+});
+const failed=results.filter(r=>!r.pass);console.log(JSON.stringify({version:D.VERSION,tests:results.length,passed:results.length-failed.length,results},null,2));if(failed.length)process.exitCode=1;
