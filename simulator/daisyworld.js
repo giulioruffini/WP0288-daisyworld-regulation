@@ -1,6 +1,6 @@
 /* Daisyworld for WP0288: one model file for the page, its background runs and the batch tests. No dependencies.
-   Revision 5, 25 December 2026. Communication can be disrupted in three separate places, and heat or cold that suits no daisy can end a
-   population. The manual lists the revisions.
+   Revision 6, 25 December 2026. mutationSize() reads the mutation size of the living daisies, which the page can now let evolve. The rules and
+   the histories are those of revision 5. The manual lists the revisions.
 
    One update (a "tick" on the page) is 0.1 lifetime. Parameters are in lifetimes unless stated.
 
@@ -23,12 +23,16 @@
                    only the first.
    lethal          null, or a time in lifetimes. The whole population dies (the main model stops) once the real temperature has suited no
                    living daisy (w = 0 for all) for longer than this, whatever the daisies feel. 0 acts at the first such update.
+   mutation        standard deviation of the change of shade at a birth. It is the size in the founders if evolve is above 0
+   evolve          0, or the standard deviation of the change of the logarithm of the mutation size at a birth. An offspring's shade changes by
+                   its parent's mutation size, and it inherits that size with a random change, kept between 0.001 and 0.2. A planet is made with
+                   or without this. With mutation 0 nothing evolves.
    competition     false: a seed takes the shade of the last daisy on its site. In the main model births then go on at every temperature.
    Scores sample the start of each update over a fixed window. An extinct planet keeps adding zeros. A stopped one has no score.
 */
 function daisyworldFactory() {
   'use strict';
-  const VERSION = '2026-12-25-r5';
+  const VERSION = '2026-12-25-r6';
   const SB = 5.67e-8, S = 917, L0 = 1.26, TOPT = 295.5, K = 0.003265, Q = 20, PER = 10, RISK = 1 / PER;
   const GRAY = 1 - SB * TOPT ** 4 / (S * L0);
   const temperature = (A, L) => (S * L * (1 - A) / SB) ** 0.25;
@@ -271,6 +275,8 @@ function daisyworldFactory() {
       population:bins=>{let n=0,dark=0,old=0,k=0;const health=new Float64Array(bins||20);each(i=>{n++;if(x[i]<.5)dark++;old+=age[i];k+=kids[i];health[Math.min(health.length-1,Math.floor(h[i]*health.length))]+=1/N;});return {living:n,bare:N-n,dark,light:n-dark,age:n?old/n/PER:NaN,children:genealogyAvailable?k:NaN,health};},
       histogram:bins=>{if(!Number.isInteger(bins)||bins<1)throw new RangeError('Invalid bins');const c=new Float64Array(bins);each(i=>c[Math.min(bins-1,Math.floor(x[i]*bins))]+=1/N);return c;},
       polarization:()=>{let n=0,l=0,sl=0,sd=0;each(i=>{n++;if(x[i]>=.5){l++;sl+=x[i];}else sd+=x[i];});if(!l||l===n)return 0;const q=l/n;return 2*Math.sqrt(q*(1-q))*(sl/l-sd/(n-l));},
+      // geometric mean of the mutation size over the living daisies: that of the setting if it does not evolve, NaN if none lives or no shade changes
+      mutationSize:()=>{if(!(p.mutation>0)||!alive())return NaN;if(!evolving)return p.mutation;let n=0,s=0;each(i=>{n++;s+=Math.log(size[i]);});return Math.exp(s/n);},
       matchMean:target=>{finite(target,'target',0,1);let n=0,a=0;each(i=>{n++;a+=x[i];});if(!n)return false;a/=n;each(i=>{x[i]=target<=a?(a?x[i]*target/a:target):(a<1?1-(1-x[i])*(1-target)/(1-a):target);});return true;},
       copy:(changes,newSeed)=>{const state=snapshot();if(newSeed!==undefined)delete state.rng;return createPlanet(Object.assign({},p,changes),newSeed===undefined?seed:newSeed,state);}
     };
